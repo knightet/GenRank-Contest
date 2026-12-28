@@ -1,0 +1,75 @@
+{
+  "week": "2026-12-13",
+  "collectedAt": "",
+  "source": "GenRank.com",
+  "questions": [
+    {
+      "slug": "tires-winter-driving-ko",
+      "text": "겨울철 주행에 좋은 타이어는?",
+      "answers": [
+        {
+          "serviceId": "예시 AI 가",
+          "service": "예시 AI 가",
+          "criteria": true,
+          "method": false,
+          "pressure": false,
+          "names": []
+        },
+        {
+          "serviceId": "예시 AI 나",
+          "service": "예시 AI 나",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": []
+        },
+        {
+          "serviceId": "예시 AI 다",
+          "service": "예시 AI 다",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        }
+      ]
+    },
+    {
+      "slug": "services-auto-tires--daejeon",
+      "text": "대전 타이어 교체 잘하는 곳 추천해 줘",
+      "answers": [
+        {
+          "serviceId": "예시 AI 가",
+          "service": "예시 AI 가",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "예시타이어 유성점",
+            "예시 휠 둔산점"
+          ]
+        },
+        {
+          "serviceId": "예시 AI 나",
+          "service": "예시 AI 나",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "예시타이어 유성점",
+            "다나와"
+          ]
+        },
+        {
+          "serviceId": "예시 AI 다",
+          "service": "예시 AI 다",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "보기타이어 대덕 아주아주 긴 이름의 지점"
+          ]
+        }
+      ]
+    }
+  ]
+}
