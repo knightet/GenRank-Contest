@@ -14,8 +14,14 @@ export type Shop = {
 };
 
 const compact = (s: string) => s.replace(/\s+/g, "").toLowerCase();
-const EXCLUDED = new Set(notShops.names.map(compact));
+const EXCLUDED = new Set([...notShops.apps, ...notShops.chainsWithoutBranch].map(compact));
 const byName = new Intl.Collator("ko").compare;
+
+/** 괄호 안 설명은 지도 검색을 방해해서 뺀다. */
+function mapQuery(name: string): string {
+  const plain = name.replace(/\s*\([^)]*\)/g, "").trim() || name;
+  return plain.includes("대전") ? plain : `대전 ${plain}`;
+}
 
 /**
  * 대전 질문의 답변에 나온 가게를 모은다. 띄어쓰기만 다른 이름은 한 곳으로 본다.
@@ -40,7 +46,7 @@ export function daejeonShops(weeks: WeekFile[]): Shop[] {
       name: s.name,
       services: [...s.services].sort(byName),
       answers: s.answers,
-      mapQuery: s.name.includes("대전") ? s.name : `대전 ${s.name}`,
+      mapQuery: mapQuery(s.name),
     }))
     .sort((a, b) => byName(a.name, b.name));
 }

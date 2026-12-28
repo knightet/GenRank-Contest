@@ -1,0 +1,318 @@
+{
+  "week": "2026-11-08",
+  "collectedAt": "2026-12-28T01:23:36.787Z",
+  "source": "GenRank.com",
+  "questions": [
+    {
+      "slug": "tires-winter-driving-ko",
+      "text": "겨울철 주행에 좋은 타이어는?",
+      "answers": [
+        {
+          "serviceId": "anthropic/claude-haiku-5.5",
+          "service": "Claude Haiku 5.5",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "한국타이어 윈터 아이셉트 시리즈",
+            "금호타이어 Wintercraft 시리즈",
+            "넥센타이어 윈가드",
+            "Michelin X-Ice",
+            "Bridgestone Blizzak",
+            "컨티넨탈 바이킹 컨택트"
+          ]
+        },
+        {
+          "serviceId": "google/gemini-3.6-flash",
+          "service": "Gemini 3.6 Flash",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "한국타이어 i*cept evo3",
+            "금호타이어 윈터크래프트 WP72",
+            "미쉐린 Pilot Alpin 시리즈",
+            "한국타이어 윈터 아이셉트 iZ2",
+            "금호타이어 윈터크래프트 Wi31",
+            "Michelin X-Ice",
+            "Michelin CrossClimate2",
+            "한국타이어 키너지 4S2",
+            "금호타이어 솔루스 4S HA32",
+            "타이어뱅크",
+            "타이어테크",
+            "T-Station"
+          ]
+        },
+        {
+          "serviceId": "openai/gpt-6-luna",
+          "service": "GPT-6 Luna",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        },
+        {
+          "serviceId": "serpapi/bing-copilot",
+          "service": "Microsoft Copilot",
+          "criteria": true,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "한국타이어",
+            "미쉐린 타이어"
+          ]
+        },
+        {
+          "serviceId": "serpapi/google-ai-mode",
+          "service": "Google AI Mode",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "미쉐린 타이어",
+            "한국타이어",
+            "넥센타이어",
+            "Primacy 4",
+            "Pilot Sport 4",
+            "미쉐린 Alpin 6",
+            "MICHELIN Pilot Alpin 5",
+            "CrossClimate+"
+          ]
+        },
+        {
+          "serviceId": "serpapi/google-ai-overview",
+          "service": "Google AI Overviews",
+          "criteria": true,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "Bridgestone Blizzak",
+            "Michelin X-Ice",
+            "노키안 하카펠리타(Nokian Hakkapeliitta)",
+            "Michelin CrossClimate2",
+            "팔켄 아클리메이트(Falken Aklimate)"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-mode",
+          "service": "Naver AI Tab",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "콘티넨탈 윈터콘택트 TS870",
+            "던롭 윈터맥스 WM02",
+            "한국타이어 윈터 아이온 아이셉트 IW01",
+            "금호타이어 윈터크래프트 WP72",
+            "넥센 윈가드 윈스파이크",
+            "한국타이어 스노우 윈터 아이셉트 에보4 W340"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-overview",
+          "service": "Naver AI Briefing",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": []
+        }
+      ]
+    },
+    {
+      "slug": "auto-tires-best-winter-tires",
+      "text": "윈터 타이어 교체랑 보관 잘해주는 전문점 추천해 줘",
+      "answers": [
+        {
+          "serviceId": "anthropic/claude-haiku-5.5",
+          "service": "Claude Haiku 5.5",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "타이어스토리",
+            "타이어뱅크",
+            "T-Station",
+            "타이어프로",
+            "예일모터스 수지점"
+          ]
+        },
+        {
+          "serviceId": "google/gemini-3.6-flash",
+          "service": "Gemini 3.6 Flash",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "T-Station",
+            "all my T",
+            "타이어프로",
+            "예일모터스",
+            "미쉐린 타이어",
+            "Pirelli",
+            "콘티넨탈",
+            "라인모터스",
+            "휠09"
+          ]
+        },
+        {
+          "serviceId": "openai/gpt-6-luna",
+          "service": "GPT-6 Luna",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        },
+        {
+          "serviceId": "serpapi/bing-copilot",
+          "service": "Microsoft Copilot",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "America’s Tire – Glendora",
+            "Pep Boys – Glendora",
+            "Mountain View Tire & Auto Service – Glendora",
+            "한국타이어",
+            "넥센타이어",
+            "미쉐린 타이어"
+          ]
+        },
+        {
+          "serviceId": "serpapi/google-ai-mode",
+          "service": "Google AI Mode",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "한국타이어",
+            "T-Station",
+            "티스테이션닷컴",
+            "타이어프로",
+            "금호타이어",
+            "타이어뱅크",
+            "예일모터스",
+            "디씨타이어"
+          ]
+        },
+        {
+          "serviceId": "serpapi/google-ai-overview",
+          "service": "Google AI Overviews",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "T-Station",
+            "all my T 호텔서비스",
+            "한국타이어",
+            "타이어프로",
+            "금호타이어",
+            "타이어뱅크"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-mode",
+          "service": "Naver AI Tab",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "금호타이어 장안동대리점",
+            "타이어프로",
+            "마스터휠타이어",
+            "티스테이션 용인시청점",
+            "한국타이어 더타이어샵 월곶점",
+            "티스테이션 남춘천역점",
+            "M2M모터스 일산점",
+            "티스테이션 올마이티 한남점"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-overview",
+          "service": "Naver AI Briefing",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "타이어픽",
+            "T-Station",
+            "타이어킹"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "services-auto-tires--daejeon",
+      "text": "대전 타이어 교체 잘하는 곳 추천해 줘",
+      "answers": [
+        {
+          "serviceId": "anthropic/claude-haiku-5.5",
+          "service": "Claude Haiku 5.5",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "흥아타이어공업",
+            "넘버원타이어",
+            "드래곤타이어"
+          ]
+        },
+        {
+          "serviceId": "openai/gpt-6-luna",
+          "service": "GPT-6 Luna",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        },
+        {
+          "serviceId": "serpapi/bing-copilot",
+          "service": "Microsoft Copilot",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "타이어픽",
+            "마이클"
+          ]
+        },
+        {
+          "serviceId": "serpapi/google-ai-mode",
+          "service": "Google AI Mode",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "다나와",
+            "타이어픽"
+          ]
+        },
+        {
+          "serviceId": "serpapi/google-ai-overview",
+          "service": "Google AI Overviews",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        },
+        {
+          "serviceId": "serpapi/naver-ai-mode",
+          "service": "Naver AI Tab",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "넘버원타이어"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-overview",
+          "service": "Naver AI Briefing",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        }
+      ]
+    }
+  ]
+}

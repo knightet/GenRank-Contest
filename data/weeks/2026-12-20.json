@@ -1,0 +1,264 @@
+{
+  "week": "2026-12-20",
+  "collectedAt": "2026-12-28T01:23:43.025Z",
+  "source": "GenRank.com",
+  "questions": [
+    {
+      "slug": "tires-winter-driving-ko",
+      "text": "겨울철 주행에 좋은 타이어는?",
+      "answers": [
+        {
+          "serviceId": "anthropic/claude-haiku-5.5",
+          "service": "Claude Haiku 5.5",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "윈터 아이셉트 에보3 X",
+            "미쉐린 파일럿 스포츠 올시즌 4"
+          ]
+        },
+        {
+          "serviceId": "google/gemini-3.5-flash-lite",
+          "service": "Gemini 3.5 Flash-Lite",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "한국타이어 윈터 아이셉트 시리즈",
+            "금호타이어 Wintercraft 시리즈",
+            "미쉐린 파일럿 알핀",
+            "미쉐린 X-아이스"
+          ]
+        },
+        {
+          "serviceId": "openai/gpt-6-luna",
+          "service": "GPT-6 Luna",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        },
+        {
+          "serviceId": "serpapi/google-ai-overview",
+          "service": "Google AI Overviews",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "미쉐린 알핀 6",
+            "MICHELIN Pilot Alpin 5",
+            "한국타이어 윈터 아이셉트 시리즈",
+            "넥센 윈가드 시리즈"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-mode",
+          "service": "Naver AI Tab",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "한국타이어 윈터 아이셉트 에보4 SUV",
+            "Michelin CrossClimate 3",
+            "콘티넨탈 올시즌콘택트 2"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-overview",
+          "service": "Naver AI Briefing",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        }
+      ]
+    },
+    {
+      "slug": "auto-tires-best-winter-tires",
+      "text": "윈터 타이어 교체랑 보관 잘해주는 전문점 추천해 줘",
+      "answers": [
+        {
+          "serviceId": "anthropic/claude-haiku-5.5",
+          "service": "Claude Haiku 5.5",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "타이어뱅크",
+            "타이어픽",
+            "T-Station",
+            "타이어스토리",
+            "예일모터스 유성점"
+          ]
+        },
+        {
+          "serviceId": "google/gemini-3.5-flash-lite",
+          "service": "Gemini 3.5 Flash-Lite",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "T-Station",
+            "한국타이어",
+            "티스테이션닷컴",
+            "타이어프로",
+            "금호타이어",
+            "타이어프로 플러스",
+            "타이어테크",
+            "넥센타이어",
+            "넥센타이어 넥스트레벨",
+            "타이어픽"
+          ]
+        },
+        {
+          "serviceId": "openai/gpt-6-luna",
+          "service": "GPT-6 Luna",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        },
+        {
+          "serviceId": "serpapi/google-ai-overview",
+          "service": "Google AI Overviews",
+          "criteria": false,
+          "method": false,
+          "pressure": true,
+          "names": [
+            "금호타이어 장안동대리점",
+            "타이어프로 공릉점",
+            "타이어프로 판교IC점",
+            "타이어테크 죽전총판점",
+            "타이어프로 삼성로점",
+            "휠09 신갈본점"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-mode",
+          "service": "Naver AI Tab",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": []
+        },
+        {
+          "serviceId": "serpapi/naver-ai-overview",
+          "service": "Naver AI Briefing",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "타이어픽"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "services-auto-tires--daejeon",
+      "text": "대전 타이어 교체 잘하는 곳 추천해 줘",
+      "answers": [
+        {
+          "serviceId": "anthropic/claude-haiku-5.5",
+          "service": "Claude Haiku 5.5",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "유승모터스",
+            "타이어프로 산성점",
+            "타이어프로 성남점",
+            "티스테이션 남선점",
+            "한국타이어 MK타이어아울렛",
+            "타이어프리미엄아울렛",
+            "최프로샵",
+            "애니카랜드 구암점",
+            "드래곤타이어",
+            "넘버원타이어"
+          ]
+        },
+        {
+          "serviceId": "google/gemini-3.5-flash-lite",
+          "service": "Gemini 3.5 Flash-Lite",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "드래곤타이어",
+            "드래곤타이어 유성노은점",
+            "드래곤타이어 테크노관평점",
+            "넘버원타이어",
+            "타이어프로",
+            "타이어프로 관저점",
+            "티스테이션",
+            "티스테이션 신성점",
+            "티스테이션 대전중앙점",
+            "마이클",
+            "타이어픽"
+          ]
+        },
+        {
+          "serviceId": "openai/gpt-6-luna",
+          "service": "GPT-6 Luna",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "드래곤타이어 대전점",
+            "티스테이션 동서로점",
+            "타이어프로 가수원점"
+          ]
+        },
+        {
+          "serviceId": "serpapi/google-ai-overview",
+          "service": "Google AI Overviews",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "넘버원타이어",
+            "드래곤타이어 대전점",
+            "티스테이션 노은점",
+            "티스테이션 동서로점",
+            "타이어모어 유성점",
+            "봉타이어"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-mode",
+          "service": "Naver AI Tab",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "드래곤타이어 대전점",
+            "타이어프로 한밭대점",
+            "티스테이션 대전IC점",
+            "티스테이션 유성대로점",
+            "타이어뱅크 대전IC점",
+            "넘버원타이어",
+            "봉타이어",
+            "한국타이어 검정발통",
+            "타이어뱅크 용문점",
+            "타이어뱅크 충대병원점"
+          ]
+        },
+        {
+          "serviceId": "serpapi/naver-ai-overview",
+          "service": "Naver AI Briefing",
+          "criteria": false,
+          "method": false,
+          "pressure": false,
+          "names": [
+            "티스테이션 남선점",
+            "한국타이어 MK타이어아울렛",
+            "모든타이어T매니져",
+            "드래곤타이어 유성봉명점",
+            "넘버원타이어",
+            "티스테이션 남대전IC점"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,9 +2,9 @@
 export type AnswerRecord = {
   serviceId: string;
   service: string;
-  /** 교체 기준(홈 깊이, 마모 한계)을 말했나 */
+  /** 홈 깊이나 마모 한계를 말했나 */
   criteria: boolean;
-  /** 내 타이어에서 재는 방법(동전, 깊이 게이지)을 말했나 */
+  /** 동전이나 깊이 게이지로 재는 방법을 말했나 */
   method: boolean;
   pressure: boolean;
   /** 답변이 이름을 부른 곳 */

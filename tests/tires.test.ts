@@ -73,3 +73,8 @@ it("서비스별 합이 전체와 같다", () => {
   expect(t.byService.reduce((n, s) => n + s.tally.total, 0)).toBe(3);
   expect(tallyAnswers([]).all.total).toBe(0);
 });
+
+it("앱과 지점 없는 체인 이름은 빼고, 지점은 남긴다. 지도 검색어에서 괄호 설명을 뺀다", () => {
+  const shops = daejeonShops([week("2026-12-20", [answer("가", ["마이클", "티스테이션", "티스테이션 노은점", "올마이티 대전점 (대덕구 목상동)"])])]);
+  expect(shops.map((s) => s.mapQuery)).toEqual(["올마이티 대전점", "대전 티스테이션 노은점"]);
+});
