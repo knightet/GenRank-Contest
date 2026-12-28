@@ -1,6 +1,6 @@
 {
   "week": "2026-11-08",
-  "collectedAt": "2026-12-28T01:23:36.787Z",
+  "collectedAt": "2026-12-28T03:20:12.303Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,6 +13,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 윈터 아이셉트 시리즈",
             "금호타이어 Wintercraft 시리즈",
@@ -28,6 +30,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 i*cept evo3",
             "금호타이어 윈터크래프트 WP72",
@@ -49,6 +53,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -57,6 +63,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": 3,
+          "replaceHalf": false,
           "names": [
             "한국타이어",
             "미쉐린 타이어"
@@ -68,6 +76,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "미쉐린 타이어",
             "한국타이어",
@@ -85,6 +95,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": true,
           "names": [
             "Bridgestone Blizzak",
             "Michelin X-Ice",
@@ -99,6 +111,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "콘티넨탈 윈터콘택트 TS870",
             "던롭 윈터맥스 WM02",
@@ -114,6 +128,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -128,6 +144,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어스토리",
             "타이어뱅크",
@@ -142,6 +160,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "all my T",
@@ -160,6 +180,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -168,6 +190,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "America’s Tire – Glendora",
             "Pep Boys – Glendora",
@@ -183,6 +207,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어",
             "T-Station",
@@ -200,6 +226,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "all my T 호텔서비스",
@@ -215,6 +243,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "금호타이어 장안동대리점",
             "타이어프로",
@@ -232,6 +262,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어픽",
             "T-Station",
@@ -250,6 +282,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "흥아타이어공업",
             "넘버원타이어",
@@ -262,6 +296,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -270,6 +306,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어픽",
             "마이클"
@@ -281,6 +319,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "다나와",
             "타이어픽"
@@ -292,6 +332,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -300,6 +342,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "넘버원타이어"
           ]
@@ -310,6 +354,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]

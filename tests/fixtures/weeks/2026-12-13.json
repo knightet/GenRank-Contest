@@ -13,7 +13,9 @@
           "criteria": true,
           "method": false,
           "pressure": false,
-          "names": []
+          "names": [],
+          "replaceMm": null,
+          "replaceHalf": false
         },
         {
           "serviceId": "예시 AI 나",
@@ -21,7 +23,9 @@
           "criteria": false,
           "method": false,
           "pressure": true,
-          "names": []
+          "names": [],
+          "replaceMm": null,
+          "replaceHalf": false
         },
         {
           "serviceId": "예시 AI 다",
@@ -29,7 +33,9 @@
           "criteria": false,
           "method": false,
           "pressure": false,
-          "names": []
+          "names": [],
+          "replaceMm": null,
+          "replaceHalf": false
         }
       ]
     },
@@ -46,7 +52,9 @@
           "names": [
             "예시타이어 유성점",
             "예시 휠 둔산점"
-          ]
+          ],
+          "replaceMm": null,
+          "replaceHalf": false
         },
         {
           "serviceId": "예시 AI 나",
@@ -57,7 +65,9 @@
           "names": [
             "예시타이어 유성점",
             "다나와"
-          ]
+          ],
+          "replaceMm": null,
+          "replaceHalf": false
         },
         {
           "serviceId": "예시 AI 다",
@@ -67,7 +77,9 @@
           "pressure": false,
           "names": [
             "보기타이어 대덕 아주아주 긴 이름의 지점"
-          ]
+          ],
+          "replaceMm": null,
+          "replaceHalf": false
         }
       ]
     }

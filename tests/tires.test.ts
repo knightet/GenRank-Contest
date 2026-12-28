@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { toQuestionRecord, type QuestionResults } from "../lib/genrank/toQuestionRecord";
 import { classify, matchedSentences } from "../lib/tires/classify";
+import { compareDepth, replacementCriteria } from "../lib/tires/criteria";
 import { DAEJEON_SLUG } from "../lib/tires/questions";
 import { kakaoMapUrl } from "../lib/tires/maps";
 import { daejeonShops } from "../lib/tires/shops";
@@ -8,7 +9,7 @@ import { tallyAnswers } from "../lib/tires/tally";
 import type { AnswerRecord, WeekFile } from "../lib/tires/types";
 
 const answer = (service: string, names: string[], extra: Partial<AnswerRecord> = {}): AnswerRecord => ({
-  serviceId: service, service, criteria: false, method: false, pressure: false, names, ...extra,
+  serviceId: service, service, criteria: false, method: false, pressure: false, replaceMm: null, replaceHalf: false, names, ...extra,
 });
 const week = (date: string, answers: AnswerRecord[]): WeekFile => ({
   week: date, collectedAt: "", source: "GenRank.com", questions: [{ slug: DAEJEON_SLUG, text: "대전 질문", answers }],
@@ -25,7 +26,20 @@ describe("classify", () => {
     expect(classify("100원 동전을 꽂아 보세요").method).toBe(true);
     expect(classify("깊이 게이지로 재세요").method).toBe(true);
     expect(classify("개당 85,100원").method).toBe(false);
-    expect(classify("공기압 게이지로 확인")).toEqual({ criteria: false, method: false, pressure: true });
+    expect(classify("공기압 게이지로 확인")).toMatchObject({ criteria: false, method: false, pressure: true });
+  });
+  it.each([
+    ["트레드 깊이 확인: 3mm 이하이면 교체 권장", 3, false],
+    ["타이어의 법정 트레드 한계는 1.6mm이며, 안전을 위해 3mm 이상일 때 교체를 검토하세요.", 3, false],
+    ["트레드 마모 한계선인 **1.6밀리미터에 도달하기 전에 교체**해야 합니다.", 1.6, false],
+    ["새 타이어의 홈 깊이는 보통 약 10/32~11/32인치 수준입니다. 트레드가 4/32인치까지 닳으면 교체를 고려하세요.", 3.2, false],
+    ["새 타이어의 홈 깊이는 8mm가 기준입니다.", null, false],
+    ["트레드 홈 깊이가 50% 이하로 줄어들면 성능이 떨어집니다.", null, true],
+    ["사이프와 홈이 더 많아 접지력이 최대 50% 높아집니다.", null, false],
+    ["마모 한계선이 지나치지 않았는지 보세요.", null, false],
+    ["눈이 3mm 쌓이면 도로가 미끄럽습니다.", null, false],
+  ])("교체 기준 숫자: %s", (text, replaceMm, replaceHalf) => {
+    expect(classify(text)).toMatchObject({ replaceMm, replaceHalf });
   });
   it("링크 주소는 세지 않는다", () => {
     expect(classify("[안내](https://a.kr/게이지-3mm) https://b.kr/동전").method).toBe(false);
@@ -78,4 +92,21 @@ it("서비스별 합이 전체와 같다", () => {
 it("앱과 지점 없는 체인 이름은 빼고, 지점은 남긴다. 지도 검색어에서 괄호 설명을 뺀다", () => {
   const shops = daejeonShops([week("2026-12-20", [answer("가", ["마이클", "티스테이션", "티스테이션 노은점", "올마이티 대전점 (대덕구 목상동)"])])]);
   expect(shops.map((s) => s.mapQuery)).toEqual(["올마이티 대전점", "대전 티스테이션 노은점"]);
+});
+
+describe("교체 기준 비교", () => {
+  const weeks = [
+    week("2026-12-20", [answer("가", [], { replaceMm: 3 }), answer("나", [], { replaceMm: 1.6 }), answer("다", [], { replaceHalf: true })]),
+    week("2026-12-13", [answer("가", [], { replaceMm: 3 }), answer("나", [], { replaceMm: 4 }), answer("라", [])]),
+  ];
+  const criteria = replacementCriteria(weeks);
+  it("기준이 깊은 것부터 묶고 절반은 맨 뒤에 둔다", () => {
+    expect(criteria.map((c) => [c.mm, c.answers])).toEqual([[4, 1], [3, 2], [1.6, 1], [null, 1]]);
+    expect(criteria[1].services).toEqual([{ name: "가", answers: 2 }]);
+  });
+  it("기준과 같은 깊이는 교체로 세고, 절반 기준은 뺀다", () => {
+    expect(compareDepth(criteria, 3)).toEqual({ total: 4, replace: 3, notYet: 1 });
+    expect(compareDepth(criteria, 5)).toEqual({ total: 4, replace: 0, notYet: 4 });
+    expect(compareDepth([], 3)).toEqual({ total: 0, replace: 0, notYet: 0 });
+  });
 });

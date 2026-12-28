@@ -32,6 +32,7 @@
 | 1.6mm 미만 | 지금 교체 | 2주 뒤 |
 
 - 3.5mm 이하로 나오면 늘 가게에서 게이지로 확인하라고 알립니다.
+- AI 답변이 말한 교체 기준마다 내 타이어가 교체인지 아직인지 비교합니다. 같은 타이어라도 AI마다 답이 갈리는 것을 보여 줍니다(`lib/tires/criteria.ts`).
 - 지난번과의 차이가 0.5mm 이하면 측정 오차일 수 있다고 알립니다.
 - 점검일 간격은 이 서비스가 정한 값입니다. 날짜는 바꿀 수 있고 달력 파일(`.ics`)로 저장합니다.
 
@@ -46,12 +47,13 @@
 ## GenRank.com 데이터
 | 질문 | 쓰는 곳 |
 | --- | --- |
-| `tires-winter-driving-ko` | AI가 한 말 (`/answers`) |
-| `auto-tires-best-winter-tires` | AI가 한 말 |
+| `tires-winter-driving-ko` | 교체 기준 비교 (`/check`), AI가 한 말 (`/answers`) |
+| `auto-tires-best-winter-tires` | 교체 기준 비교, AI가 한 말 |
 | `services-auto-tires--daejeon` | 내 타이어 (`/check`), 대전 타이어 가게 (`/shops`), AI가 한 말 |
 
 - API: `GET /runs`, `GET /questions/{slug}/results` (모두 `language=ko`)
 - `npm run collect`가 측정이 끝난 최근 10주 중 없는 주만 받아 `data/weeks/`에 저장합니다. 화면은 이 파일만 읽습니다.
+- 2026-10-25 주부터 10주의 답변 213편에서 교체 기준에 걸린 17편은 문장을 직접 읽고 규칙과 대조했습니다: 숫자 7편, "절반" 4편, 숫자 없음 6편.
 - 답변 원문은 저장소에 넣지 않습니다. 낱말 포함 여부와 이름만 남기고, 사람이 확인할 문장은 `data/review/`에 따로 만들어 올리지 않습니다.
 - 가게는 최근 4주 답변에 나온 이름을 이름순으로 보여 줍니다. GenRank 순위가 아닙니다. 앱 이름과 지점 없이 나온 체인 이름은 `data/not-shops.json`에서 뺍니다.
 - 낱말로 센 숫자는 이 사이트가 계산한 값이며 GenRank.com이 발표한 값이 아닙니다.

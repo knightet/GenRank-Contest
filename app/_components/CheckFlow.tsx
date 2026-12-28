@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { korean, nextCheck, parseDate, today } from "@/lib/check/dates";
 import { gradeOf, needsGauge } from "@/lib/check/grade";
 import { addReading, changeText, parseHistory, shallowest, WHEELS, wheelStates, type Reading, type Wheel } from "@/lib/check/history";
+import type { Criterion } from "@/lib/tires/criteria";
+import { AiCriteria } from "./AiCriteria";
 import { CardMeasure } from "./CardMeasure";
 
 const STORAGE_KEY = "tire-checks-v1";
@@ -28,8 +30,8 @@ function NextCheck({ suggested, now }: { suggested: string; now: string }) {
   );
 }
 
-/** shops: 측정값이 있을 때만 보여 줄 대전 가게 목록 */
-export function CheckFlow({ shops }: { shops: ReactNode }) {
+/** source, shops: 측정값이 있을 때만 보여 줄 GenRank 출처와 대전 가게 목록 */
+export function CheckFlow({ criteria, source, shops }: { criteria: Criterion[]; source: ReactNode; shops: ReactNode }) {
   const [history, setHistory] = useState<Reading[]>([]);
   const [now, setNow] = useState("");
   const [wheel, setWheel] = useState<Wheel>(WHEELS[0]);
@@ -107,6 +109,14 @@ export function CheckFlow({ shops }: { shops: ReactNode }) {
             {states.map(({ wheel: w, current, previous }) => current && previous && <li key={w}>{w}: {changeText(current.mm, previous.mm)}</li>)}
           </ul>
           <p className="dim">{korean(worst.date)}에 잰 값{left > 0 && ` · 아직 재지 않은 바퀴 ${left}개`}</p>
+        </section>
+      )}
+
+      {worst && criteria.length > 0 && (
+        <section>
+          <h2>AI가 말한 기준과 비교</h2>
+          <AiCriteria criteria={criteria} depth={worst.mm} />
+          {source}
         </section>
       )}
 

@@ -1,6 +1,6 @@
 {
   "week": "2026-12-06",
-  "collectedAt": "2026-12-28T01:23:41.206Z",
+  "collectedAt": "2026-12-28T03:20:14.083Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,6 +13,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -21,6 +23,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어",
             "윈터 아이셉트",
@@ -45,6 +49,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -53,6 +59,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "Hankook Winter i*cept evo4",
             "MICHELIN Pilot Alpin 5",
@@ -65,6 +73,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -73,6 +83,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -87,6 +99,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어스토리",
@@ -99,6 +113,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어프로",
@@ -113,6 +129,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -121,6 +139,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로 판교IC점",
             "타이어프로 삼성로점",
@@ -133,6 +153,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -141,6 +163,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -155,6 +179,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로 성남점",
             "카포스 현대카센타",
@@ -177,6 +203,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "넘버원타이어",
             "드래곤타이어 유성노은점",
@@ -198,6 +226,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프리미엄아울렛",
             "한국타이어 MK타이어아울렛",
@@ -211,6 +241,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "티스테이션 동서로점",
             "넘버원타이어",
@@ -224,6 +256,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어뱅크 용문점",
             "태극타이어",
@@ -243,6 +277,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "티스테이션 남선점",
             "한국타이어 MK타이어아울렛",

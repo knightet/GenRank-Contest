@@ -1,6 +1,6 @@
 {
   "week": "2026-12-27",
-  "collectedAt": "2026-12-28T01:23:59.498Z",
+  "collectedAt": "2026-12-28T03:20:58.429Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,6 +13,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "미쉐린 X-Ice Snow",
             "미쉐린 CC3 스포츠",
@@ -25,6 +27,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어",
             "윈터 아이셉트",
@@ -50,6 +54,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어",
             "윈터 아이셉트",
@@ -66,6 +72,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어",
             "한국타이어 i*cept evo3",
@@ -95,6 +103,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -103,6 +113,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -117,6 +129,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어픽",
             "타이어스토리",
@@ -131,6 +145,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어뱅크",
             "T-Station",
@@ -145,6 +161,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -153,6 +171,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "금호타이어 장안동대리점",
             "타이어프로 공릉점",
@@ -169,6 +189,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -177,6 +199,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "정진하이테크 (타이어 전문점)",
             "타이어픽",
@@ -196,6 +220,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "넘버원타이어",
             "티스테이션 유성대로점",
@@ -214,6 +240,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "넘버원타이어",
             "드래곤타이어 유성노은점",
@@ -238,6 +266,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 대전점",
             "넘버원타이어",
@@ -250,6 +280,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로 대전점",
             "한국타이어 MK타이어아울렛",
@@ -267,6 +299,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 대전점",
             "티스테이션 대전IC점",
@@ -286,6 +320,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "티스테이션 남선점",
             "한국타이어 MK타이어아울렛",

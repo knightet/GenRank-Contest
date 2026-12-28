@@ -7,6 +7,10 @@ export type AnswerRecord = {
   /** 동전이나 깊이 게이지로 재는 방법을 말했나 */
   method: boolean;
   pressure: boolean;
+  /** 교체하라고 말한 홈 깊이(mm). 숫자로 말하지 않았으면 null */
+  replaceMm: number | null;
+  /** 홈이 새 타이어의 절반 이하로 닳으면 교체하라고 말했나 */
+  replaceHalf: boolean;
   /** 답변이 이름을 부른 곳 */
   names: string[];
 };

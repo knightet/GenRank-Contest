@@ -1,6 +1,6 @@
 {
   "week": "2026-11-01",
-  "collectedAt": "2026-12-28T01:23:35.521Z",
+  "collectedAt": "2026-12-28T03:20:11.880Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,6 +13,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 윈터 아이셉트 시리즈",
             "금호타이어 Wintercraft 시리즈",
@@ -28,6 +30,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 윈터 아이셉트 에보",
             "금호타이어 윈터크래프트 WP72",
@@ -46,6 +50,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "Hankook Winter i*cept evo4",
             "한국타이어 키너지 4S2"
@@ -57,6 +63,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -65,6 +73,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -73,6 +83,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": true,
           "names": [
             "금호 윈터크래프트 WP72",
             "한국타이어 윈터 아이셉트 시리즈",
@@ -88,6 +100,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -96,6 +110,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": 1.6,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -110,6 +126,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어뱅크",
             "타이어픽",
@@ -124,6 +142,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "myT",
@@ -142,6 +162,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -150,6 +172,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어픽",
             "타이어커뮤니티"
@@ -161,6 +185,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "티스테이션닷컴",
@@ -175,6 +201,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어프로",
@@ -188,6 +216,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "마스터휠타이어"
           ]
@@ -198,6 +228,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어픽",
             "엠투엠모터스",
@@ -216,6 +248,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로 성남점",
             "카포스 현대카센타",
@@ -243,6 +277,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 대전점",
             "타이어프로 가수원점"
@@ -254,6 +290,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 둔산오정점",
             "금호타이어프로 대전점",
@@ -271,6 +309,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "봉타이어",
             "타이어프로 대전점",
@@ -288,6 +328,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "봉타이어",
             "드래곤타이어 대전점",
@@ -301,6 +343,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어뱅크 용문점",
             "타이어뱅크 갈마점",
@@ -321,6 +365,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 유성봉명점",
             "타이어프로 한밭대점",

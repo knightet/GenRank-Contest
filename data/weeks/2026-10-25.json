@@ -1,6 +1,6 @@
 {
   "week": "2026-10-25",
-  "collectedAt": "2026-12-28T01:23:34.350Z",
+  "collectedAt": "2026-12-28T03:20:11.442Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,6 +13,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "금호타이어",
             "금호타이어 Wintercraft 시리즈",
@@ -30,6 +32,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어",
             "한국타이어 i*cept evo3",
@@ -56,6 +60,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "Hankook Winter i*cept evo4",
             "넥센 윈가드 시리즈",
@@ -68,6 +74,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": 3,
+          "replaceHalf": false,
           "names": [
             "한국타이어 Winter i*cept",
             "Michelin Alpin 시리즈",
@@ -81,6 +89,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 i*cept evo3",
             "금호타이어 Wintercraft 시리즈"
@@ -92,6 +102,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "미쉐린 타이어",
             "Michelin Alpin 시리즈",
@@ -111,6 +123,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "Hankook Winter i*cept evo4",
             "콘티넨탈 윈터콘택트 TS 870 P",
@@ -123,6 +137,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -137,6 +153,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어픽",
             "타이어뱅크",
@@ -149,6 +167,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "all my T",
@@ -169,6 +189,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -177,6 +199,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "Discount Tire",
             "Tire Rack Recommended Installer",
@@ -190,6 +214,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어프로",
@@ -204,6 +230,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어뱅크",
@@ -220,6 +248,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로",
             "티스테이션 용인시청점",
@@ -239,6 +269,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로"
           ]
@@ -255,6 +287,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "네이버 지도",
             "카카오맵",
@@ -270,6 +304,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "티스테이션 올마이티 대전서구점",
             "티스테이션 유성대로점",
@@ -282,6 +318,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 둔산오정점",
             "금호타이어프로 대전점",
@@ -302,6 +340,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "티스테이션",
             "타이어프로",
@@ -319,6 +359,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로 대전점",
             "대전타이어쇼핑몰",
@@ -335,6 +377,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어뱅크 산성도마점",
             "타이어뱅크 용문점",
@@ -355,6 +399,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "넘버원타이어",
             "티스테이션 관저점",

@@ -4,6 +4,7 @@ import { HowTo } from "../_components/HowTo";
 import { ShopFinder } from "../_components/ShopFinder";
 import { NoData, Source } from "../_components/Source";
 import { daejeonShops, SHOP_WEEKS } from "@/lib/tires/shops";
+import { replacementCriteria } from "@/lib/tires/criteria";
 import { loadWeeks, period } from "@/lib/tires/store";
 import { tallyAnswers } from "@/lib/tires/tally";
 
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
 export default function CheckPage() {
   const weeks = loadWeeks();
   const { all } = tallyAnswers(weeks);
+  const criteria = replacementCriteria(weeks);
+  const limits = criteria.flatMap((c) => c.mm ?? []);
+  const source = weeks.length > 0 && <Source period={period(weeks)} href="https://www.genrank.com/ko-kr" label="한국 지수" />;
   const shopWeeks = weeks.slice(0, SHOP_WEEKS);
   return (
     <main>
@@ -23,13 +27,18 @@ export default function CheckPage() {
         <p>차에 타기 전에 네 바퀴의 홈 깊이를 재고, 모자라면 대전에서 갈 가게를 찾습니다.</p>
         {weeks.length > 0 && (
           <>
-            <p>AI의 타이어 답변 {all.total}편 중 동전이나 게이지로 재는 방법을 말한 답변은 {all.method}편이었습니다. <a href="/answers">어떻게 셌나</a></p>
-            <Source period={period(weeks)} href="https://www.genrank.com/ko-kr" label="한국 지수" />
+            <p>
+              {limits.length > 1 && `AI가 말한 교체 기준은 ${Math.min(...limits)}mm부터 ${Math.max(...limits)}mm까지 갈렸습니다. `}
+              타이어 답변 {all.total}편 중 동전이나 게이지로 재는 방법을 말한 답변은 {all.method}편이었습니다. <a href="/answers">어떻게 셌나</a>
+            </p>
+            {source}
           </>
         )}
       </header>
       <HowTo />
       <CheckFlow
+        criteria={criteria}
+        source={source}
         shops={
           <section>
             <h2>대전 타이어 가게</h2>

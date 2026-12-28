@@ -1,6 +1,6 @@
 {
   "week": "2026-11-29",
-  "collectedAt": "2026-12-28T01:23:40.237Z",
+  "collectedAt": "2026-12-28T03:20:13.690Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,6 +13,8 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "replaceMm": 4,
+          "replaceHalf": false,
           "names": [
             "한국타이어 윈터 아이셉트 시리즈",
             "Michelin X-Ice",
@@ -28,6 +30,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "금호타이어 윈터크래프트 WS71",
             "한국타이어 윈터 아이셉트 시리즈"
@@ -39,6 +43,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 윈터 아이셉트 시리즈"
           ]
@@ -49,6 +55,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "콘티넨탈",
             "WinterContact 8 S",
@@ -69,6 +77,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "미쉐린 크로스클라이밋"
           ]
@@ -79,6 +89,8 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": true,
           "names": [
             "MICHELIN Pilot Alpin 5",
             "금호 윈터크래프트 WP72",
@@ -92,6 +104,8 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "replaceMm": 1.6,
+          "replaceHalf": false,
           "names": [
             "미쉐린 크로스클라이밋",
             "넥센 엔블루 포시즌",
@@ -110,6 +124,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -124,6 +140,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어뱅크",
@@ -137,6 +155,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어프로",
@@ -152,6 +172,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -160,6 +182,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어픽"
           ]
@@ -170,6 +194,8 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어뱅크",
@@ -183,6 +209,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "타이어픽",
@@ -196,6 +224,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "금호타이어 장안동대리점",
             "티스테이션 올마이티 신월IC점",
@@ -212,6 +242,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -226,6 +258,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "유승모터스",
             "하진모터스",
@@ -249,6 +283,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어",
             "넘버원타이어",
@@ -266,6 +302,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로 가수원점",
             "티스테이션 노은점",
@@ -278,6 +316,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 둔산오정점",
             "타이어뱅크 동서로점",
@@ -299,6 +339,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "대전타이어쇼핑몰",
             "넘버원타이어",
@@ -316,6 +358,8 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "넘버원타이어",
             "티스테이션 노은점",
@@ -331,6 +375,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 둔산오정점",
             "타이어뱅크 용문점",
@@ -350,6 +396,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "티스테이션 남선점",
             "한국타이어 MK타이어아울렛",

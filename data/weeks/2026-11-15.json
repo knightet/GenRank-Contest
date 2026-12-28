@@ -1,6 +1,6 @@
 {
   "week": "2026-11-15",
-  "collectedAt": "2026-12-28T01:23:37.917Z",
+  "collectedAt": "2026-12-28T03:20:12.655Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,6 +13,8 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "replaceMm": 3.2,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -21,6 +23,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 i*cept evo3",
             "금호 윈터크래프트 WP72",
@@ -39,6 +43,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -47,6 +53,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "Continental Winter 시리즈",
             "Michelin Alpin 시리즈",
@@ -63,6 +71,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 Winter i*cept",
             "한국타이어 i*cept evo3",
@@ -81,6 +91,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "한국타이어 i*cept evo3",
             "금호 윈터크래프트 WP72",
@@ -95,6 +107,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "브리지스톤 윈터 블리작 LM25",
             "Continental WinterContact TS 870",
@@ -110,6 +124,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -124,6 +140,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어뱅크",
             "예일모터스 수지점",
@@ -139,6 +157,8 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "티스테이션닷컴",
@@ -154,6 +174,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         },
         {
@@ -162,6 +184,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어픽",
             "Discount Tire",
@@ -175,6 +199,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "한국타이어",
@@ -193,6 +219,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "T-Station",
             "한국타이어",
@@ -212,6 +240,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "금호타이어 장안동대리점",
             "티스테이션 올마이티 구리점",
@@ -228,6 +258,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": []
         }
       ]
@@ -242,6 +274,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로 성남점",
             "카포스 현대카센타",
@@ -261,6 +295,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "넘버원타이어",
             "드래곤타이어 유성노은점",
@@ -279,6 +315,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프리미엄아울렛",
             "티스테이션 남선점",
@@ -292,6 +330,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "드래곤타이어 둔산오정점",
             "금호타이어프로 대전점",
@@ -311,6 +351,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "봉타이어",
             "타이어프로 성남점",
@@ -329,6 +371,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "타이어프로 관저점",
             "티스테이션 올마이티 대전서구점",
@@ -344,6 +388,8 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "태극타이어",
             "한국타이어 검정발통",
@@ -365,6 +411,8 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "replaceMm": null,
+          "replaceHalf": false,
           "names": [
             "티스테이션 남선점",
             "한국타이어 MK타이어아울렛",

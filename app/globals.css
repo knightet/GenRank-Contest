@@ -124,3 +124,11 @@ h4 { font-size: 1.05rem; margin: 0; }
 .verdict-box h2 { font-size: 1.8rem; margin: 0 0 4px; }
 .verdict-box ul { margin: 0 0 10px; padding-left: 1.2em; }
 .verdict-box ul:empty { display: none; }
+
+.scale { position: relative; display: flex; justify-content: space-between; height: 62px; margin: 6px 0 4px; padding-top: 38px; }
+.scale::before { content: ""; position: absolute; top: 30px; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--edge); }
+.scale .limit { position: absolute; top: 22px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--paint); }
+.scale .mine { position: absolute; top: 0; transform: translateX(-50%); color: var(--ink); font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.scale .mine::after { content: ""; display: block; width: 14px; height: 14px; margin: -1px auto 0; border: 3px solid var(--asphalt); border-radius: 50%; background: var(--ink); box-sizing: content-box; }
+.scale .end { color: var(--dim); font-size: .8rem; }
+.replace { color: #ffa24d; }

@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { genrankGet, GenRankError } from "../lib/genrank/client";
 import { answered, toQuestionRecord, type QuestionResults } from "../lib/genrank/toQuestionRecord";
-import { matchedSentences } from "../lib/tires/classify";
+import { classify, matchedSentences } from "../lib/tires/classify";
 import { QUESTIONS } from "../lib/tires/questions";
 import { weeksDir } from "../lib/tires/store";
 import type { WeekFile } from "../lib/tires/types";
@@ -50,7 +50,9 @@ for (const week of weeks) {
   for (const r of results) {
     for (const a of r.responses.filter(answered)) {
       const hits = matchedSentences(a.response_text);
-      if (hits.length) review.push(`## ${week} · ${r.question.text} · ${a.model_id}`, ...hits.map((h) => `- ${h}`), "");
+      const { replaceMm, replaceHalf } = classify(a.response_text);
+      const limit = [replaceMm && `${replaceMm}mm`, replaceHalf && "절반"].filter(Boolean).join(", ") || "숫자 없음";
+      if (hits.length) review.push(`## ${week} · ${r.question.text} · ${a.model_id} · 교체 기준: ${limit}`, ...hits.map((h) => `- ${h}`), "");
     }
   }
 }
