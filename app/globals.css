@@ -3,7 +3,7 @@
   --asphalt: #17191b;
   --rubber: #24272a;
   --edge: #4a4f54;
-  --coin: #e6e8e9;
+  --ink: #e6e8e9;
   --dim: #aeb4b9;
   --paint: #f5c83a;
   --fit: #63e08f;
@@ -13,7 +13,7 @@
 body {
   margin: 0;
   background: var(--asphalt);
-  color: var(--coin);
+  color: var(--ink);
   font: 1rem/1.6 "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   word-break: keep-all;
 }
@@ -52,12 +52,12 @@ button:disabled { opacity: .45; cursor: default; }
 .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .stage-tools { margin-top: 8px; }
 .stage-tools button { flex: 1 1 auto; padding: 0 10px; font-size: .9rem; }
-.mark-oval { fill: none; stroke: var(--fit); stroke-width: 2; }
+.mark-outline { fill: none; stroke: var(--fit); stroke-width: 2; }
 .mark-line { stroke: var(--paint); stroke-width: 2; }
-.mark-rim, .mark-surface { fill: none; stroke-width: 2.5; }
-.mark-rim { stroke: var(--fit); }
-.mark-surface { stroke: var(--paint); }
-.loupe { position: absolute; top: 8px; overflow: hidden; border: 2px solid var(--coin); border-radius: 50%; background: #000; pointer-events: none; }
+.mark-corners, .mark-ends { fill: none; stroke-width: 2.5; }
+.mark-corners { stroke: var(--fit); }
+.mark-ends { stroke: var(--paint); }
+.loupe { position: absolute; top: 8px; overflow: hidden; border: 2px solid var(--ink); border-radius: 50%; background: #000; pointer-events: none; }
 .loupe.left { left: 8px; }
 .loupe.right { right: 8px; }
 .loupe::before, .loupe::after { content: ""; position: absolute; z-index: 1; background: #ff4d3d; }
@@ -89,11 +89,11 @@ th, small { color: var(--dim); font-weight: 400; font-size: .85rem; }
 .howto svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
 .howto ol { padding-left: 1.3em; }
 .howto li { margin-bottom: 8px; }
-.fig-coin { fill: #c9cdd0; }
-.fig-coin-text { fill: #7e8489; font: 700 26px sans-serif; }
+.fig-first { fill: #e0a83c; }
+.fig-second { fill: #dfe6ea; }
+.fig-card-text { fill: #1d1f21; font: 700 13px sans-serif; }
 .fig-tire { fill: #34383c; }
 .fig-line { stroke: var(--paint); stroke-width: 2.5; }
-.fig-hidden { fill: none; stroke: #c9cdd0; stroke-width: 2; stroke-dasharray: 4 4; }
 .fig-label { fill: var(--paint); font: 600 13px sans-serif; }
 footer { margin-top: 32px; color: var(--dim); font-size: .9rem; }
 
@@ -113,7 +113,7 @@ h4 { font-size: 1.05rem; margin: 0; }
 .wheels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .wheels button { flex-direction: column; min-height: 104px; padding: 10px; font-weight: 400; }
 .wheels strong { font-size: 1.6rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.wheels [aria-pressed="true"] { outline: 2px solid var(--coin); outline-offset: 1px; }
+.wheels [aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
 .wheels :focus-visible { outline: 3px solid #8ec5ff; outline-offset: 2px; }
 .grade-enough { --grade: var(--fit); }
 .grade-snow { --grade: var(--paint); }

@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { korean, nextCheck, parseDate, today } from "@/lib/check/dates";
 import { gradeOf, needsGauge } from "@/lib/check/grade";
 import { addReading, changeText, parseHistory, shallowest, WHEELS, wheelStates, type Reading, type Wheel } from "@/lib/check/history";
-import { CoinMeasure } from "./CoinMeasure";
+import { CardMeasure } from "./CardMeasure";
 
-const STORAGE_KEY = "tire-coin-checks-v1";
+const STORAGE_KEY = "tire-checks-v1";
 
 function NextCheck({ suggested, now }: { suggested: string; now: string }) {
   const [date, setDate] = useState(suggested < now ? now : suggested);
@@ -113,9 +113,9 @@ export function CheckFlow({ shops }: { shops: ReactNode }) {
       <section aria-label="측정">
         <h2>{wheel} 바퀴 재기</h2>
         <p className="dim">안쪽과 바깥쪽 홈의 깊이가 다를 수 있으니, 가장 많이 닳은 홈을 재세요.</p>
-        <CoinMeasure key={round}>
+        <CardMeasure key={round}>
           {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 저장</button>}
-        </CoinMeasure>
+        </CardMeasure>
       </section>
 
       {worst && grade && now && (

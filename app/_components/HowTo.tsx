@@ -1,21 +1,24 @@
-export function HowTo({ withGauge = false }: { withGauge?: boolean }) {
+export function HowTo({ withTest = false }: { withTest?: boolean }) {
   return (
-    <details className="howto">
-      <summary>찍는 법</summary>
-      <svg viewBox="0 0 320 150" role="img" aria-label="타이어 세로 홈을 따라 세운 동전을 옆에서 본 그림. 동전 아래쪽이 홈에 잠겨 있다.">
-        <circle cx="160" cy="70" r="58" className="fig-coin" />
-        <text x="160" y="76" textAnchor="middle" className="fig-coin-text">100</text>
-        <path d="M0 108H320V150H0Z" className="fig-tire" />
-        <path d="M20 108H300" className="fig-line" />
-        <path d="M128 118.4A58 58 0 0 0 192 118.4" className="fig-hidden" />
-        <text x="22" y="100" className="fig-label">표면 선</text>
+    <details className="howto" open={withTest}>
+      <summary>재는 법</summary>
+      <svg viewBox="0 0 320 170" role="img" aria-label="첫째 카드는 홈 바닥에, 둘째 카드는 타이어 표면에 닿아 있다. 두 카드의 끝이 어긋난 길이가 홈 깊이다.">
+        <path d="M0 112H320V170H0Z" className="fig-tire" />
+        <rect x="92" y="28" width="106" height="112" rx="6" className="fig-first" />
+        <rect x="104" y="0" width="106" height="112" rx="6" className="fig-second" />
+        <text x="157" y="60" textAnchor="middle" className="fig-card-text">둘째 카드</text>
+        <text x="145" y="131" textAnchor="middle" className="fig-card-text">첫째 카드</text>
+        <path d="M216 112H262M216 140H262M250 112V140" className="fig-line" />
+        <text x="266" y="131" className="fig-label">깊이</text>
+        <text x="8" y="104" className="fig-label">표면</text>
       </svg>
       <ol>
-        {withGauge && <li>게이지로 먼저 재고 적어 둡니다. 동전도 같은 자리에 꽂습니다.</li>}
-        <li>바퀴를 따라 도는 굵은 홈에 동전을 <b>홈 방향으로</b> 세우고 바닥까지 밀어 넣습니다. 옆면 △ 표시가 가리키는 턱은 피합니다.</li>
-        <li>동전을 <b>카메라 쪽 홈 벽에 붙입니다.</b> 벽에서 떨어지면 실제보다 얕게 나올 수 있습니다.</li>
-        <li>휴대폰을 <b>타이어 표면 높이로</b> 낮춰 동전을 정면에서, 화면 폭의 절반 넘게 채워 찍습니다. 위에서 내려다보면 얕게 나옵니다.</li>
-        <li>어두우면 손전등을 비춰 동전 테두리가 보이게 합니다.</li>
+        <li>크기가 같은 카드 두 장을 준비합니다. <b>번호와 이름이 없는 카드</b>가 좋고, 튀어나온 글자가 없어야 합니다.</li>
+        <li>시동을 끄고, 바퀴를 따라 도는 굵은 홈에 <b>첫째 카드</b>를 짧은 쪽부터 바닥까지 꽂습니다. 옆면 △ 표시가 가리키는 턱은 피합니다.</li>
+        <li><b>둘째 카드</b>를 첫째 카드에 붙여 내리다가 타이어 표면에 닿으면 멈춥니다. 두 카드의 옆면을 나란히 맞춥니다.</li>
+        <li>두 장을 가운데에서 꽉 잡고 그대로 빼냅니다. <b>밀렸다면 다시 꽂습니다.</b></li>
+        <li>밝은 곳에서, 카드 <b>바로 위에서</b> 찍습니다. 앞 카드의 네 모서리와 어긋난 끝이 손에 가리지 않게 합니다.</li>
+        {withTest && <li><b>집에서 시험할 때:</b> 책상에 카드를 몇 장 쌓고, 첫째 카드는 책상에, 둘째 카드는 쌓은 카드 위에 닿게 세워 함께 잡습니다.</li>}
       </ol>
     </details>
   );

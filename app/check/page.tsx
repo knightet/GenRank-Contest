@@ -8,8 +8,8 @@ import { loadWeeks, period } from "@/lib/tires/store";
 import { tallyAnswers } from "@/lib/tires/tally";
 
 export const metadata: Metadata = {
-  title: "내 타이어 — 동전 하나, 겨울 타이어",
-  description: "100원 동전으로 네 바퀴의 홈 깊이를 재고, 교체할 때인지와 대전 타이어 가게를 확인합니다.",
+  title: "내 타이어 — 카드 두 장, 겨울 타이어",
+  description: "카드 두 장으로 네 바퀴의 홈 깊이를 재고, 교체할 때인지와 대전 타이어 가게를 확인합니다.",
 };
 
 export default function CheckPage() {
@@ -19,7 +19,7 @@ export default function CheckPage() {
   return (
     <main>
       <header>
-        <h1>100원으로 재는 내 타이어</h1>
+        <h1>카드 두 장으로 재는 내 타이어</h1>
         <p>차에 타기 전에 네 바퀴의 홈 깊이를 재고, 모자라면 대전에서 갈 가게를 찾습니다.</p>
         {weeks.length > 0 && (
           <>

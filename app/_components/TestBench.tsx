@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { TestRecord } from "@/lib/measure/records";
-import { CoinMeasure } from "./CoinMeasure";
+import { CardMeasure } from "./CardMeasure";
 import { GaugeForm } from "./GaugeForm";
 import { loadRecords, RecordTable, saveRecords } from "./RecordTable";
 
@@ -19,14 +19,14 @@ export function TestBench() {
   }
 
   function add(record: Omit<TestRecord, "id">) {
-    store([...records, { ...record, id: `${Date.now()}-${records.length}`, label: record.label || `타이어 ${records.length + 1}` }]);
+    store([...records, { ...record, id: `${Date.now()}-${records.length}`, label: record.label || `${records.length + 1}번째` }]);
     setRound(round + 1);
   }
 
   return (
     <>
       <section aria-label="측정">
-        <CoinMeasure key={round}>{(depth) => <GaugeForm coinMm={depth} onAdd={add} />}</CoinMeasure>
+        <CardMeasure key={round}>{(depth) => <GaugeForm photoMm={depth} onAdd={add} />}</CardMeasure>
         {message && <p className="warn" role="alert">{message}</p>}
       </section>
       <RecordTable records={records} onDelete={(id) => store(records.filter((r) => r.id !== id))} />

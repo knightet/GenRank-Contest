@@ -4,7 +4,7 @@ import { loadWeeks, period } from "@/lib/tires/store";
 import { tallyAnswers, type Tally } from "@/lib/tires/tally";
 
 export const metadata: Metadata = {
-  title: "AI가 타이어에 대해 한 말 — 동전 하나, 겨울 타이어",
+  title: "AI가 타이어에 대해 한 말 — 카드 두 장, 겨울 타이어",
   description: "AI의 타이어 답변에서 홈 깊이와 재는 방법을 말한 답변이 몇 편인지 셌습니다.",
 };
 

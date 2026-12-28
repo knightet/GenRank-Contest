@@ -5,7 +5,7 @@ import { daejeonShops, SHOP_WEEKS } from "@/lib/tires/shops";
 import { loadWeeks, period } from "@/lib/tires/store";
 
 export const metadata: Metadata = {
-  title: "대전 타이어 가게 — 동전 하나, 겨울 타이어",
+  title: "대전 타이어 가게 — 카드 두 장, 겨울 타이어",
   description: "“대전 타이어 교체 잘하는 곳”을 물었을 때 AI 서비스들이 이름을 부른 가게와 지도 링크입니다.",
 };
 

@@ -5,12 +5,12 @@ export default function Page() {
   return (
     <main>
       <header>
-        <p className="tag">주차장 시험 도구</p>
-        <h1>동전 하나, 겨울 타이어</h1>
-        <p>홈에 꽂은 100원 동전을 찍어 깊이를 재고, 게이지 값과 얼마나 다른지 적습니다.</p>
+        <p className="tag">측정 시험 도구</p>
+        <h1>카드 두 장, 겨울 타이어</h1>
+        <p>카드 두 장으로 홈 깊이를 재고, 실제 깊이와 얼마나 다른지 적습니다.</p>
       </header>
 
-      <HowTo withGauge />
+      <HowTo withTest />
 
       <TestBench />
 

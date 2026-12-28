@@ -1,37 +1,33 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type { Light, TestRecord } from "@/lib/measure/records";
+import { CARD_THICKNESS_MM } from "@/lib/measure/cardStep";
+import type { TestRecord } from "@/lib/measure/records";
 
-export function GaugeForm({ coinMm, onAdd }: { coinMm: number; onAdd: (record: Omit<TestRecord, "id">) => void }) {
-  const [gauge, setGauge] = useState("");
+export function GaugeForm({ photoMm, onAdd }: { photoMm: number; onAdd: (record: Omit<TestRecord, "id">) => void }) {
+  const [text, setText] = useState("");
   const [label, setLabel] = useState("");
-  const [light, setLight] = useState<Light>("낮");
-  const gaugeMm = Number(gauge.replace(",", "."));
-  const gaugeOk = gauge.trim() !== "" && gaugeMm >= 0 && gaugeMm <= 12;
+  const actualMm = Number(text.replace(",", "."));
+  const valid = text.trim() !== "" && actualMm >= 0 && actualMm <= 12;
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (gaugeOk) onAdd({ label: label.trim(), light, coinMm, gaugeMm });
+    if (valid) onAdd({ label: label.trim(), photoMm, actualMm });
   }
 
   return (
     <form onSubmit={submit}>
       <label>
-        게이지 값 (mm)
-        <input inputMode="decimal" value={gauge} onChange={(e) => setGauge(e.target.value)} placeholder="예: 3.4" aria-invalid={gauge !== "" && !gaugeOk} />
+        실제 깊이 (mm)
+        <input inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} placeholder="예: 3.4" aria-invalid={text !== "" && !valid} />
       </label>
+      <p className="dim">차에서는 게이지로 잰 값을, 집에서는 쌓은 카드 장수 × {CARD_THICKNESS_MM}을 적습니다. 4장이면 {(4 * CARD_THICKNESS_MM).toFixed(2)}입니다.</p>
       <label>
-        타이어 이름
-        <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="예: 우리 차 앞 왼쪽" maxLength={30} />
+        잰 곳
+        <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="예: 앞 왼쪽 안쪽 홈" maxLength={30} />
       </label>
-      <div className="modes" role="group" aria-label="밝기">
-        {(["낮", "밤"] as const).map((v) => (
-          <button key={v} type="button" aria-pressed={light === v} onClick={() => setLight(v)}>{v}</button>
-        ))}
-      </div>
-      {gauge !== "" && !gaugeOk && <p className="warn">0에서 12 사이의 숫자로 적어 주세요.</p>}
-      <button type="submit" className="primary wide" disabled={!gaugeOk}>표에 넣기</button>
+      {text !== "" && !valid && <p className="warn">0에서 12 사이의 숫자로 적어 주세요.</p>}
+      <button type="submit" className="primary wide" disabled={!valid}>표에 넣기</button>
     </form>
   );
 }
