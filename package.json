@@ -4,6 +4,9 @@
   "private": true,
   "description": "100원 동전 사진으로 타이어 홈 깊이를 재는 도구",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

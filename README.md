@@ -60,6 +60,11 @@ npm run build
 npm start -- -H 0.0.0.0   # 같은 와이파이의 휴대폰에서 http://<컴퓨터 주소>:3000
 ```
 
+## 배포
+Vercel에서 이 저장소를 가져오면 추가 설정 없이 빌드됩니다. 화면은 저장소의 `data/weeks/`만 읽으므로 **Vercel에는 `GENRANK_API_KEY`를 넣지 않습니다.**
+
+매주 월요일 `weekly-collect`가 새 측정 주를 커밋하면 다시 배포됩니다. 이 작업에만 GitHub Actions secret `GENRANK_API_KEY`가 필요합니다.
+
 ## 한계
 참고용 측정입니다. 공기압, 제조일, 편마모, 균열은 알 수 없습니다. 3mm 근처라면 정비소에서 게이지로 확인하세요.
 

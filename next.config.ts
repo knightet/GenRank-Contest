@@ -1,10 +1,34 @@
 import type { NextConfig } from "next";
 
+// 사진과 측정값이 다른 서버로 나가지 못하게 연결과 양식 전송을 이 사이트로 제한한다.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data:",
+  "connect-src 'self'",
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const config: NextConfig = {
   // 심사 규칙과 헷갈리지 않게 AI용 안내 파일(AGENTS.md)을 자동으로 만들지 않는다.
   agentRules: false,
   experimental: { agentUpgrade: false },
+  poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Content-Security-Policy", value: CSP },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      ],
+    },
+  ],
 };
 
 export default config;
