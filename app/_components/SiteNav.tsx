@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 const LINKS = [
-  { href: "/", label: "홈 깊이 재기" },
-  { href: "/shops", label: "대전 타이어 가게" },
+  { href: "/check", label: "내 타이어" },
+  { href: "/shops", label: "대전 가게" },
   { href: "/answers", label: "AI가 한 말" },
+  { href: "/", label: "시험 도구" },
 ];
 
 export function SiteNav() {

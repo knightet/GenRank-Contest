@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { toQuestionRecord, type QuestionResults } from "../lib/genrank/toQuestionRecord";
 import { classify, matchedSentences } from "../lib/tires/classify";
 import { DAEJEON_SLUG } from "../lib/tires/questions";
-import { daejeonShops, kakaoMapUrl } from "../lib/tires/shops";
+import { kakaoMapUrl } from "../lib/tires/maps";
+import { daejeonShops } from "../lib/tires/shops";
 import { tallyAnswers } from "../lib/tires/tally";
 import type { AnswerRecord, WeekFile } from "../lib/tires/types";
 
