@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { daysUntil, korean, nextCheck, parseDate, today } from "@/lib/check/dates";
 import { gradeOf, needsGauge } from "@/lib/check/grade";
-import { addReading, changeText, parseHistory, shallowest, WHEELS, wheelStates, type Reading, type Wheel } from "@/lib/check/history";
+import { addReading, changeText, parseLog, shallowest, tireNumber, WHEELS, wheelStates, type Log, type Reading, type Wheel } from "@/lib/check/history";
+import { mergeLogs } from "@/lib/check/log";
 import { shopMemo } from "@/lib/check/memo";
 import { wearForecast } from "@/lib/check/wear";
 import { regionOf, type Region } from "@/lib/regions";
 import type { SnowByRegion } from "@/lib/weather";
 import type { Criterion } from "@/lib/tires/criteria";
+import { Backup } from "./Backup";
 import { AiCriteria } from "./AiCriteria";
 import { CardMeasure } from "./CardMeasure";
 import { RegionMap } from "./RegionMap";
@@ -18,10 +20,12 @@ import { RegionShops } from "./RegionShops";
 import { CarView } from "./CarView";
 import { NextSteps } from "./NextSteps";
 import { SnowSoon } from "./SnowSoon";
+import { Trend } from "./Trend";
 import { TryDepth } from "./TryDepth";
 import { Weather } from "./Weather";
 
 const HISTORY_KEY = "tire-checks-v1";
+const REPLACED_KEY = "tire-replaced-v1";
 const NEXT_KEY = "tire-next-v1";
 const REGION_KEY = "tire-region-v1";
 
@@ -61,7 +65,7 @@ type Props = {
 };
 
 export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
-  const [saved, setSaved] = useState<Reading[]>([]);
+  const [saved, setSaved] = useState<Log>({ readings: [], replaced: [] });
   const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
   const [region, setRegion] = useState<Region | null>(regionOf(exampleRegion?.slug ?? null));
@@ -71,12 +75,12 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
   const [round, setRound] = useState(0);
   const [message, setMessage] = useState("");
   const top = useRef<HTMLElement>(null);
-  const jump = useRef(false);
+  const jump = useRef<"result" | "trend" | null>(null);
 
   useEffect(() => {
     setNow(today());
     try {
-      setSaved(parseHistory(localStorage.getItem(HISTORY_KEY)));
+      setSaved(parseLog(localStorage.getItem(HISTORY_KEY), localStorage.getItem(REPLACED_KEY)));
       setNext(localStorage.getItem(NEXT_KEY) ?? "");
       const chosen = regionOf(localStorage.getItem(REGION_KEY));
       if (chosen) setRegion(chosen);
@@ -87,15 +91,17 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
 
   // 결과가 그려진 다음에 결과가 보이는 곳으로 옮긴다.
   useEffect(() => {
-    if (jump.current) top.current?.scrollIntoView();
-    jump.current = false;
+    if (jump.current === "result") top.current?.scrollIntoView();
+    if (jump.current === "trend") document.getElementById("trend")?.scrollIntoView();
+    jump.current = null;
   }, [round]);
 
-  function store(readings: Reading[], nextDate: string) {
-    setSaved(readings);
+  function store(log: Log, nextDate: string) {
+    setSaved(log);
     setNext(nextDate);
     try {
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(readings));
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(log.readings));
+      localStorage.setItem(REPLACED_KEY, JSON.stringify(log.replaced));
       localStorage.setItem(NEXT_KEY, nextDate);
       setMessage("");
     } catch {
@@ -105,12 +111,12 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
 
   function save(mm: number) {
     const date = today();
-    const readings = addReading(saved, { wheel, mm, date });
-    store(readings, "");
+    const log = { ...saved, readings: addReading(saved.readings, { wheel, mm, date, tire: tireNumber(saved.replaced, wheel) }) };
+    store(log, "");
     setNow(date);
-    setWheel(wheelStates(readings).find((s) => !s.current)?.wheel ?? wheel);
+    setWheel(wheelStates(log).find((s) => !s.current)?.wheel ?? wheel);
     setRound(round + 1);
-    jump.current = true;
+    jump.current = "result";
   }
 
   function chooseRegion(r: Region) {
@@ -123,10 +129,17 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
     }
   }
 
+  /** 보관한 기록을 지금 기록에 합치고 그래프로 옮긴다. */
+  function load(file: Log) {
+    store(mergeLogs(saved, file), next);
+    setRound(round + 1);
+    jump.current = "trend";
+  }
+
   function preview(readings: Reading[] | null) {
     setExample(readings);
     setRound(round + 1);
-    jump.current = true;
+    jump.current = "result";
   }
 
   function choose(w: Wheel) {
@@ -135,7 +148,8 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
     setRound(round + 1);
   }
 
-  const states = wheelStates(example ?? saved);
+  const log = example ? { readings: example, replaced: [] } : saved;
+  const states = wheelStates(log);
   const worst = shallowest(states);
   const grade = worst && gradeOf(worst.mm);
   const left = states.filter((s) => !s.current).length;
@@ -188,13 +202,27 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
         </section>
   );
 
+  // 잰 날이 하루뿐이면 남은 바퀴를 재는 일이 먼저라 아래에 둔다.
+  const compared = new Set(log.readings.map((r) => r.date)).size > 1;
+  const trend = log.readings.length > 0 && (
+    <Trend
+      key={example ? "example" : "saved"}
+      log={log}
+      now={now || log.readings.at(-1)!.date}
+      onChange={example ? undefined : (changed) => store(changed, next)}
+      onImport={example ? undefined : load}
+    />
+  );
+
   if (!worst || !grade) {
     return (
       <>
         <div className="pair hero"><div>{intro}<SnowSoon initial={snow} /></div><TryDepth criteria={criteria} source={source} /></div>
         <div className="pair"><div id="region">{place}{region && !picking && <div className="wide-only"><RegionMap initial={snow} selected={region.slug} onSelect={chooseRegion} /></div>}</div><div>{wheels}{measuring}</div></div>
+        {trend}
         <div className="pair"><div>{finding}</div><div>{comparison}</div></div>
         <a className="button wide" href={region ? `/shops/${region.slug}` : "/shops"}>AI가 말한 {region?.name ?? "지역별"} 가게 보기</a>
+        {!trend && <Backup log={saved} now={now} onImport={load} />}
       </>
     );
   }
@@ -212,7 +240,7 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
             {states.map(({ wheel: w, current, previous }) => current && previous && <li key={w}>{w}: {changeText(current.mm, previous.mm)}</li>)}
           </ul>
           {wear ? (
-            <p>이 속도로 닳으면 {wear.wheel} 바퀴는 <b>{korean(wear.date)}쯤 3mm</b>가 됩니다. 두 번 잰 값으로 어림한 날짜입니다.</p>
+            <p>이 속도로 닳으면 {wear.wheel} 바퀴는 <b>{korean(wear.date)}쯤 3mm</b>가 됩니다. {wear.days}일 동안 잰 값으로 어림한 날짜입니다.</p>
           ) : (
             !twice && worst.mm > 3 && <p>다음에 한 번 더 재면 언제 3mm가 될지 알려 드립니다.</p>
           )}
@@ -224,6 +252,7 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
           <NextSteps grade={grade.id} memo={shopMemo(states)} date={now && planned >= now ? planned : ""} region={region?.name ?? null} />
         </div>
       </div>
+      {compared && trend}
       <div className="pair">
         <div>{measuring}{comparison}</div>
         <div>
@@ -231,11 +260,12 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
           {!example && now && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}
         </div>
       </div>
+      {!compared && trend}
       <section id="shops">
         <h2>{region ? `${region.name} 타이어 가게` : "타이어 가게"}</h2>
         {region ? <RegionShops key={region.slug} region={region} initial={region.slug === exampleRegion?.slug ? exampleRegion.shops : null} /> : <p>위에서 운전하는 지역을 누르면 가게가 나옵니다.</p>}
       </section>
-      {!example && <button type="button" className="small erase" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([], "")}>측정값 모두 지우기</button>}
+      {!example && <button type="button" className="small erase" onClick={() => confirm("이 휴대폰에 저장한 측정값과 교체 표시를 모두 지울까요?") && store({ readings: [], replaced: [] }, "")}>측정값 모두 지우기</button>}
     </>
   );
 }

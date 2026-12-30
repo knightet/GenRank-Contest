@@ -11,12 +11,14 @@ import { loadWeeks, period } from "@/lib/tires/store";
 
 export const metadata: Metadata = {
   title: "네 바퀴 측정 결과 예시",
-  description: "뒤 왼쪽 바퀴가 2.6mm로 나온 예시로, 교체 안내와 AI 기준 비교, 지역 가게, 다음 점검일을 미리 봅니다.",
+  description: "뒤 왼쪽 바퀴가 2.6mm로 나온 예시로, 교체 안내와 바퀴별 추이, AI 기준 비교, 지역 가게, 다음 점검일을 미리 봅니다.",
   alternates: { canonical: "/example" },
 };
 
 /** 결과 화면을 미리 보는 값. 실제로 잰 값이 아니다. */
 const EXAMPLE = [
+  { date: "2026-02-28", mm: [5.9, 5.5, 5.2, 5.0] },
+  { date: "2026-05-30", mm: [5.5, 5.2, 4.4, 4.5] },
   { date: "2026-08-30", mm: [5.1, 4.8, 3.6, 3.9] },
   { date: "2026-12-27", mm: [4.6, 4.4, 2.6, 3.1] },
 ];

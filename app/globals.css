@@ -210,7 +210,7 @@ a.button.primary { color: #17191b; }
 .weather .snow { background: #dfeaf2; color: #17191b; }
 .weather .snow b { color: #17191b; }
 h3 { margin: 18px 0 4px; font-size: 1.05rem; }
-#measure, #shops, #region { scroll-margin-top: 12px; }
+#measure, #shops, #region, #trend { scroll-margin-top: 12px; }
 
 .region-map { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 14px 0; padding: 0; }
 .region-map button, .region-map a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--rubber); color: var(--ink); font-size: .84rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; flex-direction: column; line-height: 1.15; }
@@ -239,13 +239,44 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .next { margin-top: 28px; }
 .wide-only { display: none; }
 
+.trend .pair { margin-top: 0; }
+.wheels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.wheels button { padding: 0 4px; }
+.wheels [aria-pressed="true"] { background: var(--paint); border-color: var(--paint); color: #17191b; font-weight: 700; }
+.trend-chart { margin: 12px 0; }
+.trend-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.trend-chart text { fill: var(--dim); font-size: 11px; }
+.trend-chart text.on { fill: var(--ink); font-weight: 700; }
+.trend-chart path, .trend-chart polyline { fill: none; }
+.grid, .cross { stroke: var(--edge); stroke-width: 1; }
+.line-3 { stroke: #ffa24d; stroke-width: 1.5; }
+.line-16 { stroke: #ff8a7a; stroke-width: 1.5; }
+.other { stroke: #858b91; stroke-width: 1.5; stroke-linejoin: round; }
+.other-dot { fill: #858b91; }
+.mine { stroke: var(--paint); stroke-width: 2.5; stroke-linejoin: round; }
+.mine-dot { fill: var(--paint); stroke: var(--asphalt); stroke-width: 2; }
+.error { fill: var(--paint); opacity: .16; }
+.error-one { stroke: var(--paint); stroke-width: 6; opacity: .25; }
+.guess { stroke: var(--paint); stroke-width: 2; stroke-dasharray: 3 5; stroke-linecap: round; }
+.change { stroke: var(--ink); stroke-width: 1.5; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin: 6px 0 8px; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.readout > b { grid-column: 1 / 3; }
+.readout span { color: var(--dim); }
+.readout .is-mine { color: var(--ink); }
+.trend details { margin-top: 12px; }
+.trend summary { min-height: 44px; padding: 9px 0; cursor: pointer; }
+.scroll { overflow-x: auto; }
+.scroll th, .scroll td:first-child { white-space: nowrap; }
+.scroll td, .scroll th { font-size: .85rem; }
+.backup { margin-top: 16px; }
+
 /* 넓은 화면에서는 이어지는 두 덩어리를 나란히 놓는다. */
 @media (min-width: 960px) {
   main, nav { max-width: 1112px; }
   main { padding-top: 36px; }
   h1 { font-size: 3.4rem; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start; }
-  .pair + .pair, .pair + section { margin-top: 64px; }
+  .pair + .pair, .pair + section, section + .pair { margin-top: 64px; }
   .pair > *, .pair > div > :first-child { margin-top: 0; }
   .hero { align-items: center; }
   .hero h1 { font-size: 4.6rem; }
