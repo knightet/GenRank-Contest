@@ -1,46 +1,5 @@
-/* 색 이름은 열 가지뿐이고, 쓰임을 하나씩만 준다. 밤 주차장의 아스팔트와 도로 표시선에서 가져왔다.
-   기기를 밝은 화면으로 쓰는 사람에게는 같은 이름에 낮의 콘크리트 바닥 색을 준다(아래 light 묶음).
-   두 화면의 대비와 쓰지 않기로 한 것(그라데이션, 이모지, 색 띠)은 tests/design.test.ts가 지킨다. 까닭은 docs/design.md에 있다.
-   사진 위(.stage)와 화면에 대고 재기(.screen-gauge)는 늘 어두운 색을 쓴다. 사진과 카드 위에서 선이 보여야 하기 때문이다. */
-:root, .stage, .screen-gauge {
-  color-scheme: dark;
-  --asphalt: #17191b; /* 바탕. 밤 주차장에서 눈이 부시지 않게 어둡다 */
-  --rubber: #24272a;  /* 한 덩어리로 읽을 칸의 바탕 */
-  --edge: #4a4f54;    /* 칸과 버튼의 테두리 */
-  --ink: #e6e8e9;     /* 본문 글자. 바탕과의 대비 14.3 */
-  --dim: #aeb4b9;     /* 출처와 덧붙이는 말. 대비 8.4 */
-  --paint: #f5c83a;   /* 도로 표시선의 노랑. 누를 것과 꼭 읽을 숫자에만 쓴다 */
-  --fit: #63e08f;     /* 넉넉함, 맞게 눌렀음 */
-  --bad: #ff9a80;     /* 교체, 오류 */
-  --soon: #ffa24d;    /* 곧 교체, 3mm 선 */
-  --snow: #dfeaf2;    /* 눈 예보에만 쓴다 */
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --asphalt: #f3f2ed; /* 바탕. 한낮 주차장의 콘크리트 바닥 */
-    --rubber: #e7e5de;
-    --edge: #7c8287;
-    --ink: #17191b;     /* 대비 15.7 */
-    --dim: #40464b;     /* 대비 8.5 */
-    --paint: #5e4500;   /* 햇빛 아래서도 읽히게 짙게 한 표시선 색 */
-    --fit: #0a5229;
-    --bad: #8f1d12;
-    --soon: #703600;
-    --snow: #1c4a73;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--asphalt);
-  color: var(--ink);
-  font: 1rem/1.6 "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  word-break: keep-all;
-}
-main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
-h1 { font: 400 clamp(2.1rem, 9.4vw, 2.7rem)/1.18 var(--road), "Noto Sans KR", sans-serif; letter-spacing: -.01em; margin: 0 0 10px; }
-h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 8px; }
+/* 칸마다의 모양. 색 이름과 글꼴, 본문 틀은 first-paint.css에, 폭에 따라 달라지는 배치는 widths.css에 있다.
+   쓰지 않기로 한 것(그라데이션, 이모지, 색 띠)은 tests/design.test.ts가 세 파일 모두에서 지킨다. */
 p { margin: 0 0 10px; }
 section { margin-top: 32px; }
 
@@ -157,6 +116,9 @@ h4 { font-size: 1.05rem; margin: 0; }
 .notice { margin-bottom: 12px; }
 .notice button, .notice .button { display: flex; width: fit-content; margin-top: 8px; }
 .due b { color: var(--paint); font-size: 1.15rem; margin-right: 6px; }
+/* 다시 온 사람에게 지난 방문 뒤 달라진 것을 맨 위에서 알리는 줄 */
+.back { margin: 8px 0 12px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--paint); }
+.back a { white-space: nowrap; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .choices .primary { grid-column: 1 / 3; min-height: 56px; font-size: 1.1rem; }
 .after { margin: 14px 0; }
@@ -167,7 +129,6 @@ h4 { font-size: 1.05rem; margin: 0; }
 .steps pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 8px; background: var(--rubber); font: inherit; white-space: pre-wrap; user-select: text; }
 .erase { margin-top: 24px; }
 .data-notice { max-width: 608px; margin: 6px auto 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--paint); background: var(--rubber); font-size: .9rem; }
-@media (max-width: 640px) { .data-notice { margin-inline: 16px; } }
 .names td:last-child { text-align: left; white-space: normal; }
 .names th:last-child { text-align: left; }
 .names td:first-child { white-space: nowrap; }
@@ -352,33 +313,3 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .scroll th, .scroll td:first-child { white-space: nowrap; }
 .scroll td, .scroll th { font-size: .85rem; }
 .backup { margin-top: 16px; }
-
-/* 넓은 화면에서는 이어지는 두 덩어리를 나란히 놓는다. */
-@media (min-width: 960px) {
-  main, nav { max-width: 1112px; }
-  main { padding-top: 36px; }
-  h1 { font-size: 3.4rem; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start; }
-  .pair + .pair, .pair + section, section + .pair { margin-top: 64px; }
-  .pair > *, .pair > div > :first-child { margin-top: 0; }
-  .hero { align-items: center; }
-  .hero h1 { font-size: 4.6rem; }
-  .lead { max-width: 24em; font-size: 1.2rem; }
-  .data-notice { max-width: 1080px; }
-  .region-map button, .region-map a { min-height: 50px; font-size: .95rem; }
-  .shops { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
-  .shop-tools { max-width: 524px; }
-  main > .wide { display: flex; max-width: 524px; }
-  .pair + .wide { margin-top: 40px; }
-  .wide-only { display: block; }
-}
-
-/* 가장 좁은 휴대폰(폭 320px). scripts/phone.mjs가 화면 밖으로 나간다고 잡아낸 세 곳을 줄인다. */
-@media (max-width: 359px) {
-  nav { gap: 10px; }
-  nav a { font-size: .88rem; }
-  .shops li { flex-wrap: wrap; }
-  .shops .row { margin-left: auto; }
-  .scroll th { white-space: normal; }
-  .scroll td, .scroll th { padding: 6px 2px; font-size: .8rem; }
-}

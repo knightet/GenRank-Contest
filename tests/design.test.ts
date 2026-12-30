@@ -2,7 +2,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-const css = readFileSync("app/globals.css", "utf8");
+const SHEETS = ["app/first-paint.css", "app/globals.css", "app/widths.css"];
+/** 색 이름은 첫 HTML에 넣는 파일에 있다. 금지한 것은 세 파일을 모두 본다. */
+const css = SHEETS.map((f) => readFileSync(f, "utf8")).join("\n");
 /** 어두운 화면의 색과, 기기를 밝게 쓰는 사람에게 주는 색 */
 const [darkCss, lightCss] = css.split("@media (prefers-color-scheme: light)");
 const THEMES = { 어두운: darkCss, 밝은: lightCss.slice(0, lightCss.indexOf("\n}")) };

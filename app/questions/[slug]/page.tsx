@@ -8,6 +8,7 @@ import { replacementCriteria } from "@/lib/tires/criteria";
 import { depthByWeek } from "@/lib/tires/findings";
 import { QUESTIONS } from "@/lib/tires/questions";
 import { weeksNow } from "@/lib/genrank/live";
+import { questionShareImage } from "@/lib/site";
 import { onlyQuestion, period } from "@/lib/tires/store";
 import { tallyAnswers } from "@/lib/tires/tally";
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `“${text}” AI 답변`,
     description: `AI의 답변 ${tally.all.total}편 중 타이어 홈 깊이나 마모 한계를 말한 답변은 ${tally.all.criteria}편입니다. 주별, AI 서비스별로 셌습니다.`,
     alternates: { canonical: `/questions/${slug}` },
+    openGraph: questionShareImage({ slug, text }),
   };
 }
 

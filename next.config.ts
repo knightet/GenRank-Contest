@@ -18,6 +18,8 @@ const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   poweredByHeader: false,
+  // 첫 HTML에 넣는 스타일 파일은 서버가 화면을 다시 만들 때도 읽으므로 함께 배포한다.
+  outputFileTracingIncludes: { "/*": ["./app/first-paint.css"] },
   turbopack: { root: import.meta.dirname },
   // 처음 공개한 주소로 들어온 사람도 첫 화면으로 보낸다.
   redirects: async () => [

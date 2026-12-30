@@ -1,0 +1,52 @@
+/* 첫 HTML 안에 그대로 들어가는 스타일이다(app/layout.tsx가 <style>로 넣는다).
+   스타일 파일을 못 받은 때(끊긴 인터넷, 느린 주차장)에도 바탕색, 글자색, 글꼴, 본문 폭은 맞게 나온다.
+   여기 있는 것: 색 이름 열 가지(어두운 화면과 밝은 화면), 글꼴 두 가지, 본문 틀과 그 폭.
+   칸마다의 모양은 globals.css, 폭에 따라 달라지는 배치는 widths.css에 있다. */
+/* 색 이름은 열 가지뿐이고, 쓰임을 하나씩만 준다. 밤 주차장의 아스팔트와 도로 표시선에서 가져왔다.
+   기기를 밝은 화면으로 쓰는 사람에게는 같은 이름에 낮의 콘크리트 바닥 색을 준다(아래 light 묶음).
+   두 화면의 대비와 쓰지 않기로 한 것(그라데이션, 이모지, 색 띠)은 tests/design.test.ts가 지킨다. 까닭은 docs/design.md에 있다.
+   사진 위(.stage)와 화면에 대고 재기(.screen-gauge)는 늘 어두운 색을 쓴다. 사진과 카드 위에서 선이 보여야 하기 때문이다. */
+:root, .stage, .screen-gauge {
+  color-scheme: dark;
+  --asphalt: #17191b; /* 바탕. 밤 주차장에서 눈이 부시지 않게 어둡다 */
+  --rubber: #24272a;  /* 한 덩어리로 읽을 칸의 바탕 */
+  --edge: #4a4f54;    /* 칸과 버튼의 테두리 */
+  --ink: #e6e8e9;     /* 본문 글자. 바탕과의 대비 14.3 */
+  --dim: #aeb4b9;     /* 출처와 덧붙이는 말. 대비 8.4 */
+  --paint: #f5c83a;   /* 도로 표시선의 노랑. 누를 것과 꼭 읽을 숫자에만 쓴다 */
+  --fit: #63e08f;     /* 넉넉함, 맞게 눌렀음 */
+  --bad: #ff9a80;     /* 교체, 오류 */
+  --soon: #ffa24d;    /* 곧 교체, 3mm 선 */
+  --snow: #dfeaf2;    /* 눈 예보에만 쓴다 */
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --asphalt: #f3f2ed; /* 바탕. 한낮 주차장의 콘크리트 바닥 */
+    --rubber: #e7e5de;
+    --edge: #7c8287;
+    --ink: #17191b;     /* 대비 15.7 */
+    --dim: #40464b;     /* 대비 8.5 */
+    --paint: #5e4500;   /* 햇빛 아래서도 읽히게 짙게 한 표시선 색 */
+    --fit: #0a5229;
+    --bad: #8f1d12;
+    --soon: #703600;
+    --snow: #1c4a73;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--asphalt);
+  color: var(--ink);
+  font: 1rem/1.6 "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  word-break: keep-all;
+}
+main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font: 400 clamp(2.1rem, 9.4vw, 2.7rem)/1.18 var(--road), "Noto Sans KR", sans-serif; letter-spacing: -.01em; margin: 0 0 10px; }
+h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 8px; }
+/* 폭 960px부터는 두 덩어리를 나란히 놓으므로 본문 틀을 넓히고 제목을 키운다(나머지는 widths.css). */
+@media (min-width: 960px) {
+  main { max-width: 1112px; padding-top: 36px; }
+  h1 { font-size: 3.4rem; }
+}

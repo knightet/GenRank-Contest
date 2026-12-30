@@ -20,6 +20,9 @@ import { RegionMap } from "./RegionMap";
 import { RegionPicker } from "./RegionPicker";
 import type { ShopListData } from "@/lib/tires/list";
 import { RegionShops } from "./RegionShops";
+import { useLastVisit } from "./useLastVisit";
+import { backLine, type RegionShift } from "@/lib/check/back";
+import { newWeeksSince } from "@/lib/tires/weekly";
 import { CarView } from "./CarView";
 import { NextSteps } from "./NextSteps";
 import { ScreenGauge } from "./ScreenGauge";
@@ -63,6 +66,9 @@ type Props = {
   updates?: ReactNode;
   /** 이번 측정 주에 달라진 것과 다음에 바뀌는 날 */
   week?: ReactNode;
+  /** 측정 주의 목록(새 주부터)과 지역마다 이번 주에 바뀐 가게 이름 수. 다시 온 사람에게 맨 위에서 알린다. */
+  weekList?: string[];
+  shopShift?: Record<string, RegionShift>;
   /** 처음부터 예시 값으로 결과를 보여 줄 때. 저장하지 않는다. */
   example?: Reading[];
   /** 예시에서 처음에 보여 줄 지역과 그 가게 목록 */
@@ -76,7 +82,7 @@ type Props = {
   finding: ReactNode;
 };
 
-export function CheckFlow({ intro, updates, week, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
+export function CheckFlow({ intro, updates, week, weekList = [], shopShift, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
   const [saved, setSaved] = useState<Log>({ readings: [], replaced: [] });
   const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
@@ -87,6 +93,7 @@ export function CheckFlow({ intro, updates, week, example: given, exampleRegion,
   const [round, setRound] = useState(0);
   const [message, setMessage] = useState("");
   const top = useRef<HTMLElement>(null);
+  const lastVisit = useLastVisit(weekList[0]);
   const jump = useRef<"result" | "trend" | null>(null);
 
   useEffect(() => {
@@ -174,6 +181,7 @@ export function CheckFlow({ intro, updates, week, example: given, exampleRegion,
   const days = worst && now && parseDate(planned) ? daysUntil(now, planned) : null;
 
   const agree = worst ? compareDepth(criteria, worst.mm) : null;
+  const back = lastVisit && !example ? backLine({ weeks: newWeeksSince(weekList, lastVisit.week), region: region?.name, shops: region ? shopShift?.[region.slug] : null }) : null;
   const wear = wearForecast(states);
   const twice = states.some((s) => s.current && s.previous);
 
@@ -190,6 +198,7 @@ export function CheckFlow({ intro, updates, week, example: given, exampleRegion,
         {!example && worst && days !== null && (
           <p className="due"><b>{days > 0 ? `다음 점검까지 ${days}일` : "다시 잴 때입니다"}</b> {korean(planned)} · 지난 점검 {korean(worst.date)}</p>
         )}
+        {back && <p className="back">{back} <a href="#shops">바뀐 가게 보기</a></p>}
         {!example && !worst && <h2>잴 바퀴를 고르세요</h2>}
         <CarView states={states} selected={wheel} onSelect={choose} />
         {message && <p className="warn" role="alert">{message}</p>}
