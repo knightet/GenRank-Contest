@@ -4,15 +4,16 @@ import { classify, matchedSentences } from "../lib/tires/classify";
 import { compareDepth, replacementCriteria } from "../lib/tires/criteria";
 import { DAEJEON_SLUG } from "../lib/tires/questions";
 import { kakaoMapUrl } from "../lib/tires/maps";
+import { changedMinds, depthByWeek, evidence, quietPeriod, WINTER_SLUG } from "../lib/tires/findings";
 import { daejeonShops } from "../lib/tires/shops";
 import { tallyAnswers } from "../lib/tires/tally";
 import type { AnswerRecord, WeekFile } from "../lib/tires/types";
 
 const answer = (service: string, names: string[], extra: Partial<AnswerRecord> = {}): AnswerRecord => ({
-  serviceId: service, service, criteria: false, method: false, pressure: false, replaceMm: null, replaceHalf: false, names, ...extra,
+  serviceId: service, service, criteria: false, method: false, pressure: false, replaceMm: null, replaceHalf: false, quote: null, temperature: false, names, ...extra,
 });
 const week = (date: string, answers: AnswerRecord[]): WeekFile => ({
-  week: date, collectedAt: "", source: "GenRank.com", questions: [{ slug: DAEJEON_SLUG, text: "대전 질문", answers }],
+  week: date, collectedAt: "", source: "GenRank.com", questions: [{ slug: DAEJEON_SLUG, text: "대전 질문", answers, brands: {} }],
 });
 
 describe("classify", () => {
@@ -53,13 +54,14 @@ it("답변이 없는 칸은 빼고, 원문은 남기지 않는다", () => {
     week_start: "2026-12-20",
     models: [{ model_id: "a", name: "가 AI" }],
     responses: [
-      { model_id: "a", status: "ok", response_text: "홈 깊이 비밀문장", entities: [{ name: "가게" }, { name: "가게" }] },
+      { model_id: "a", status: "ok", response_text: "홈 깊이 비밀문장", entities: [{ name: "가게", slug: "shop" }, { name: "가게", slug: "shop" }] },
       { model_id: "b", status: "empty", response_text: "", entities: [] },
       { model_id: "c", status: "ok", response_text: null, entities: null },
     ],
   };
   const record = toQuestionRecord(res);
   expect(record.answers).toEqual([answer("가 AI", ["가게"], { serviceId: "a", criteria: true })]);
+  expect(record.brands).toEqual({ 가게: "shop" });
   expect(JSON.stringify(record)).not.toContain("비밀문장");
 });
 
@@ -108,5 +110,43 @@ describe("교체 기준 비교", () => {
     expect(compareDepth(criteria, 3)).toEqual({ total: 4, replace: 3, notYet: 1 });
     expect(compareDepth(criteria, 5)).toEqual({ total: 4, replace: 0, notYet: 4 });
     expect(compareDepth([], 3)).toEqual({ total: 0, replace: 0, notYet: 0 });
+  });
+});
+
+describe("답변에서 찾은 사실", () => {
+  const said = (mm: number) => ({ criteria: true, replaceMm: mm, quote: `${mm}mm에서 교체` });
+  const weeks = [
+    week("2026-12-20", [answer("가", []), answer("나", [])]),
+    week("2026-12-13", [answer("가", [], { temperature: true }), answer("나", [])]),
+    week("2026-12-06", [answer("가", [], said(4)), answer("나", []), answer("옛 AI", [], said(3))]),
+    week("2026-11-29", [answer("가", [], said(1.6)), answer("옛 AI", [], said(3))]),
+  ];
+  it("오래된 주부터 세고, 최근에 0편이 이어진 기간을 찾는다", () => {
+    expect(depthByWeek(weeks).map((c) => c.depth)).toEqual([2, 2, 0, 0]);
+    expect(quietPeriod(weeks)).toMatchObject({
+      from: "2026-12-13",
+      quiet: { weeks: 2, total: 4, depth: 0 },
+      before: { weeks: 2, total: 5, depth: 4 },
+      sameServices: { total: 3, depth: 2 },
+    });
+  });
+  it("0편이 한 주뿐이거나 처음부터 0편이면 사라졌다고 하지 않는다", () => {
+    expect(quietPeriod(weeks.slice(1))).toBeNull();
+    expect(quietPeriod(weeks.slice(0, 2))).toBeNull();
+    expect(quietPeriod([])).toBeNull();
+  });
+  it("대신 말한 것은 겨울 질문에서만 센다", () => {
+    const winter = weeks.map((w) => ({ ...w, questions: w.questions.map((q) => ({ ...q, slug: WINTER_SLUG })) }));
+    expect(quietPeriod(winter)!.winter).toEqual({ total: 4, temperature: 1, pressure: 0 });
+    expect(quietPeriod(weeks)!.winter.total).toBe(0);
+  });
+  it("같은 AI가 숫자를 바꾼 경우만 고른다", () => {
+    expect(evidence(weeks)[0]).toMatchObject({ week: "2026-12-06", service: "가", mm: 4 });
+    expect(changedMinds(weeks).map((c) => [c.service, c.first.mm, c.last.mm])).toEqual([["가", 1.6, 4]]);
+  });
+  it("근거 문장은 기준을 말한 한 문장만, 기호를 지우고 줄여서 남긴다", () => {
+    expect(classify("좋은 타이어입니다.\n- **트레드 깊이 확인:** 3mm 이하이면 교체 권장 1").quote).toBe("트레드 깊이 확인: 3mm 이하이면 교체 권장");
+    expect(classify("좋은 타이어입니다.").quote).toBeNull();
+    expect(classify("홈 깊이가 3mm 이하이면 교체 " + "가".repeat(200)).quote!.length).toBeLessThanOrEqual(111);
   });
 });

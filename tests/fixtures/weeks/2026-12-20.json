@@ -15,7 +15,9 @@
           "pressure": false,
           "names": [],
           "replaceMm": null,
-          "replaceHalf": false
+          "replaceHalf": false,
+          "quote": null,
+          "temperature": false
         },
         {
           "serviceId": "예시 AI 나",
@@ -25,7 +27,9 @@
           "pressure": true,
           "names": [],
           "replaceMm": null,
-          "replaceHalf": false
+          "replaceHalf": false,
+          "quote": null,
+          "temperature": false
         },
         {
           "serviceId": "예시 AI 다",
@@ -35,9 +39,12 @@
           "pressure": false,
           "names": [],
           "replaceMm": null,
-          "replaceHalf": false
+          "replaceHalf": false,
+          "quote": null,
+          "temperature": false
         }
-      ]
+      ],
+      "brands": {}
     },
     {
       "slug": "services-auto-tires--daejeon",
@@ -54,7 +61,9 @@
             "예시 휠 둔산점"
           ],
           "replaceMm": null,
-          "replaceHalf": false
+          "replaceHalf": false,
+          "quote": null,
+          "temperature": false
         },
         {
           "serviceId": "예시 AI 나",
@@ -67,7 +76,9 @@
             "다나와"
           ],
           "replaceMm": null,
-          "replaceHalf": false
+          "replaceHalf": false,
+          "quote": null,
+          "temperature": false
         },
         {
           "serviceId": "예시 AI 다",
@@ -79,9 +90,12 @@
             "보기타이어 대덕 아주아주 긴 이름의 지점"
           ],
           "replaceMm": null,
-          "replaceHalf": false
+          "replaceHalf": false,
+          "quote": null,
+          "temperature": false
         }
-      ]
+      ],
+      "brands": {}
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { evidence, type Evidence } from "./findings";
 import type { WeekFile } from "./types";
 
 export type Criterion = {
@@ -5,6 +6,8 @@ export type Criterion = {
   mm: number | null;
   answers: number;
   services: { name: string; answers: number }[];
+  /** 이 기준을 가장 최근에 말한 문장 */
+  example: Evidence | null;
 };
 
 /** AI 답변이 말한 교체 기준을 깊은 것부터 묶는다. "절반"은 맨 뒤에 둔다. */
@@ -18,11 +21,13 @@ export function replacementCriteria(weeks: WeekFile[]): Criterion[] {
     if (a.replaceMm !== null) add(a.replaceMm, a.service);
     else if (a.replaceHalf) add(null, a.service);
   }
+  const said = evidence(weeks);
   return [...groups]
     .map(([mm, services]) => ({
       mm,
       answers: [...services.values()].reduce((s, n) => s + n, 0),
       services: [...services].map(([name, answers]) => ({ name, answers })).sort((a, b) => b.answers - a.answers),
+      example: said.find((e) => e.mm === mm) ?? null,
     }))
     .sort((a, b) => (b.mm ?? -1) - (a.mm ?? -1));
 }

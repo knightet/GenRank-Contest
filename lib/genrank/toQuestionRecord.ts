@@ -10,7 +10,7 @@ export type QuestionResults = {
     model_id: string;
     response_text: string | null;
     status: "ok" | "empty" | "failed";
-    entities: { name: string }[] | null;
+    entities: { name: string; slug: string }[] | null;
   }[];
 };
 
@@ -29,5 +29,6 @@ export function toQuestionRecord(res: QuestionResults): QuestionRecord {
       ...classify(r.response_text),
       names: [...new Set((r.entities ?? []).map((e) => e.name.trim()).filter(Boolean))],
     })),
+    brands: Object.fromEntries(res.responses.filter(answered).flatMap((r) => (r.entities ?? []).map((e) => [e.name.trim(), e.slug]))),
   };
 }

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { NoData, Source } from "../_components/Source";
+import { DAEJEON_PAGES, NoData, Source } from "../_components/Source";
 import { ShopFinder } from "../_components/ShopFinder";
 import { daejeonShops, SHOP_WEEKS } from "@/lib/tires/shops";
 import { loadWeeks, period } from "@/lib/tires/store";
 
 export const metadata: Metadata = {
-  title: "대전 타이어 가게 — 카드 두 장, 겨울 타이어",
+  title: "AI가 말한 대전 타이어 가게",
   description: "“대전 타이어 교체 잘하는 곳”을 물었을 때 AI 서비스들이 이름을 부른 가게와 지도 링크입니다.",
+  alternates: { canonical: "/shops" },
 };
 
 export default function ShopsPage() {
@@ -22,7 +23,7 @@ export default function ShopsPage() {
         <NoData />
       ) : (
         <>
-          <Source period={period(weeks)} href="https://www.genrank.com/ko-kr/r" label="지역 지수" />
+          <Source period={period(weeks)} pages={DAEJEON_PAGES} />
           {shops.length > 0 ? <ShopFinder shops={shops} /> : <p className="empty">이 기간의 답변에는 가게 이름이 없었습니다.</p>}
         </>
       )}

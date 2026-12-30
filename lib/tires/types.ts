@@ -1,4 +1,4 @@
-/** 한 AI 서비스가 한 주에 한 질문에 준 답변에서 센 것. 답변 원문은 저장하지 않는다. */
+/** 한 AI 서비스가 한 주에 한 질문에 준 답변에서 센 것. 답변 전체는 저장하지 않고, 교체 기준을 말한 한 문장만 근거로 남긴다. */
 export type AnswerRecord = {
   serviceId: string;
   service: string;
@@ -11,11 +11,21 @@ export type AnswerRecord = {
   replaceMm: number | null;
   /** 홈이 새 타이어의 절반 이하로 닳으면 교체하라고 말했나 */
   replaceHalf: boolean;
+  /** 교체 기준을 말한 문장. 기준이 없으면 null */
+  quote: string | null;
+  /** 겨울 타이어로 바꿀 기온(7도)을 말했나 */
+  temperature: boolean;
   /** 답변이 이름을 부른 곳 */
   names: string[];
 };
 
-export type QuestionRecord = { slug: string; text: string; answers: AnswerRecord[] };
+export type QuestionRecord = {
+  slug: string;
+  text: string;
+  answers: AnswerRecord[];
+  /** 이름 → GenRank.com 브랜드 페이지의 slug */
+  brands: Record<string, string>;
+};
 
 export type WeekFile = {
   /** 측정 주가 시작하는 일요일 (YYYY-MM-DD) */

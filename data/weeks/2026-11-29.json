@@ -1,6 +1,6 @@
 {
   "week": "2026-11-29",
-  "collectedAt": "2026-12-28T03:20:13.690Z",
+  "collectedAt": "2026-12-30T01:30:03.088Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,8 +13,10 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": 4,
           "replaceHalf": false,
+          "quote": "교체 시기: 마모 한계 권장 기준(약 4mm)과 제조 연도를 함께 확인하세요.",
           "names": [
             "한국타이어 윈터 아이셉트 시리즈",
             "Michelin X-Ice",
@@ -30,8 +32,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "금호타이어 윈터크래프트 WS71",
             "한국타이어 윈터 아이셉트 시리즈"
@@ -43,8 +47,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "한국타이어 윈터 아이셉트 시리즈"
           ]
@@ -55,8 +61,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "콘티넨탈",
             "WinterContact 8 S",
@@ -77,8 +85,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "미쉐린 크로스클라이밋"
           ]
@@ -89,8 +99,10 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": true,
+          "quote": "트레드 마모 한계: 겨울용 타이어는 트레드 홈 깊이가 50% 이하로 줄어들면 겨울철 성능이 급격히 떨어집니다.",
           "names": [
             "MICHELIN Pilot Alpin 5",
             "금호 윈터크래프트 WP72",
@@ -104,8 +116,10 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": 1.6,
           "replaceHalf": false,
+          "quote": "차량 제조사의 권장 공기압을 유지하고, 트레드 마모 한계선인 1.6밀리미터에 도달하기 전에 교체해야 합니다.",
           "names": [
             "미쉐린 크로스클라이밋",
             "넥센 엔블루 포시즌",
@@ -124,11 +138,41 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         }
-      ]
+      ],
+      "brands": {
+        "한국타이어 윈터 아이셉트 시리즈": "한국타이어-윈터-아이셉트-시리즈",
+        "Michelin X-Ice": "michelin-x-ice",
+        "콘티넨탈 ContiWinterContact": "콘티넨탈-contiwintercontact",
+        "Bridgestone Blizzak WS90": "bridgestone-blizzak-ws90-2",
+        "미쉐린 X-Ice Snow": "미쉐린-x-ice-snow",
+        "Continental VikingContact 8": "continental-vikingcontact-8-2",
+        "금호타이어 윈터크래프트 WS71": "금호타이어-윈터크래프트-ws71",
+        "콘티넨탈": "콘티넨탈",
+        "WinterContact 8 S": "wintercontact-8-s",
+        "콘티넨탈 VikingContact 7": "콘티넨탈-vikingcontact-7",
+        "콘티넨탈 올시즌콘택트 2": "콘티넨탈-올시즌콘택트-2",
+        "한국타이어": "한국타이어",
+        "미쉐린 타이어": "미쉐린-타이어",
+        "MICHELIN Pilot Alpin 5": "michelin-pilot-alpin-5",
+        "미쉐린 Alpin 6": "미쉐린-alpin-6",
+        "X-ice North 4": "x-ice-north-4",
+        "미쉐린 크로스클라이밋": "미쉐린-크로스클라이밋",
+        "금호 윈터크래프트 WP72": "금호-윈터크래프트-wp72",
+        "넥센 윈가드 스포츠2 SUV": "넥센-윈가드-스포츠2-suv",
+        "노키안 하카펠리타 SUV 10": "노키안-하카펠리타-suv-10",
+        "넥센 엔블루 포시즌": "넥센-엔블루-포시즌",
+        "한국타이어 윈터 아이셉트 에보": "한국타이어-윈터-아이셉트-에보",
+        "넥센타이어 윈가드 스포츠 2": "넥센타이어-윈가드-스포츠-2",
+        "브리지스톤 블리작": "브리지스톤-블리작",
+        "금호 윈터크래프트 워피즈 71": "금호-윈터크래프트-워피즈-71",
+        "아이온 아이셉트": "아이온-아이셉트"
+      }
     },
     {
       "slug": "auto-tires-best-winter-tires",
@@ -140,8 +184,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "타이어뱅크",
@@ -155,8 +201,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "타이어프로",
@@ -172,8 +220,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -182,8 +232,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어픽"
           ]
@@ -194,8 +246,10 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "타이어뱅크",
@@ -209,8 +263,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "타이어픽",
@@ -224,8 +280,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "금호타이어 장안동대리점",
             "티스테이션 올마이티 신월IC점",
@@ -242,11 +300,32 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         }
-      ]
+      ],
+      "brands": {
+        "T-Station": "t-station",
+        "타이어뱅크": "타이어뱅크",
+        "드래곤타이어": "드래곤타이어",
+        "타이어스토리": "타이어스토리",
+        "타이어프로": "타이어프로",
+        "타이어픽": "타이어픽",
+        "ABC타이어": "abc타이어",
+        "Hunter Engineering Company": "hunter-engineering-company",
+        "마이클": "마이클",
+        "타이어테크": "타이어테크",
+        "금호타이어 장안동대리점": "금호타이어-장안동대리점",
+        "티스테이션 올마이티 신월IC점": "티스테이션-올마이티-신월ic점",
+        "타이어프로 서하남점": "타이어프로-서하남점",
+        "마스터휠타이어": "마스터휠타이어",
+        "티스테이션 용인시청점": "티스테이션-용인시청점",
+        "한국타이어 더타이어샵 월곶점": "한국타이어-더타이어샵-월곶점",
+        "티스테이션 남춘천역점": "티스테이션-남춘천역점"
+      }
     },
     {
       "slug": "services-auto-tires--daejeon",
@@ -258,8 +337,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "유승모터스",
             "하진모터스",
@@ -283,8 +364,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "드래곤타이어",
             "넘버원타이어",
@@ -302,8 +385,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어프로 가수원점",
             "티스테이션 노은점",
@@ -316,8 +401,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "드래곤타이어 둔산오정점",
             "타이어뱅크 동서로점",
@@ -339,8 +426,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "대전타이어쇼핑몰",
             "넘버원타이어",
@@ -358,8 +447,10 @@
           "criteria": true,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "넘버원타이어",
             "티스테이션 노은점",
@@ -375,8 +466,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "드래곤타이어 둔산오정점",
             "타이어뱅크 용문점",
@@ -396,8 +489,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "티스테이션 남선점",
             "한국타이어 MK타이어아울렛",
@@ -407,7 +502,51 @@
             "금호타이어프로 대전점"
           ]
         }
-      ]
+      ],
+      "brands": {
+        "유승모터스": "유승모터스-daejeon",
+        "하진모터스": "하진모터스-daejeon",
+        "JR모터스": "jr모터스-daejeon",
+        "타이어프로 성남점": "타이어프로-성남점-daejeon",
+        "카포스 현대카센타": "카포스-현대카센타-daejeon",
+        "티스테이션 남선점": "티스테이션-남선점-daejeon",
+        "한국타이어 MK타이어아울렛": "한국타이어-mk타이어아울렛-daejeon",
+        "타이어프리미엄아울렛": "타이어프리미엄아울렛-daejeon",
+        "최프로샵": "최프로샵-daejeon",
+        "애니카랜드 구암점": "애니카랜드-구암점-daejeon",
+        "넘버원타이어": "넘버원타이어-daejeon",
+        "한국타이어 T'Station 유성점": "한국타이어-t-station-유성점-daejeon",
+        "금호타이어 매직스테이션 노은점": "금호타이어-매직스테이션-노은점-daejeon",
+        "타이어뱅크 죽동": "타이어뱅크-죽동-daejeon",
+        "드래곤타이어": "드래곤타이어-daejeon",
+        "티스테이션 대전점": "티스테이션-대전점-daejeon",
+        "마이클": "마이클-daejeon",
+        "타이어픽": "타이어픽-daejeon",
+        "타이어프로 가수원점": "타이어프로-가수원점-daejeon",
+        "티스테이션 노은점": "티스테이션-노은점-daejeon",
+        "티스테이션 동서로점": "티스테이션-동서로점-daejeon",
+        "드래곤타이어 둔산오정점": "드래곤타이어-둔산오정점-daejeon",
+        "타이어뱅크 동서로점": "타이어뱅크-동서로점-daejeon",
+        "금호타이어프로 대전점": "금호타이어프로-대전점-daejeon",
+        "모든타이어T매니져": "모든타이어t매니져-daejeon",
+        "장박사카서비스": "장박사카서비스-daejeon",
+        "타이어프로 동서대로점": "타이어프로-동서대로점-daejeon",
+        "티스테이션 대전중앙점": "티스테이션-대전중앙점-daejeon",
+        "대전타이어쇼핑몰": "대전타이어쇼핑몰-daejeon",
+        "티스테이션 남대전IC점": "티스테이션-남대전ic점-daejeon",
+        "스피드메이트 대전용산점": "스피드메이트-대전용산점-daejeon",
+        "타이어프로 산성점": "타이어프로-산성점-daejeon",
+        "드래곤타이어 대전점": "드래곤타이어-대전점-daejeon",
+        "타이어뱅크 용문점": "타이어뱅크-용문점-daejeon",
+        "티스테이션 유성대로점": "티스테이션-유성대로점-daejeon",
+        "드래곤타이어 유성봉명점": "드래곤타이어-유성봉명점-daejeon",
+        "태극타이어": "태극타이어-daejeon",
+        "네이버 예약": "네이버-예약-daejeon",
+        "티스테이션 올마이티 대전서구점": "티스테이션-올마이티-대전서구점-daejeon",
+        "타이어뱅크 대전IC점": "타이어뱅크-대전ic점-daejeon",
+        "타이어뱅크 판암점": "타이어뱅크-판암점-daejeon",
+        "타이어뱅크 충대병원점": "타이어뱅크-충대병원점-daejeon"
+      }
     }
   ]
 }

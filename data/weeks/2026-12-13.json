@@ -1,6 +1,6 @@
 {
   "week": "2026-12-13",
-  "collectedAt": "2026-12-28T03:20:14.376Z",
+  "collectedAt": "2026-12-30T01:30:03.093Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,8 +13,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "미쉐린 X-Ice Snow",
             "미쉐린 CC3 올웨더 타이어",
@@ -28,8 +30,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -38,8 +42,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "윈터 아이셉트 RS3",
             "Hankook Winter i*cept evo4",
@@ -52,8 +58,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "MICHELIN Pilot Alpin 5",
             "미쉐린 파일럿 알핀 6",
@@ -69,8 +77,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -79,11 +89,27 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         }
-      ]
+      ],
+      "brands": {
+        "미쉐린 X-Ice Snow": "미쉐린-x-ice-snow",
+        "미쉐린 CC3 올웨더 타이어": "미쉐린-cc3-올웨더-타이어",
+        "미쉐린 CC3 스포츠": "미쉐린-cc3-스포츠",
+        "콘티넨탈": "콘티넨탈",
+        "윈터 아이셉트 RS3": "윈터-아이셉트-rs3",
+        "Hankook Winter i*cept evo4": "hankook-winter-i-cept-evo4",
+        "브리지스톤 블리작 6": "브리지스톤-블리작-6",
+        "MICHELIN Pilot Alpin 5": "michelin-pilot-alpin-5",
+        "미쉐린 파일럿 알핀 6": "미쉐린-파일럿-알핀-6",
+        "미쉐린 크로스클라이밋": "미쉐린-크로스클라이밋",
+        "한국타이어 i*cept evo3": "한국타이어-i-cept-evo3",
+        "한국타이어 윈터 아이온 아이셉트 IW01": "한국타이어-윈터-아이온-아이셉트-iw01"
+      }
     },
     {
       "slug": "auto-tires-best-winter-tires",
@@ -95,8 +121,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어픽",
             "타이어스토리",
@@ -109,8 +137,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "타이어뱅크",
@@ -125,8 +155,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -135,8 +167,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어픽",
             "T-Station",
@@ -151,8 +185,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -161,11 +197,23 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         }
-      ]
+      ],
+      "brands": {
+        "타이어픽": "타이어픽",
+        "타이어스토리": "타이어스토리",
+        "예일모터스 수지점": "예일모터스-수지점",
+        "T-Station": "t-station",
+        "타이어뱅크": "타이어뱅크",
+        "타이어프로": "타이어프로",
+        "타이어테크": "타이어테크",
+        "티스테이션닷컴": "티스테이션닷컴"
+      }
     },
     {
       "slug": "services-auto-tires--daejeon",
@@ -177,8 +225,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "넘버원타이어",
             "드래곤타이어",
@@ -204,8 +254,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "넘버원타이어",
             "티스테이션 남선점",
@@ -226,8 +278,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "티스테이션 노은점",
             "드래곤타이어 대전점",
@@ -240,8 +294,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "예일모터스 유성점",
             "티스테이션 동서로점",
@@ -257,8 +313,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어뱅크 용문점",
             "넘버원타이어",
@@ -278,8 +336,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "티스테이션 남선점",
             "한국타이어 MK타이어아울렛",
@@ -288,7 +348,45 @@
             "넘버원타이어"
           ]
         }
-      ]
+      ],
+      "brands": {
+        "넘버원타이어": "넘버원타이어-daejeon",
+        "드래곤타이어": "드래곤타이어-daejeon",
+        "타이어프로 성남점": "타이어프로-성남점-daejeon",
+        "카포스 현대카센타": "카포스-현대카센타-daejeon",
+        "티스테이션 대전중앙점": "티스테이션-대전중앙점-daejeon",
+        "유승모터스": "유승모터스-daejeon",
+        "타이어프로 산성점": "타이어프로-산성점-daejeon",
+        "티스테이션 남선점": "티스테이션-남선점-daejeon",
+        "한국타이어 MK타이어아울렛": "한국타이어-mk타이어아울렛-daejeon",
+        "타이어프리미엄아울렛": "타이어프리미엄아울렛-daejeon",
+        "최프로샵": "최프로샵-daejeon",
+        "애니카랜드 구암점": "애니카랜드-구암점-daejeon",
+        "흥아타이어공업": "흥아타이어공업-daejeon",
+        "대전바퀴총판": "대전바퀴총판-daejeon",
+        "덕암중고타이어": "덕암중고타이어-daejeon",
+        "마이클": "마이클-daejeon",
+        "티스테이션 남대전IC점": "티스테이션-남대전ic점-daejeon",
+        "티스테이션 신성점": "티스테이션-신성점-daejeon",
+        "타이어프로 변동점": "타이어프로-변동점-daejeon",
+        "타이어픽": "타이어픽-daejeon",
+        "다나와": "다나와-daejeon",
+        "티스테이션 노은점": "티스테이션-노은점-daejeon",
+        "드래곤타이어 대전점": "드래곤타이어-대전점-daejeon",
+        "타이어모어 유성점": "타이어모어-유성점-daejeon",
+        "예일모터스 유성점": "예일모터스-유성점-daejeon",
+        "티스테이션 동서로점": "티스테이션-동서로점-daejeon",
+        "봉타이어": "봉타이어-daejeon",
+        "타이어뱅크 용문점": "타이어뱅크-용문점-daejeon",
+        "한국타이어 검정발통": "한국타이어-검정발통-daejeon",
+        "티스테이션 올마이티 대전점 (대덕구 목상동)": "티스테이션-올마이티-대전점-대덕구-목상동-daejeon",
+        "드래곤타이어 둔산오정점": "드래곤타이어-둔산오정점-daejeon",
+        "드래곤타이어 유성봉명점": "드래곤타이어-유성봉명점-daejeon",
+        "타이어뱅크 정림점": "타이어뱅크-정림점-daejeon",
+        "예일모터스 대전점": "예일모터스-대전점-daejeon",
+        "티스테이션 삼성점": "티스테이션-삼성점-daejeon",
+        "모든타이어T매니져": "모든타이어t매니져-daejeon"
+      }
     }
   ]
 }

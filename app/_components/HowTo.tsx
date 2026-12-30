@@ -1,7 +1,7 @@
 export function HowTo({ withTest = false }: { withTest?: boolean }) {
   return (
     <details className="howto" open={withTest}>
-      <summary>재는 법</summary>
+      <summary>카드 꽂는 법 보기</summary>
       <svg viewBox="0 0 320 170" role="img" aria-label="첫째 카드는 홈 바닥에, 둘째 카드는 타이어 표면에 닿아 있다. 두 카드의 끝이 어긋난 길이가 홈 깊이다.">
         <path d="M0 112H320V170H0Z" className="fig-tire" />
         <rect x="92" y="28" width="106" height="112" rx="6" className="fig-first" />

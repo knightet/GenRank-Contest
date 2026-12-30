@@ -1,6 +1,6 @@
 {
   "week": "2026-11-08",
-  "collectedAt": "2026-12-28T03:20:12.303Z",
+  "collectedAt": "2026-12-30T01:30:03.078Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,8 +13,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "한국타이어 윈터 아이셉트 시리즈",
             "금호타이어 Wintercraft 시리즈",
@@ -30,8 +32,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "한국타이어 i*cept evo3",
             "금호타이어 윈터크래프트 WP72",
@@ -53,8 +57,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -63,8 +69,10 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": 3,
           "replaceHalf": false,
+          "quote": "트레드 깊이 확인: 3mm 이하이면 교체 권장",
           "names": [
             "한국타이어",
             "미쉐린 타이어"
@@ -76,8 +84,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "미쉐린 타이어",
             "한국타이어",
@@ -95,8 +105,10 @@
           "criteria": true,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": true,
+          "quote": "마모 한계선 확인: 트레드 홈 깊이가 50% 이하로 닳으면 겨울철 눈길·빙판 성능이 급격히 저하되므로 상태를 수시로 점검해야 합니다.",
           "names": [
             "Bridgestone Blizzak",
             "Michelin X-Ice",
@@ -111,8 +123,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "콘티넨탈 윈터콘택트 TS870",
             "던롭 윈터맥스 WM02",
@@ -128,11 +142,47 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         }
-      ]
+      ],
+      "brands": {
+        "한국타이어 윈터 아이셉트 시리즈": "한국타이어-윈터-아이셉트-시리즈",
+        "금호타이어 Wintercraft 시리즈": "금호타이어-wintercraft-시리즈",
+        "넥센타이어 윈가드": "넥센타이어-윈가드",
+        "Michelin X-Ice": "michelin-x-ice",
+        "Bridgestone Blizzak": "bridgestone-blizzak-2",
+        "컨티넨탈 바이킹 컨택트": "컨티넨탈-바이킹-컨택트",
+        "한국타이어 i*cept evo3": "한국타이어-i-cept-evo3",
+        "금호타이어 윈터크래프트 WP72": "금호타이어-윈터크래프트-wp72",
+        "미쉐린 Pilot Alpin 시리즈": "미쉐린-pilot-alpin-시리즈",
+        "한국타이어 윈터 아이셉트 iZ2": "한국타이어-윈터-아이셉트-iz2",
+        "금호타이어 윈터크래프트 Wi31": "금호타이어-윈터크래프트-wi31",
+        "Michelin CrossClimate2": "michelin-crossclimate2-2",
+        "한국타이어 키너지 4S2": "한국타이어-키너지-4s2",
+        "금호타이어 솔루스 4S HA32": "금호타이어-솔루스-4s-ha32",
+        "타이어뱅크": "타이어뱅크",
+        "타이어테크": "타이어테크",
+        "T-Station": "t-station",
+        "한국타이어": "한국타이어",
+        "미쉐린 타이어": "미쉐린-타이어",
+        "넥센타이어": "넥센타이어",
+        "Primacy 4": "primacy-4",
+        "Pilot Sport 4": "pilot-sport-4",
+        "미쉐린 Alpin 6": "미쉐린-alpin-6",
+        "MICHELIN Pilot Alpin 5": "michelin-pilot-alpin-5",
+        "CrossClimate+": "crossclimate",
+        "노키안 하카펠리타(Nokian Hakkapeliitta)": "노키안-하카펠리타-nokian-hakkapeliitta",
+        "팔켄 아클리메이트(Falken Aklimate)": "팔켄-아클리메이트-falken-aklimate",
+        "콘티넨탈 윈터콘택트 TS870": "콘티넨탈-윈터콘택트-ts870",
+        "던롭 윈터맥스 WM02": "던롭-윈터맥스-wm02",
+        "한국타이어 윈터 아이온 아이셉트 IW01": "한국타이어-윈터-아이온-아이셉트-iw01",
+        "넥센 윈가드 윈스파이크": "넥센-윈가드-윈스파이크",
+        "한국타이어 스노우 윈터 아이셉트 에보4 W340": "한국타이어-스노우-윈터-아이셉트-에보4-w340"
+      }
     },
     {
       "slug": "auto-tires-best-winter-tires",
@@ -144,8 +194,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어스토리",
             "타이어뱅크",
@@ -160,8 +212,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "all my T",
@@ -180,8 +234,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -190,8 +246,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "America’s Tire – Glendora",
             "Pep Boys – Glendora",
@@ -207,8 +265,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "한국타이어",
             "T-Station",
@@ -226,8 +286,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "all my T 호텔서비스",
@@ -243,8 +305,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "금호타이어 장안동대리점",
             "타이어프로",
@@ -262,15 +326,49 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어픽",
             "T-Station",
             "타이어킹"
           ]
         }
-      ]
+      ],
+      "brands": {
+        "타이어스토리": "타이어스토리",
+        "타이어뱅크": "타이어뱅크",
+        "T-Station": "t-station",
+        "타이어프로": "타이어프로",
+        "예일모터스 수지점": "예일모터스-수지점",
+        "all my T": "all-my-t",
+        "예일모터스": "예일모터스",
+        "미쉐린 타이어": "미쉐린-타이어",
+        "Pirelli": "pirelli-2",
+        "콘티넨탈": "콘티넨탈",
+        "라인모터스": "라인모터스",
+        "휠09": "휠09",
+        "America’s Tire – Glendora": "america-s-tire-glendora",
+        "Pep Boys – Glendora": "pep-boys-glendora",
+        "Mountain View Tire & Auto Service – Glendora": "mountain-view-tire-auto-service-glendora",
+        "한국타이어": "한국타이어",
+        "넥센타이어": "넥센타이어",
+        "티스테이션닷컴": "티스테이션닷컴",
+        "금호타이어": "금호타이어",
+        "디씨타이어": "디씨타이어",
+        "all my T 호텔서비스": "all-my-t-호텔서비스",
+        "금호타이어 장안동대리점": "금호타이어-장안동대리점",
+        "마스터휠타이어": "마스터휠타이어",
+        "티스테이션 용인시청점": "티스테이션-용인시청점",
+        "한국타이어 더타이어샵 월곶점": "한국타이어-더타이어샵-월곶점",
+        "티스테이션 남춘천역점": "티스테이션-남춘천역점",
+        "M2M모터스 일산점": "m2m모터스-일산점",
+        "티스테이션 올마이티 한남점": "티스테이션-올마이티-한남점",
+        "타이어픽": "타이어픽",
+        "타이어킹": "타이어킹"
+      }
     },
     {
       "slug": "services-auto-tires--daejeon",
@@ -282,8 +380,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "흥아타이어공업",
             "넘버원타이어",
@@ -296,8 +396,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -306,8 +408,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어픽",
             "마이클"
@@ -319,8 +423,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "다나와",
             "타이어픽"
@@ -332,8 +438,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -342,8 +450,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "넘버원타이어"
           ]
@@ -354,11 +464,21 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         }
-      ]
+      ],
+      "brands": {
+        "흥아타이어공업": "흥아타이어공업-daejeon",
+        "넘버원타이어": "넘버원타이어-daejeon",
+        "드래곤타이어": "드래곤타이어-daejeon",
+        "타이어픽": "타이어픽-daejeon",
+        "마이클": "마이클-daejeon",
+        "다나와": "다나와-daejeon"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "week": "2026-12-06",
-  "collectedAt": "2026-12-28T03:20:14.083Z",
+  "collectedAt": "2026-12-30T01:30:03.091Z",
   "source": "GenRank.com",
   "questions": [
     {
@@ -13,8 +13,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -23,8 +25,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "한국타이어",
             "윈터 아이셉트",
@@ -49,8 +53,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -59,8 +65,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "Hankook Winter i*cept evo4",
             "MICHELIN Pilot Alpin 5",
@@ -73,8 +81,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -83,11 +93,32 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": true,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         }
-      ]
+      ],
+      "brands": {
+        "한국타이어": "한국타이어",
+        "윈터 아이셉트": "윈터-아이셉트",
+        "한국타이어 i*cept evo3": "한국타이어-i-cept-evo3",
+        "iZ2A": "iz2a",
+        "금호타이어": "금호타이어",
+        "금호 윈터크래프트 WP72": "금호-윈터크래프트-wp72",
+        "넥센타이어": "넥센타이어",
+        "넥센 윈가드 시리즈": "넥센-윈가드-시리즈",
+        "Winguard Sport 2": "winguard-sport-2",
+        "미쉐린 타이어": "미쉐린-타이어",
+        "MICHELIN Pilot Alpin 5": "michelin-pilot-alpin-5",
+        "Michelin Alpin 시리즈": "michelin-alpin-시리즈",
+        "미쉐린 X-Ice Snow": "미쉐린-x-ice-snow",
+        "콘티넨탈": "콘티넨탈",
+        "콘티넨탈 VikingContact 7": "콘티넨탈-vikingcontact-7",
+        "Hankook Winter i*cept evo4": "hankook-winter-i-cept-evo4",
+        "피렐리 신투라토 윈터3": "피렐리-신투라토-윈터3"
+      }
     },
     {
       "slug": "auto-tires-best-winter-tires",
@@ -99,8 +130,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "타이어스토리",
@@ -113,8 +146,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "T-Station",
             "타이어프로",
@@ -129,8 +164,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -139,8 +176,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어프로 판교IC점",
             "타이어프로 삼성로점",
@@ -153,8 +192,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         },
         {
@@ -163,11 +204,25 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": []
         }
-      ]
+      ],
+      "brands": {
+        "T-Station": "t-station",
+        "타이어스토리": "타이어스토리",
+        "예일모터스 수지점": "예일모터스-수지점",
+        "타이어프로": "타이어프로",
+        "타이어테크": "타이어테크",
+        "타이어픽": "타이어픽",
+        "all my T": "all-my-t",
+        "타이어프로 판교IC점": "타이어프로-판교ic점",
+        "타이어프로 삼성로점": "타이어프로-삼성로점",
+        "타이어테크 죽전총판점": "타이어테크-죽전총판점"
+      }
     },
     {
       "slug": "services-auto-tires--daejeon",
@@ -179,8 +234,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어프로 성남점",
             "카포스 현대카센타",
@@ -203,8 +260,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "넘버원타이어",
             "드래곤타이어 유성노은점",
@@ -226,8 +285,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어프리미엄아울렛",
             "한국타이어 MK타이어아울렛",
@@ -241,8 +302,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "티스테이션 동서로점",
             "넘버원타이어",
@@ -256,8 +319,10 @@
           "criteria": false,
           "method": false,
           "pressure": false,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "타이어뱅크 용문점",
             "태극타이어",
@@ -277,8 +342,10 @@
           "criteria": false,
           "method": false,
           "pressure": true,
+          "temperature": false,
           "replaceMm": null,
           "replaceHalf": false,
+          "quote": null,
           "names": [
             "티스테이션 남선점",
             "한국타이어 MK타이어아울렛",
@@ -288,7 +355,42 @@
             "태극타이어"
           ]
         }
-      ]
+      ],
+      "brands": {
+        "타이어프로 성남점": "타이어프로-성남점-daejeon",
+        "카포스 현대카센타": "카포스-현대카센타-daejeon",
+        "티스테이션 대전중앙점": "티스테이션-대전중앙점-daejeon",
+        "티스테이션 남선점": "티스테이션-남선점-daejeon",
+        "한국타이어 MK타이어아울렛": "한국타이어-mk타이어아울렛-daejeon",
+        "모든타이어T매니져": "모든타이어t매니져-daejeon",
+        "유승모터스": "유승모터스-daejeon",
+        "타이어프로 산성점": "타이어프로-산성점-daejeon",
+        "타이어프리미엄아울렛": "타이어프리미엄아울렛-daejeon",
+        "최프로샵": "최프로샵-daejeon",
+        "애니카랜드 구암점": "애니카랜드-구암점-daejeon",
+        "타이어프로 한밭대점": "타이어프로-한밭대점-daejeon",
+        "넘버원타이어": "넘버원타이어-daejeon",
+        "드래곤타이어 유성노은점": "드래곤타이어-유성노은점-daejeon",
+        "예일모터스 대전점": "예일모터스-대전점-daejeon",
+        "티스테이션": "티스테이션-daejeon",
+        "티스테이션 내동점": "티스테이션-내동점-daejeon",
+        "타이어프로": "타이어프로-daejeon",
+        "타이어프로 변동점": "타이어프로-변동점-daejeon",
+        "타이어픽": "타이어픽-daejeon",
+        "마이클": "마이클-daejeon",
+        "티스테이션 동서로점": "티스테이션-동서로점-daejeon",
+        "타이어모어 유성점": "타이어모어-유성점-daejeon",
+        "드래곤타이어 대전점": "드래곤타이어-대전점-daejeon",
+        "타이어뱅크 용문점": "타이어뱅크-용문점-daejeon",
+        "태극타이어": "태극타이어-daejeon",
+        "드래곤타이어 유성봉명점": "드래곤타이어-유성봉명점-daejeon",
+        "드래곤타이어 둔산오정점": "드래곤타이어-둔산오정점-daejeon",
+        "타이어뱅크 내동점": "타이어뱅크-내동점-daejeon",
+        "타이어프로 가수원점": "타이어프로-가수원점-daejeon",
+        "티스테이션 노은점": "티스테이션-노은점-daejeon",
+        "티스테이션 관저점": "티스테이션-관저점-daejeon",
+        "타이어뱅크 유성점": "타이어뱅크-유성점-daejeon"
+      }
     }
   ]
 }

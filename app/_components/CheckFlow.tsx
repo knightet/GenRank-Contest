@@ -1,24 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { korean, nextCheck, parseDate, today } from "@/lib/check/dates";
+import { daysUntil, korean, nextCheck, parseDate, today } from "@/lib/check/dates";
 import { gradeOf, needsGauge } from "@/lib/check/grade";
 import { addReading, changeText, parseHistory, shallowest, WHEELS, wheelStates, type Reading, type Wheel } from "@/lib/check/history";
 import type { Criterion } from "@/lib/tires/criteria";
 import { AiCriteria } from "./AiCriteria";
 import { CardMeasure } from "./CardMeasure";
+import { CarView } from "./CarView";
 
-const STORAGE_KEY = "tire-checks-v1";
+const HISTORY_KEY = "tire-checks-v1";
+const NEXT_KEY = "tire-next-v1";
+/** 재기 전에 결과 화면을 미리 보는 값. 실제로 잰 값이 아니다. */
+const EXAMPLE_MM = [4.6, 4.4, 2.6, 3.1];
 
-function NextCheck({ suggested, now }: { suggested: string; now: string }) {
-  const [date, setDate] = useState(suggested < now ? now : suggested);
+function NextCheck({ date, now, onChange }: { date: string; now: string; onChange: (date: string) => void }) {
   const valid = parseDate(date) !== null && date >= now;
   return (
     <section>
       <h2>다음 점검일</h2>
       <label className="field">
         다시 잴 날
-        <input type="date" value={date} min={now} onChange={(e) => setDate(e.target.value)} />
+        <input type="date" value={date} min={now} onChange={(e) => onChange(e.target.value)} />
       </label>
       {valid ? (
         <a className="button wide" href={`/calendar?date=${date}`}>{korean(date)}을 달력에 넣기</a>
@@ -30,9 +33,19 @@ function NextCheck({ suggested, now }: { suggested: string; now: string }) {
   );
 }
 
-/** source, shops: 측정값이 있을 때만 보여 줄 GenRank 출처와 대전 가게 목록 */
-export function CheckFlow({ criteria, source, shops }: { criteria: Criterion[]; source: ReactNode; shops: ReactNode }) {
-  const [history, setHistory] = useState<Reading[]>([]);
+type Props = {
+  criteria: Criterion[];
+  /** 서버에서 그린 카드 꽂는 법, GenRank 출처, 새로 찾은 사실, 대전 가게 */
+  howTo: ReactNode;
+  source: ReactNode;
+  finding: ReactNode;
+  shops: ReactNode;
+};
+
+export function CheckFlow({ criteria, howTo, source, finding, shops }: Props) {
+  const [saved, setSaved] = useState<Reading[]>([]);
+  const [example, setExample] = useState<Reading[] | null>(null);
+  const [next, setNext] = useState("");
   const [now, setNow] = useState("");
   const [wheel, setWheel] = useState<Wheel>(WHEELS[0]);
   const [round, setRound] = useState(0);
@@ -42,16 +55,19 @@ export function CheckFlow({ criteria, source, shops }: { criteria: Criterion[]; 
   useEffect(() => {
     setNow(today());
     try {
-      setHistory(parseHistory(localStorage.getItem(STORAGE_KEY)));
+      setSaved(parseHistory(localStorage.getItem(HISTORY_KEY)));
+      setNext(localStorage.getItem(NEXT_KEY) ?? "");
     } catch {
       // 저장소를 막아 둔 브라우저에서는 기록 없이 시작한다.
     }
   }, []);
 
-  function store(next: Reading[]) {
-    setHistory(next);
+  function store(readings: Reading[], nextDate: string) {
+    setSaved(readings);
+    setNext(nextDate);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(readings));
+      localStorage.setItem(NEXT_KEY, nextDate);
       setMessage("");
     } catch {
       setMessage("이 브라우저에 기록을 저장하지 못했습니다. 화면을 닫으면 값이 사라집니다.");
@@ -60,10 +76,16 @@ export function CheckFlow({ criteria, source, shops }: { criteria: Criterion[]; 
 
   function save(mm: number) {
     const date = today();
-    const next = addReading(history, { wheel, mm, date });
-    store(next);
+    const readings = addReading(saved, { wheel, mm, date });
+    store(readings, "");
     setNow(date);
-    setWheel(wheelStates(next).find((s) => !s.current)?.wheel ?? wheel);
+    setWheel(wheelStates(readings).find((s) => !s.current)?.wheel ?? wheel);
+    setRound(round + 1);
+    top.current?.scrollIntoView();
+  }
+
+  function preview(readings: Reading[] | null) {
+    setExample(readings);
     setRound(round + 1);
     top.current?.scrollIntoView();
   }
@@ -74,29 +96,27 @@ export function CheckFlow({ criteria, source, shops }: { criteria: Criterion[]; 
     setRound(round + 1);
   }
 
-  const states = wheelStates(history);
+  const states = wheelStates(example ?? saved);
   const worst = shallowest(states);
   const grade = worst && gradeOf(worst.mm);
   const left = states.filter((s) => !s.current).length;
+  const suggested = worst && grade ? nextCheck(worst.date, grade.id) : "";
+  const planned = next || suggested;
+  const days = worst && now && parseDate(planned) ? daysUntil(now, planned) : null;
 
   return (
     <>
-      <section ref={top} aria-label="네 바퀴">
-        <div className="wheels" role="group" aria-label="잴 바퀴">
-          {states.map(({ wheel: w, current, previous }) => {
-            const g = current && gradeOf(current.mm);
-            return (
-              <button key={w} type="button" aria-pressed={w === wheel} className={g ? `grade-${g.id}` : ""} onClick={() => choose(w)}>
-                <span>{w}</span>
-                {current && g ? (
-                  <><strong>{current.mm.toFixed(1)}mm</strong><span className="grade-name">{g.name}</span></>
-                ) : (
-                  <span className="dim">{previous ? `${korean(previous.date)} ${previous.mm.toFixed(1)}mm` : "아직"}</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+      <section ref={top} className="first" aria-label="네 바퀴">
+        {example && (
+          <div className="notice">
+            <b>예시 화면입니다.</b> 실제로 잰 값이 아니며 저장하지 않습니다.
+            <button type="button" className="small" onClick={() => preview(null)}>예시 닫고 내 타이어 재기</button>
+          </div>
+        )}
+        {!example && worst && days !== null && (
+          <p className="due"><b>{days > 0 ? `다음 점검까지 ${days}일` : "다시 잴 때입니다"}</b> {korean(planned)} · 지난 점검 {korean(worst.date)}</p>
+        )}
+        <CarView states={states} selected={wheel} onSelect={choose} />
         {message && <p className="warn" role="alert">{message}</p>}
       </section>
 
@@ -108,7 +128,23 @@ export function CheckFlow({ criteria, source, shops }: { criteria: Criterion[]; 
           <ul>
             {states.map(({ wheel: w, current, previous }) => current && previous && <li key={w}>{w}: {changeText(current.mm, previous.mm)}</li>)}
           </ul>
-          <p className="dim">{korean(worst.date)}에 잰 값{left > 0 && ` · 아직 재지 않은 바퀴 ${left}개`}</p>
+          {!example && <p className="dim">{korean(worst.date)}에 잰 값{left > 0 && ` · 아직 재지 않은 바퀴 ${left}개`}</p>}
+        </section>
+      )}
+
+      {!example && (
+        <section aria-label="측정">
+          <h2>{wheel} 바퀴 재기</h2>
+          <CardMeasure
+            key={round}
+            afterPractice={(mm) => <button type="button" className="primary wide" onClick={() => preview([{ wheel, mm, date: today() }])}>이 값으로 결과 화면 보기</button>}
+          >
+            {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 저장</button>}
+          </CardMeasure>
+          {!worst && (
+            <button type="button" className="link" onClick={() => preview(WHEELS.map((w, i) => ({ wheel: w, mm: EXAMPLE_MM[i], date: today() })))}>재기 전에 결과 예시 보기</button>
+          )}
+          {howTo}
         </section>
       )}
 
@@ -120,19 +156,13 @@ export function CheckFlow({ criteria, source, shops }: { criteria: Criterion[]; 
         </section>
       )}
 
-      <section aria-label="측정">
-        <h2>{wheel} 바퀴 재기</h2>
-        <p className="dim">안쪽과 바깥쪽 홈의 깊이가 다를 수 있으니, 가장 많이 닳은 홈을 재세요.</p>
-        <CardMeasure key={round}>
-          {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 저장</button>}
-        </CardMeasure>
-      </section>
+      {finding}
 
-      {worst && grade && now && (
+      {worst && now && (
         <>
-          <NextCheck key={`${worst.date}-${grade.id}`} suggested={nextCheck(worst.date, grade.id)} now={now} />
+          {!example && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}
           {shops}
-          <button type="button" className="small" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([])}>측정값 모두 지우기</button>
+          {!example && <button type="button" className="small" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([], "")}>측정값 모두 지우기</button>}
         </>
       )}
     </>

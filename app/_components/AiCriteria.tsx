@@ -1,3 +1,6 @@
+import { korean } from "@/lib/check/dates";
+import { questionPage } from "@/lib/genrank/pages";
+import { Fragment } from "react";
 import { compareDepth, type Criterion } from "@/lib/tires/criteria";
 
 const SCALE_MAX_MM = 6;
@@ -35,14 +38,26 @@ export function AiCriteria({ criteria, depth }: { criteria: Criterion[]; depth?:
         <thead><tr><th>AI가 말한 교체 기준</th><th>답변</th>{measured && <th>내 타이어</th>}</tr></thead>
         <tbody>
           {criteria.map((c) => (
-            <tr key={c.mm ?? "half"}>
-              <td>
-                {c.mm === null ? "새 타이어의 절반" : `${c.mm.toFixed(1)}mm`}
-                <br /><small>{c.services.map((s) => `${s.name} ${s.answers}편`).join(", ")}</small>
-              </td>
-              <td>{c.answers}편</td>
-              {measured && <td>{verdict(depth, c.mm)}</td>}
-            </tr>
+            <Fragment key={c.mm ?? "half"}>
+              <tr className={c.example ? "with-quote" : ""}>
+                <td>
+                  {c.mm === null ? "새 타이어의 절반" : `${c.mm.toFixed(1)}mm`}
+                  <br /><small>{c.services.map((s) => `${s.name} ${s.answers}편`).join(", ")}</small>
+                </td>
+                <td>{c.answers}편</td>
+                {measured && <td>{verdict(depth, c.mm)}</td>}
+              </tr>
+              {c.example && (
+                <tr>
+                  <td colSpan={measured ? 3 : 2}>
+                    <blockquote>
+                      “{c.example.quote}”
+                      <cite>{c.example.service}, {korean(c.example.week)} 주 · <a href={questionPage(c.example.slug)} target="_blank" rel="noreferrer">GenRank.com 질문</a></cite>
+                    </blockquote>
+                  </td>
+                </tr>
+              )}
+            </Fragment>
           ))}
         </tbody>
       </table>

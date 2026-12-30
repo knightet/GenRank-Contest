@@ -14,7 +14,7 @@ const ERROR_TEXT: Record<MeasureError, string> = {
 const NO_MARKS: Record<MarkMode, Point[]> = { corners: [], ends: [] };
 
 /** 사진에서 홈 깊이를 잰다. 값이 나오면 children으로 다음에 할 일을 그린다. 다시 시작하려면 key를 바꾼다. */
-export function CardMeasure({ children }: { children: (depthMm: number) => ReactNode }) {
+export function CardMeasure({ children, afterPractice }: { children: (depthMm: number) => ReactNode; afterPractice?: (depthMm: number) => ReactNode }) {
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [practice, setPractice] = useState(false);
   const [mode, setMode] = useState<MarkMode>("corners");
@@ -77,7 +77,7 @@ export function CardMeasure({ children }: { children: (depthMm: number) => React
 
   return (
     <>
-      <div className="row">
+      <div className="choices">
         <label className="button primary">
           {photo ? "다시 찍기" : "카드 찍기"}
           <input type="file" accept="image/*" capture="environment" onChange={choose} />
@@ -105,7 +105,7 @@ export function CardMeasure({ children }: { children: (depthMm: number) => React
           {depth !== null && (
             <div className="result">
               <p className="depth"><span data-testid="depth">{depth.toFixed(1)}</span> mm</p>
-              {practice ? <p>연습 그림의 정답은 {PRACTICE_DEPTH_MM}mm입니다. 연습 값은 저장하지 않습니다.</p> : children(depth)}
+              {practice ? <><p>연습 그림의 정답은 {PRACTICE_DEPTH_MM}mm입니다. 연습 값은 저장하지 않습니다.</p>{afterPractice?.(depth)}</> : children(depth)}
             </div>
           )}
         </>

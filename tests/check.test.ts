@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "../app/calendar/route";
-import { addMonth, nextCheck, parseDate } from "../lib/check/dates";
+import { addMonth, daysUntil, nextCheck, parseDate } from "../lib/check/dates";
 import { gradeOf, needsGauge } from "../lib/check/grade";
 import { addReading, changeText, parseHistory, shallowest, wheelStates, type Reading } from "../lib/check/history";
 
@@ -62,4 +62,9 @@ describe("측정 기록", () => {
     expect(changeText(4, 4)).toBe("지난번과 같아요.");
     expect(changeText(7, 3)).toContain("다시 재 보세요");
   });
+});
+
+it("다음 점검까지 남은 날을 센다", () => {
+  expect(daysUntil("2026-12-30", "2027-01-13")).toBe(14);
+  expect(daysUntil("2027-01-02", "2027-01-01")).toBe(-1);
 });

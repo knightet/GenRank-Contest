@@ -35,3 +35,6 @@ export function korean(date: string): string {
   const d = parseDate(date)!;
   return `${d.getMonth() + 1}월 ${d.getDate()}일`;
 }
+
+/** 두 날짜 사이의 날 수. 지났으면 음수. */
+export const daysUntil = (from: string, to: string) => Math.round((parseDate(to)!.getTime() - parseDate(from)!.getTime()) / 86_400_000);

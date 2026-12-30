@@ -3,8 +3,9 @@ import { HowTo } from "../_components/HowTo";
 import { TestBench } from "../_components/TestBench";
 
 export const metadata: Metadata = {
-  title: "측정 시험 도구 — 카드 두 장, 겨울 타이어",
+  title: "측정 시험 도구",
   description: "카드 두 장으로 잰 홈 깊이를 실제 깊이와 비교해 적습니다.",
+  alternates: { canonical: "/test" },
 };
 
 export default function TestPage() {
