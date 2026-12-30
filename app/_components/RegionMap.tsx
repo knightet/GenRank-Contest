@@ -1,27 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { korean } from "@/lib/check/dates";
 import { REGIONS, type Region } from "@/lib/regions";
-import type { SnowDay } from "@/lib/weather";
-
-type Forecast = Record<string, SnowDay> | "loading" | "failed";
+import type { SnowByRegion } from "@/lib/weather";
+import { useSnow } from "./useSnow";
 
 /** 47개 지역을 지도 모양으로 늘어놓고, 7일 안에 눈이 오는 곳을 하얗게 칠한다. onSelect가 없으면 지역 페이지로 가는 링크가 된다. */
-export function RegionMap({ selected, onSelect }: { selected?: string; onSelect?: (region: Region) => void }) {
-  const [snow, setSnow] = useState<Forecast>("loading");
-
-  useEffect(() => {
-    let alive = true;
-    fetch("/weather", { signal: AbortSignal.timeout(10_000) })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((s: Record<string, SnowDay>) => alive && setSnow(s))
-      .catch(() => alive && setSnow("failed"));
-    return () => {
-      alive = false;
-    };
-  }, []);
-
+export function RegionMap({ initial, selected, onSelect }: { /** 서버가 받아 둔 눈 예보 */ initial: SnowByRegion | null; selected?: string; onSelect?: (region: Region) => void }) {
+  const snow = useSnow(initial);
   const days = typeof snow === "string" ? {} : snow;
   const count = Object.keys(days).length;
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { gradeOf } from "@/lib/check/grade";
 import { compareDepth, type Criterion } from "@/lib/tires/criteria";
 
@@ -11,7 +11,7 @@ const PX = 13;
 const TOP = 46;
 
 /** 홈 깊이를 움직여 보며 AI들의 판정이 갈리는 것을 본다. 잰 값이 아니다. */
-export function TryDepth({ criteria }: { criteria: Criterion[] }) {
+export function TryDepth({ criteria, source }: { criteria: Criterion[]; source: ReactNode }) {
   const [mm, setMm] = useState(START_MM);
   const grade = gradeOf(mm);
   const { total, replace } = compareDepth(criteria, mm);
@@ -44,6 +44,7 @@ export function TryDepth({ criteria }: { criteria: Criterion[] }) {
         </>
       )}
       <a className="button primary wide" href="#measure">내 타이어는 몇 mm인지 재기</a>
+      {total > 0 && source}
     </section>
   );
 }

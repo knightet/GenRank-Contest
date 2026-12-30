@@ -1,5 +1,5 @@
 import { wearForecast } from "../lib/check/wear";
-import { outlook, parseForecast } from "../lib/weather";
+import { earliest, outlook, parseForecast, upcoming } from "../lib/weather";
 import { describe, expect, it } from "vitest";
 import { GET } from "../app/calendar/route";
 import { addMonth, daysUntil, nextCheck, parseDate } from "../lib/check/dates";
@@ -86,6 +86,12 @@ describe("3mm가 되는 날", () => {
 });
 
 describe("지역 예보", () => {
+  it("눈이 가장 먼저 오는 날의 지역을 많이 오는 곳부터 고르고, 지난 날은 뺀다", () => {
+    const snow = { a: { date: "2027-01-02", snow: 3 }, b: { date: "2027-01-01", snow: 1 }, c: { date: "2027-01-01", snow: 2 } };
+    expect(earliest(snow)).toEqual({ date: "2027-01-01", slugs: ["c", "b"] });
+    expect(earliest(upcoming(snow, "2027-01-02"))).toEqual({ date: "2027-01-02", slugs: ["a"] });
+    expect(earliest(upcoming(snow, "2027-01-03"))).toBeNull();
+  });
   const body = (min: unknown[], snow: unknown[]) => ({ daily: { time: ["2026-12-30", "2026-12-31"], temperature_2m_min: min, snowfall_sum: snow } });
   it("눈 오는 첫날과 가장 추운 날을 고른다", () => {
     expect(outlook(parseForecast(body([-3, -9], [0.1, 1.5]))!)).toEqual({ light: true, snow: { date: "2026-12-31", min: -9, snow: 1.5 }, coldest: { date: "2026-12-31", min: -9, snow: 1.5 }, allCold: true });

@@ -2,29 +2,28 @@
 
 import { useEffect, useState } from "react";
 import type { Region } from "@/lib/regions";
-import type { Shop } from "@/lib/tires/shops";
+import type { ShopListData } from "@/lib/tires/list";
 import { ShopFinder } from "./ShopFinder";
 import { regionPages, Source } from "./Source";
 
-type List = { period: string | null; shops: Shop[] };
-
 /** 고른 지역의 가게. 47곳을 한꺼번에 싣지 않고 고른 지역만 받는다. */
-export function RegionShops({ region }: { region: Region }) {
-  const [list, setList] = useState<List | null>(null);
+export function RegionShops({ region, initial = null }: { region: Region; /** 서버가 미리 읽어 둔 목록 */ initial?: ShopListData | null }) {
+  const [list, setList] = useState<ShopListData | null>(initial);
   const [failed, setFailed] = useState(false);
   const [round, setRound] = useState(0);
 
   useEffect(() => {
+    if (initial) return;
     let alive = true;
     setFailed(false);
     fetch(`/shops/${region.slug}/list`, { signal: AbortSignal.timeout(10_000) })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((l: List) => alive && setList(l))
+      .then((l: ShopListData) => alive && setList(l))
       .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
-  }, [region.slug, round]);
+  }, [region.slug, round, initial]);
 
   if (failed) {
     return (

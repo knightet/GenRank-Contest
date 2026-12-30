@@ -3,7 +3,10 @@ import { CheckFlow } from "../_components/CheckFlow";
 import { Finding } from "../_components/Finding";
 import { WINTER_PAGES, Source } from "../_components/Source";
 import { WHEELS } from "@/lib/check/history";
+import { snowByRegion } from "@/lib/forecast";
+import { regionOf } from "@/lib/regions";
 import { replacementCriteria } from "@/lib/tires/criteria";
+import { shopList } from "@/lib/tires/list";
 import { loadWeeks, period } from "@/lib/tires/store";
 
 export const metadata: Metadata = {
@@ -18,7 +21,13 @@ const EXAMPLE = [
   { date: "2026-12-27", mm: [4.6, 4.4, 2.6, 3.1] },
 ];
 
-export default function ExamplePage() {
+/** 처음에 보여 줄 지역. 고른 지역이 있으면 그 지역을 쓴다. */
+const REGION = "jeonju";
+
+/** 눈 예보를 3시간마다 새로 그린다. */
+export const revalidate = 10800;
+
+export default async function ExamplePage() {
   const weeks = loadWeeks();
   const source = weeks.length > 0 && <Source period={period(weeks)} pages={WINTER_PAGES} />;
   return (
@@ -26,6 +35,8 @@ export default function ExamplePage() {
       <CheckFlow
         intro={<h1>재고 나면<br />이렇게 나옵니다</h1>}
         example={EXAMPLE.flatMap(({ date, mm }) => WHEELS.map((wheel, i) => ({ wheel, mm: mm[i], date })))}
+        exampleRegion={{ slug: REGION, shops: shopList(regionOf(REGION)!) }}
+        snow={await snowByRegion()}
         criteria={replacementCriteria(weeks)}
         source={source}
         finding={<Finding weeks={weeks} source={source} />}

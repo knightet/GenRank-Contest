@@ -1,5 +1,7 @@
 export type Day = { date: string; min: number; snow: number };
 export type SnowDay = Pick<Day, "date" | "snow">;
+/** 눈 예보가 있는 지역만, 눈이 오는 첫날 */
+export type SnowByRegion = Record<string, SnowDay>;
 
 /** 여러 곳을 한 번에 물으면 응답은 같은 순서의 배열로 온다. */
 export const forecastUrl = (places: { lat: number; lon: number }[]) =>
@@ -19,6 +21,17 @@ export function parseForecast(body: unknown): Day[] | null {
 }
 
 export const firstSnow = (days: Day[]): Day | null => days.find((d) => d.snow >= SNOW_CM) ?? null;
+
+/** 지난 날의 예보는 뺀다. */
+export const upcoming = (snow: SnowByRegion, now: string): SnowByRegion => Object.fromEntries(Object.entries(snow).filter(([, d]) => d.date >= now));
+
+/** 눈이 가장 먼저 오는 날과 그날의 지역. 눈이 많이 오는 곳부터. */
+export function earliest(snow: SnowByRegion): { date: string; slugs: string[] } | null {
+  const list = Object.entries(snow);
+  if (list.length === 0) return null;
+  const date = list.map(([, d]) => d.date).sort()[0];
+  return { date, slugs: list.filter(([, d]) => d.date === date).sort((a, b) => b[1].snow - a[1].snow).map(([slug]) => slug) };
+}
 
 /** 재야 할 까닭이 되는 날을 고른다. */
 export function outlook(days: Day[]) {

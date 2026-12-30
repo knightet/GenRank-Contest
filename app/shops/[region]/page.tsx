@@ -45,7 +45,7 @@ export default async function RegionPage({ params }: Props) {
       <a className="button primary wide" href="/">가기 전에 내 타이어 재기</a>
       <section>
         <h2>다른 지역</h2>
-        <RegionMap selected={region.slug} />
+        <RegionMap initial={null} selected={region.slug} />
       </section>
       <footer><p>가게의 품질을 평가하거나 보증하지 않습니다. AI 답변에 이름이 나왔다는 사실만 보여 줍니다.</p></footer>
     </main>

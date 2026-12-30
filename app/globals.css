@@ -210,7 +210,7 @@ a.button.primary { color: #17191b; }
 .weather .snow { background: #dfeaf2; color: #17191b; }
 .weather .snow b { color: #17191b; }
 h3 { margin: 18px 0 4px; font-size: 1.05rem; }
-#measure, #shops { scroll-margin-top: 12px; }
+#measure, #shops, #region { scroll-margin-top: 12px; }
 
 .region-map { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 14px 0; padding: 0; }
 .region-map button, .region-map a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--rubber); color: var(--ink); font-size: .84rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; flex-direction: column; line-height: 1.15; }
@@ -221,6 +221,11 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .snow-note i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; background: #dfeaf2; vertical-align: -2px; }
 .region-map [aria-pressed="true"], .region-map [aria-current] { background: var(--paint); border-color: var(--paint); color: #17191b; }
 .region-picker { margin-top: 24px; }
+.snow-soon { margin: 12px 0 0; }
+.snow-soon a { white-space: nowrap; }
+.verdict-box { scroll-margin-top: 12px; }
+.snow-soon b { color: #dfeaf2; font-size: 1.1rem; }
+.try .source { margin: 10px 0 0; font-size: .8rem; }
 .weather-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .weather-head h2 { margin: 0; }
 .weather-head button { flex: none; }

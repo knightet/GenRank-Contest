@@ -7,14 +7,17 @@ import { addReading, changeText, parseHistory, shallowest, WHEELS, wheelStates, 
 import { shopMemo } from "@/lib/check/memo";
 import { wearForecast } from "@/lib/check/wear";
 import { regionOf, type Region } from "@/lib/regions";
+import type { SnowByRegion } from "@/lib/weather";
 import type { Criterion } from "@/lib/tires/criteria";
 import { AiCriteria } from "./AiCriteria";
 import { CardMeasure } from "./CardMeasure";
 import { RegionMap } from "./RegionMap";
 import { RegionPicker } from "./RegionPicker";
+import type { ShopListData } from "@/lib/tires/list";
 import { RegionShops } from "./RegionShops";
 import { CarView } from "./CarView";
 import { NextSteps } from "./NextSteps";
+import { SnowSoon } from "./SnowSoon";
 import { TryDepth } from "./TryDepth";
 import { Weather } from "./Weather";
 
@@ -46,6 +49,10 @@ type Props = {
   intro: ReactNode;
   /** 처음부터 예시 값으로 결과를 보여 줄 때. 저장하지 않는다. */
   example?: Reading[];
+  /** 예시에서 처음에 보여 줄 지역과 그 가게 목록 */
+  exampleRegion?: { slug: string; shops: ShopListData };
+  /** 서버가 받아 둔 지역별 눈 예보. 받지 못했으면 null */
+  snow: SnowByRegion | null;
   criteria: Criterion[];
   /** 서버에서 그린 카드 꽂는 법, GenRank 출처, 새로 찾은 사실 */
   howTo?: ReactNode;
@@ -53,11 +60,11 @@ type Props = {
   finding: ReactNode;
 };
 
-export function CheckFlow({ intro, example: given, criteria, howTo, source, finding }: Props) {
+export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
   const [saved, setSaved] = useState<Reading[]>([]);
   const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
-  const [region, setRegion] = useState<Region | null>(null);
+  const [region, setRegion] = useState<Region | null>(regionOf(exampleRegion?.slug ?? null));
   const [picking, setPicking] = useState(false);
   const [now, setNow] = useState("");
   const [wheel, setWheel] = useState<Wheel>(WHEELS[0]);
@@ -71,7 +78,8 @@ export function CheckFlow({ intro, example: given, criteria, howTo, source, find
     try {
       setSaved(parseHistory(localStorage.getItem(HISTORY_KEY)));
       setNext(localStorage.getItem(NEXT_KEY) ?? "");
-      setRegion(regionOf(localStorage.getItem(REGION_KEY)));
+      const chosen = regionOf(localStorage.getItem(REGION_KEY));
+      if (chosen) setRegion(chosen);
     } catch {
       // 저장소를 막아 둔 브라우저에서는 기록 없이 시작한다.
     }
@@ -138,13 +146,13 @@ export function CheckFlow({ intro, example: given, criteria, howTo, source, find
   const wear = wearForecast(states);
   const twice = states.some((s) => s.current && s.previous);
 
-  const place = region && !picking ? <Weather region={region} onChange={() => setPicking(true)} advice={!grade ? undefined : grade.id === "soon" || grade.id === "now" ? "그 전에 가게부터 들르세요." : ""} /> : <RegionPicker selected={region?.slug} onSelect={chooseRegion} />;
+  const place = region && !picking ? <Weather region={region} onChange={() => setPicking(true)} advice={!grade ? undefined : grade.id === "soon" || grade.id === "now" ? "그 전에 가게부터 들르세요." : ""} /> : <RegionPicker snow={snow} selected={region?.slug} onSelect={chooseRegion} />;
 
   const wheels = (
       <section ref={top} id="measure" className="first" aria-label="네 바퀴">
         {example && (
           <div className="notice">
-            <b>예시 화면입니다.</b> 실제로 잰 값이 아니며 저장하지 않습니다.
+            <b>예시 화면입니다.</b> 실제로 잰 값이 아니며 저장하지 않습니다. 지역은 바꿔 볼 수 있습니다.
             {given ? <a className="button small" href="/">내 타이어 재기</a> : <button type="button" className="small" onClick={() => preview(null)}>예시 닫고 내 타이어 재기</button>}
           </div>
         )}
@@ -183,8 +191,8 @@ export function CheckFlow({ intro, example: given, criteria, howTo, source, find
   if (!worst || !grade) {
     return (
       <>
-        <div className="pair hero"><div>{intro}</div><TryDepth criteria={criteria} /></div>
-        <div className="pair"><div>{place}{region && !picking && <div className="wide-only"><RegionMap selected={region.slug} onSelect={chooseRegion} /></div>}</div><div>{wheels}{measuring}</div></div>
+        <div className="pair hero"><div>{intro}<SnowSoon initial={snow} /></div><TryDepth criteria={criteria} source={source} /></div>
+        <div className="pair"><div id="region">{place}{region && !picking && <div className="wide-only"><RegionMap initial={snow} selected={region.slug} onSelect={chooseRegion} /></div>}</div><div>{wheels}{measuring}</div></div>
         <div className="pair"><div>{finding}</div><div>{comparison}</div></div>
         <a className="button wide" href={region ? `/shops/${region.slug}` : "/shops"}>AI가 말한 {region?.name ?? "지역별"} 가게 보기</a>
       </>
@@ -225,7 +233,7 @@ export function CheckFlow({ intro, example: given, criteria, howTo, source, find
       </div>
       <section id="shops">
         <h2>{region ? `${region.name} 타이어 가게` : "타이어 가게"}</h2>
-        {region ? <RegionShops key={region.slug} region={region} /> : <p>위에서 운전하는 지역을 누르면 가게가 나옵니다.</p>}
+        {region ? <RegionShops key={region.slug} region={region} initial={region.slug === exampleRegion?.slug ? exampleRegion.shops : null} /> : <p>위에서 운전하는 지역을 누르면 가게가 나옵니다.</p>}
       </section>
       {!example && <button type="button" className="small erase" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([], "")}>측정값 모두 지우기</button>}
     </>
