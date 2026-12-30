@@ -19,6 +19,8 @@ const config: NextConfig = {
   experimental: { agentUpgrade: false },
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
+  // 처음 공개한 주소로 들어온 사람도 첫 화면으로 보낸다.
+  redirects: async () => [{ source: "/check", destination: "/", permanent: false }],
   headers: async () => [
     {
       source: "/:path*",

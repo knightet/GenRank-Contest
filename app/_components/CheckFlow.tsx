@@ -21,7 +21,7 @@ function NextCheck({ suggested, now }: { suggested: string; now: string }) {
         <input type="date" value={date} min={now} onChange={(e) => setDate(e.target.value)} />
       </label>
       {valid ? (
-        <a className="button wide" href={`/check/calendar?date=${date}`}>{korean(date)}을 달력에 넣기</a>
+        <a className="button wide" href={`/calendar?date=${date}`}>{korean(date)}을 달력에 넣기</a>
       ) : (
         <p className="warn">오늘이나 그 뒤의 날짜를 골라 주세요.</p>
       )}

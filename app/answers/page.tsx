@@ -44,7 +44,7 @@ export default function AnswersPage() {
           <section>
             <h2>AI마다 다른 교체 기준</h2>
             <AiCriteria criteria={replacementCriteria(weeks)} />
-            <p><a href="/check">내 타이어와 비교하기</a></p>
+            <p><a href="/">내 타이어와 비교하기</a></p>
           </section>
           <section><h2>질문별</h2><TallyTable head="질문" rows={byQuestion} /></section>
           <section><h2>AI 서비스별</h2><TallyTable head="AI 서비스" rows={byService} /></section>

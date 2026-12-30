@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GET } from "../app/check/calendar/route";
+import { GET } from "../app/calendar/route";
 import { addMonth, nextCheck, parseDate } from "../lib/check/dates";
 import { gradeOf, needsGauge } from "../lib/check/grade";
 import { addReading, changeText, parseHistory, shallowest, wheelStates, type Reading } from "../lib/check/history";
@@ -28,13 +28,13 @@ describe("점검일", () => {
     expect(parseDate("2027-2-3")).toBeNull();
   });
   it("달력 파일을 주고, 잘못된 날짜는 400으로 답한다", async () => {
-    const ok = GET(new Request("http://x/check/calendar?date=2026-12-31"));
+    const ok = GET(new Request("http://x/calendar?date=2026-12-31"));
     expect(ok.headers.get("content-type")).toContain("text/calendar");
     const body = await ok.text();
     expect(body).toContain("DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101\r\n");
     expect(body).toMatch(/DTSTAMP:\d{8}T\d{6}Z/);
-    expect(GET(new Request("http://x/check/calendar?date=1%0D%0AX:1")).status).toBe(400);
-    expect(GET(new Request("http://x/check/calendar")).status).toBe(400);
+    expect(GET(new Request("http://x/calendar?date=1%0D%0AX:1")).status).toBe(400);
+    expect(GET(new Request("http://x/calendar")).status).toBe(400);
   });
 });
 

@@ -22,7 +22,6 @@ h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
 h2 { font-size: 1.15rem; margin: 0 0 8px; }
 p { margin: 0 0 10px; }
 section { margin-top: 24px; }
-.tag { color: var(--paint); font-weight: 700; margin: 0; }
 
 button, .button {
   display: inline-flex; align-items: center; justify-content: center;
