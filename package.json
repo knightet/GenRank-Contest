@@ -13,7 +13,8 @@
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "collect": "tsx --env-file-if-exists=.env.local scripts/collect.ts"
+    "collect": "tsx --env-file-if-exists=.env.local scripts/collect.ts",
+    "phone": "node scripts/phone.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -24,8 +25,9 @@
     "@types/node": "^22.19.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.4",
-    "tsx": "^4.20.6"
+    "vitest": "^3.2.4"
   }
 }

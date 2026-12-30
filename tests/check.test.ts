@@ -41,6 +41,9 @@ describe("점검일", () => {
     expect(body).toMatch(/DTSTAMP:\d{8}T\d{6}Z/);
     expect(GET(new Request("http://x/calendar?date=1%0D%0AX:1")).status).toBe(400);
     expect(GET(new Request("http://x/calendar")).status).toBe(400);
+    const snow = await GET(new Request("http://x/calendar?date=2026-12-31&for=snow")).text();
+    expect(snow).toContain("SUMMARY:내일 눈 예보, 타이어 홈 깊이 재기\r\n");
+    expect(snow).toContain("UID:tire-snow-2026-12-31@");
   });
 });
 

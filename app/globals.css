@@ -222,6 +222,8 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .region-map [aria-pressed="true"], .region-map [aria-current] { background: var(--paint); border-color: var(--paint); color: #17191b; }
 .region-picker { margin-top: 24px; }
 .snow-soon { margin: 12px 0 0; }
+.updates { margin: 6px 0 0; font-size: .85rem; }
+.eve { margin-bottom: 14px; }
 .snow-soon a { white-space: nowrap; }
 .verdict-box { scroll-margin-top: 12px; }
 .snow-soon b { color: #dfeaf2; font-size: 1.1rem; }
@@ -288,4 +290,14 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
   main > .wide { display: flex; max-width: 524px; }
   .pair + .wide { margin-top: 40px; }
   .wide-only { display: block; }
+}
+
+/* 가장 좁은 휴대폰(폭 320px). scripts/phone.mjs가 화면 밖으로 나간다고 잡아낸 세 곳을 줄인다. */
+@media (max-width: 359px) {
+  nav { gap: 10px; }
+  nav a { font-size: .88rem; }
+  .shops li { flex-wrap: wrap; }
+  .shops .row { margin-left: auto; }
+  .scroll th { white-space: normal; }
+  .scroll td, .scroll th { padding: 6px 2px; font-size: .8rem; }
 }

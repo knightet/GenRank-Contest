@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { korean } from "@/lib/check/dates";
+import { addDays, korean } from "@/lib/check/dates";
 import { questionPage } from "@/lib/genrank/pages";
 import type { Region } from "@/lib/regions";
 import { WINTER_SLUG } from "@/lib/tires/findings";
 import { outlook, type Day } from "@/lib/weather";
+import { useSlow } from "./useSlow";
 
 const degrees = (n: number) => `${Math.round(n)}도`.replace("-", "영하 ");
 
@@ -27,6 +28,7 @@ export function Weather({ region, onChange, advice = "그 전에 재 두세요."
     };
   }, [region.slug, round]);
 
+  const slow = useSlow(!days && !failed);
   const change = onChange && <button type="button" className="small" onClick={onChange}>지역 바꾸기</button>;
 
   if (failed) {
@@ -37,9 +39,10 @@ export function Weather({ region, onChange, advice = "그 전에 재 두세요."
       </section>
     );
   }
-  if (!days) return <section className="weather" role="status"><p>{region.name} 눈 예보를 받는 중입니다.</p></section>;
+  if (!days) return <section className="weather" role="status"><p>{region.name} 눈 예보를 받는 중입니다.{slow && " 평소보다 늦어지고 있습니다. 타이어 재기는 기다리지 않고 쓸 수 있습니다."}</p></section>;
 
   const { snow, light, coldest, allCold } = outlook(days);
+  const eve = snow && addDays(snow.date, -1);
   return (
     <section className="weather">
       <div className="weather-head"><h2>{snow ? `${region.name} ${korean(snow.date)} 눈 예보` : `${region.name} 7일 안에 ${light ? "약한 눈만 예보" : "눈 예보 없음"}`}</h2>{change}</div>
@@ -53,6 +56,7 @@ export function Weather({ region, onChange, advice = "그 전에 재 두세요."
           </li>
         ))}
       </ol>
+      {eve && eve > days[0].date && <a className="button wide eve" href={`/calendar?date=${eve}&for=snow`}>눈 오기 전날({korean(eve)}) 알림을 달력에 넣기</a>}
       {allCold && (
         <p>AI 답변 여럿이 <a href={questionPage(WINTER_SLUG)} target="_blank" rel="noreferrer">겨울 타이어로 바꿀 기온</a>을 7도로 말합니다. 7일 내내 최저기온이 그보다 낮습니다.</p>
       )}

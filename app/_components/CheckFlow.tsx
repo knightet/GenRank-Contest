@@ -51,6 +51,8 @@ function NextCheck({ date, now, onChange }: { date: string; now: string; onChang
 type Props = {
   /** 화면 제목. 재기 전에는 넓은 화면에서 움직이는 그림과 나란히 놓는다. */
   intro: ReactNode;
+  /** 첫 화면에서 무엇이 언제 바뀌는지 알리는 줄 */
+  updates?: ReactNode;
   /** 처음부터 예시 값으로 결과를 보여 줄 때. 저장하지 않는다. */
   example?: Reading[];
   /** 예시에서 처음에 보여 줄 지역과 그 가게 목록 */
@@ -64,7 +66,7 @@ type Props = {
   finding: ReactNode;
 };
 
-export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
+export function CheckFlow({ intro, updates, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
   const [saved, setSaved] = useState<Log>({ readings: [], replaced: [] });
   const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
@@ -217,7 +219,7 @@ export function CheckFlow({ intro, example: given, exampleRegion, snow, criteria
   if (!worst || !grade) {
     return (
       <>
-        <div className="pair hero"><div>{intro}<SnowSoon initial={snow} /></div><TryDepth criteria={criteria} source={source} /></div>
+        <div className="pair hero"><div>{intro}<SnowSoon initial={snow} />{updates}</div><TryDepth criteria={criteria} source={source} /></div>
         <div className="pair"><div id="region">{place}{region && !picking && <div className="wide-only"><RegionMap initial={snow} selected={region.slug} onSelect={chooseRegion} /></div>}</div><div>{wheels}{measuring}</div></div>
         {trend}
         <div className="pair"><div>{finding}</div><div>{comparison}</div></div>

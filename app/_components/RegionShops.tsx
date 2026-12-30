@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Region } from "@/lib/regions";
 import type { ShopListData } from "@/lib/tires/list";
+import { useSlow } from "./useSlow";
 import { ShopFinder } from "./ShopFinder";
 import { regionPages, Source } from "./Source";
 
@@ -25,6 +26,8 @@ export function RegionShops({ region, initial = null }: { region: Region; /** �
     };
   }, [region.slug, round, initial]);
 
+  const slow = useSlow(!list && !failed);
+
   if (failed) {
     return (
       <div role="status">
@@ -33,7 +36,7 @@ export function RegionShops({ region, initial = null }: { region: Region; /** �
       </div>
     );
   }
-  if (!list) return <p role="status">{region.name} 가게를 불러오는 중입니다.</p>;
+  if (!list) return <p role="status">{region.name} 가게를 불러오는 중입니다.{slow && " 평소보다 늦어지고 있습니다."}</p>;
   if (!list.period || list.shops.length === 0) return <p className="empty">최근 4주 답변에 {region.name} 가게 이름이 없었습니다. 가까운 다른 지역을 골라 보세요.</p>;
   return (
     <>

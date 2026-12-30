@@ -3,11 +3,13 @@ import { WeekChart } from "./WeekChart";
 import { korean } from "@/lib/check/dates";
 import { questionPage } from "@/lib/genrank/pages";
 import { depthByWeek, quietPeriod, saidInstead, WINTER_SLUG } from "@/lib/tires/findings";
+import { tallyAnswers } from "@/lib/tires/tally";
 import type { WeekFile } from "@/lib/tires/types";
 
 export function Finding({ weeks, source }: { weeks: WeekFile[]; source: ReactNode }) {
   const quiet = quietPeriod(weeks);
   if (!quiet) return null;
+  const { all } = tallyAnswers(weeks);
   return (
     <section>
       <h2>눈 오는 철이 되자 AI 답변에서 “몇 mm”가 사라졌습니다</h2>
@@ -19,6 +21,8 @@ export function Finding({ weeks, source }: { weeks: WeekFile[]; source: ReactNod
         <blockquote key={s.service}>“{s.quote}”<cite>{s.service}, {korean(s.week)} 주 · <a href={questionPage(WINTER_SLUG)} target="_blank" rel="noreferrer">GenRank.com 질문</a></cite></blockquote>
       ))}
       <p>겨울 타이어를 언제 낄지는 말했습니다. 마모를 확인하라는 답변도 {quiet.wearOnly}편 있었습니다. 하지만 몇 mm가 남았을 때 바꿔야 하는지는 한 편도 말하지 않았습니다.</p>
+      <h3>재는 방법은 {all.method === 0 ? "처음부터 없었습니다" : `${all.method}편만 말했습니다`}</h3>
+      <p>{weeks.length}주 동안의 답변 {all.total}편 중 동전이나 게이지로 홈 깊이를 재는 방법을 말한 답변은 <b>{all.method}편</b>입니다. 기준을 들어도 내 타이어가 몇 mm인지 모르면 쓸 수 없어, 이 사이트는 카드 두 장으로 잽니다.</p>
       <a className="button wide" href="/answers">AI가 실제로 한 말 보기</a>
     </section>
   );
