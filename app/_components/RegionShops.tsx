@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { Region } from "@/lib/regions";
 import type { ShopListData } from "@/lib/tires/list";
 import { useSlow } from "./useSlow";
+import { RegionChange } from "./RegionChange";
 import { ShopFinder } from "./ShopFinder";
 import { regionPages, Source } from "./Source";
 
@@ -43,6 +44,7 @@ export function RegionShops({ region, initial = null }: { region: Region; /** �
     <>
       <p>AI에게 {region.name} 타이어 가게를 물었을 때 이름이 나온 곳입니다. 가기 전에 지도에서 영업시간을 확인하세요.</p>
       <Source period={list.period} pages={regionPages(region)} />
+      <RegionChange region={region.name} change={list.change} />
       <ShopFinder shops={list.shops} region={region.slug} limit={6} />
     </>
   );

@@ -1,12 +1,13 @@
 import { EMPTY } from "@/lib/notices";
 import type { Metadata } from "next";
+import { RegionChange } from "../../_components/RegionChange";
 import { RegionMap } from "../../_components/RegionMap";
 import { ShopFinder } from "../../_components/ShopFinder";
 import { NoData, regionPages, Source } from "../../_components/Source";
 import { Weather } from "../../_components/Weather";
 import { REGIONS, regionOf } from "@/lib/regions";
 import { shareImage } from "@/lib/site";
-import { regionShops } from "@/lib/tires/shops";
+import { regionShops, shopChange } from "@/lib/tires/shops";
 import { loadShopWeeks, period } from "@/lib/tires/store";
 
 type Props = { params: Promise<{ region: string }> };
@@ -42,6 +43,7 @@ export default async function RegionPage({ params }: Props) {
       </header>
       <Weather region={region} />
       </div>
+      <RegionChange region={region.name} change={shopChange(weeks)} />
       {weeks.length === 0 ? <NoData /> : shops.length > 0 ? <ShopFinder shops={shops} region={region.slug} /> : <p className="empty">{EMPTY.noShopNames}</p>}
       <a className="button primary wide" href="/">가기 전에 내 타이어 재기</a>
       <section>

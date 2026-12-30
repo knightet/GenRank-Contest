@@ -221,9 +221,9 @@ a.button.primary { color: var(--asphalt); }
 .try label { display: block; margin: 8px 0 2px; }
 .try label span { color: var(--dim); font-size: .9rem; }
 .try input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--grade); cursor: pointer; }
-.try ul { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin: 0; padding: 0; }
-.try li { padding: 5px 0; border: 1px solid var(--edge); border-radius: 6px; color: var(--dim); text-align: center; font-size: .85rem; font-variant-numeric: tabular-nums; }
-.try li.on { background: var(--grade); border-color: var(--grade); color: var(--asphalt); font-weight: 700; }
+.try ul, .verdict-box .votes { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin: 0; padding: 0; }
+.try li, .votes li { padding: 5px 0; border: 1px solid var(--edge); border-radius: 6px; color: var(--dim); text-align: center; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.try li.on, .votes li.on { background: var(--grade); border-color: var(--grade); color: var(--asphalt); font-weight: 700; }
 .weather { margin-top: 20px; }
 .weather ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); margin: 10px 0; padding: 8px 0; border-block: 1px solid var(--edge); }
 .weather li { display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: .75rem; line-height: 1.5; color: var(--dim); }
@@ -266,9 +266,16 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .this-week ul { margin: 8px 0; padding-left: 1.1em; }
 .this-week li { margin: 6px 0; }
 .this-week .source { margin-top: 10px; }
+.region-change { margin: 12px 0; padding: 12px 14px; border-radius: 8px; background: var(--rubber); }
+.region-change h3 { margin: 0 0 6px; }
+.region-change ul { margin: 0 0 6px; padding-left: 1.2em; }
+.region-change p { margin: 0; }
 .install { margin-top: 12px; }
 .install p { margin: 6px 0 0; }
 .ai-line a { white-space: nowrap; }
+.ai-vote { margin: 10px 0 12px; padding: 12px 0; border-block: 1px solid var(--edge); }
+.ai-vote .ai-line { margin-bottom: 8px; font-size: 1.05rem; }
+.ai-vote .dim { margin: 8px 0 0; font-size: .85rem; }
 .eve { margin-bottom: 14px; }
 .braking { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--edge); }
 .braking figcaption { margin-bottom: 8px; font-weight: 700; }

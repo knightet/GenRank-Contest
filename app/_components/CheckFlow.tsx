@@ -10,7 +10,7 @@ import { shopMemo } from "@/lib/check/memo";
 import { wearForecast } from "@/lib/check/wear";
 import { regionOf, type Region } from "@/lib/regions";
 import type { SnowByRegion } from "@/lib/weather";
-import { compareDepth, type Criterion } from "@/lib/tires/criteria";
+import { compareDepth, votes, type Criterion } from "@/lib/tires/criteria";
 import { Backup } from "./Backup";
 import { AiCriteria } from "./AiCriteria";
 import { shareCard } from "@/lib/check/share";
@@ -167,7 +167,7 @@ export function CheckFlow({ intro, updates, week, example: given, exampleRegion,
   const states = wheelStates(log);
   const worst = shallowest(states);
   const grade = worst && gradeOf(worst.mm);
-  const card = worst && grade ? shareCard(states, grade.name, worst.date) : null;
+  const card = worst && grade ? shareCard(states, grade.name, worst.date, compareDepth(criteria, worst.mm)) : null;
   const left = states.filter((s) => !s.current).length;
   const suggested = worst && grade ? nextCheck(example && now ? now : worst.date, grade.id) : "";
   const planned = (!example && next) || suggested;
@@ -261,7 +261,17 @@ export function CheckFlow({ intro, updates, week, example: given, exampleRegion,
         <section className={`verdict-box grade-${grade.id}`} aria-live="polite">
           <h2><span className="grade-name">{grade.name}</span></h2>
           <p>가장 얕은 {worst.wheel} 바퀴가 {worst.mm.toFixed(1)}mm입니다. {grade.advice}</p>
-          {agree && agree.total > 0 && <p className="ai-line">AI 답변 {agree.total}편 중 <b>{agree.replace}편</b>의 기준으로는 교체, {agree.notYet}편의 기준으로는 아직입니다. <a href="#compare">기준마다 보기</a></p>}
+          {agree && agree.total > 0 && (
+            <div className="ai-vote">
+              <p className="ai-line">AI 답변 {agree.total}편 중 <b>{agree.replace}편</b>의 기준으로는 교체, {agree.notYet}편의 기준으로는 아직입니다. <a href="#compare">기준마다 보기</a></p>
+              <ul className="votes">
+                {votes(criteria, worst.mm).map((v, i) => (
+                  <li key={i} className={v.replace ? "on" : ""}><span className="sr">{v.service} 기준 </span>{v.mm}<span className="sr">mm, {v.replace ? "교체" : "아직"}</span></li>
+                ))}
+              </ul>
+              <p className="dim">칸 하나가 답변 한 편이 말한 교체 기준(mm)입니다. 색을 채운 칸이 내 타이어를 교체로 봅니다. GenRank.com이 모은 답변에서 셌습니다.</p>
+            </div>
+          )}
           {needsGauge(worst.mm) && <p><b>카드로 잰 값이라 어긋날 수 있습니다. 가게에서 게이지로 꼭 확인하세요.</b></p>}
           {worst.mm <= 3 && <Braking mm={worst.mm} />}
           <ul>

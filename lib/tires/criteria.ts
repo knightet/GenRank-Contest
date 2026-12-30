@@ -33,6 +33,11 @@ export function replacementCriteria(weeks: WeekFile[]): Criterion[] {
 }
 
 /** 내 깊이로 보면 교체하라는 답변과 아직이라는 답변이 몇 편인지 센다. 절반 기준은 새 타이어 깊이를 몰라 뺀다. */
+/** 숫자로 기준을 말한 답변을 한 편씩 늘어놓는다. 깊은 기준부터다. */
+export function votes(criteria: Criterion[], depthMm: number): { mm: number; service: string; replace: boolean }[] {
+  return criteria.flatMap((c) => (c.mm === null ? [] : c.services.flatMap((s) => Array.from({ length: s.answers }, () => ({ mm: c.mm!, service: s.name, replace: depthMm <= c.mm! })))));
+}
+
 export function compareDepth(criteria: Criterion[], depthMm: number) {
   const sum = (list: Criterion[]) => list.reduce((s, c) => s + c.answers, 0);
   const numbered = criteria.filter((c) => c.mm !== null);

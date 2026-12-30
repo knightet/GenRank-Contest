@@ -31,6 +31,23 @@ export function shopHistory(weeks: ShopWeek[], name: string): { week: string; se
   return weeks.map(({ week, answers }) => ({ week, services: answers.filter((a) => a.names.some((n) => compact(n) === key)).map((a) => a.service) }));
 }
 
+export type ShopChange = { week: string; before: string; added: string[]; gone: string[]; kept: number };
+
+/** 한 주의 답변에 나온 가게 이름. 띄어쓰기만 다른 이름은 한 곳으로 본다. */
+function namesIn({ answers }: ShopWeek): Map<string, string> {
+  return new Map(answers.flatMap((a) => a.names.map((n) => [compact(n), n] as const)).filter(([key]) => !EXCLUDED.has(key)));
+}
+
+/** 가장 최근 측정 주의 가게 이름을 그 앞 주와 견준다. 견줄 주가 없으면 null */
+export function shopChange(weeks: ShopWeek[]): ShopChange | null {
+  const [now, before] = [...weeks].sort((a, b) => b.week.localeCompare(a.week));
+  if (!now || !before) return null;
+  const [current, previous] = [namesIn(now), namesIn(before)];
+  const only = (a: Map<string, string>, b: Map<string, string>) => [...a].filter(([key]) => !b.has(key)).map(([, name]) => name).sort(byName);
+  const added = only(current, previous);
+  return { week: now.week, before: before.week, added, gone: only(previous, current), kept: current.size - added.length };
+}
+
 /** 따로 페이지를 만드는 가게. AI 한 곳만 부른 이름은 잘못 부른 것일 수 있어 뺀다. */
 export const hasPage = (s: Shop): s is Shop & { brand: string } => s.brand !== null && s.services.length > 1;
 

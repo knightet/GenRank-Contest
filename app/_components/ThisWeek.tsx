@@ -1,5 +1,6 @@
 import { korean } from "@/lib/check/dates";
 import type { LiveState } from "@/lib/genrank/live";
+import type { ShopChangeTotal } from "@/lib/tires/list";
 import { FAILED } from "@/lib/notices";
 import { weekChange } from "@/lib/tires/weekly";
 import type { WeekFile } from "@/lib/tires/types";
@@ -30,7 +31,7 @@ function liveText(live: LiveState | undefined, week: string, checked: string | n
   return checked ? ` GenRank.com API를 마지막으로 확인한 날은 ${korean(checked)}입니다.` : "";
 }
 
-export function ThisWeek({ weeks, checked, live, source }: { weeks: WeekFile[]; checked: string | null; live?: LiveState; source: ReactNode }) {
+export function ThisWeek({ weeks, checked, live, shops, source }: { weeks: WeekFile[]; checked: string | null; live?: LiveState; /** 지역 가게 이름이 지난주와 달라진 수 */ shops?: ShopChangeTotal | null; source: ReactNode }) {
   const change = weekChange(weeks);
   if (!change) return null;
   const { now, before, quietWeeks } = change;
@@ -42,6 +43,11 @@ export function ThisWeek({ weeks, checked, live, source }: { weeks: WeekFile[]; 
         <li>
           홈 깊이나 마모 한계를 말한 답은 <b>{now.depth}편</b>입니다.{quietWeeks >= 2 ? ` ${quietWeeks}주째 한 편도 없습니다.` : versus(now.depth, before?.depth)} <a href="/answers">주별 그래프와 근거 문장</a>
         </li>
+        {shops && (
+          <li>
+            AI가 부른 가게 이름도 바뀌었습니다. {shops.regions}개 지역에서 이번 주에 나온 이름 {shops.names.toLocaleString("ko-KR")}개 중 <b>{shops.added}개</b>가 지난주에 없던 이름이고, 지난주 이름 {shops.gone}개는 빠졌습니다. <a href="#shops">내 지역에서 새로 나온 가게</a>
+          </li>
+        )}
         <li>눈 예보는 3시간마다 바뀝니다. <a href="#region">내 지역 예보</a>에서 눈 오기 전날 알림을 달력에 넣을 수 있습니다.</li>
       </ul>
       <p>다음 측정 주는 <b>{korean(change.next)} 월요일</b>에 받습니다.{liveText(live, change.week, checked)}</p>

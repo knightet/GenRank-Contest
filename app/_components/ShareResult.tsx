@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { shareText, type ShareCard } from "@/lib/check/share";
+import { aiLine, shareText, type ShareCard } from "@/lib/check/share";
 import { SITE_URL } from "@/lib/site";
 
 const W = 1080;
@@ -38,16 +38,17 @@ function draw(card: ShareCard): HTMLCanvasElement {
 
   card.wheels.forEach((w, i) => {
     const x = 80 + (i % 2) * 470;
-    const y = 800 + Math.floor(i / 2) * 190;
+    const y = 782 + Math.floor(i / 2) * 186;
     c.fillStyle = "#24272a";
     c.beginPath();
-    c.roundRect(x, y, 450, 170, 20);
+    c.roundRect(x, y, 450, 166, 20);
     c.fill();
     text(w.wheel, x + 32, y + 62, "36px sans-serif", "#aeb4b9");
     text(w.mm === null ? "안 잼" : `${w.mm.toFixed(1)}mm`, x + 32, y + 134, "700 60px sans-serif", w.mm === null ? "#aeb4b9" : "#e6e8e9");
   });
-  text("카드로 잰 참고값입니다. 가게에서 게이지로 확인하세요.", 80, 1240, "32px sans-serif", "#aeb4b9");
-  text(SITE_URL.replace("https://", ""), 80, 1292, "600 36px sans-serif", "#f5c83a");
+  if (card.ai) text(`${aiLine(card.ai)} · GenRank.com`, 80, 1192, "600 32px sans-serif", "#e6e8e9");
+  text("카드로 잰 참고값입니다. 가게에서 게이지로 확인하세요.", 80, 1244, "32px sans-serif", "#aeb4b9");
+  text(SITE_URL.replace("https://", ""), 80, 1298, "600 36px sans-serif", "#f5c83a");
   return canvas;
 }
 

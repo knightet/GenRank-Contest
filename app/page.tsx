@@ -8,6 +8,7 @@ import { today } from "@/lib/check/dates";
 import { ThisWeek, WeekLine } from "./_components/ThisWeek";
 import { replacementCriteria } from "@/lib/tires/criteria";
 import { weeksNow } from "@/lib/genrank/live";
+import { shopChangeTotal } from "@/lib/tires/list";
 import { loadStatus, period } from "@/lib/tires/store";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -25,7 +26,7 @@ export default async function Page() {
         snow={await snowByRegion()}
         intro={<header><h1>내 타이어,<br />바꿀 때가 됐을까?</h1><p className="lead">카드 두 장으로 네 바퀴의 홈 깊이를 재고, 바꿀 때면 가까운 가게를 찾습니다.</p></header>}
         updates={<WeekLine weeks={weeks} />}
-        week={<ThisWeek weeks={weeks} checked={status?.ok ? today(new Date(status.checkedAt)) : null} live={live} source={source} />}
+        week={<ThisWeek weeks={weeks} checked={status?.ok ? today(new Date(status.checkedAt)) : null} live={live} shops={shopChangeTotal()} source={source} />}
         criteria={replacementCriteria(weeks)} howTo={<HowTo />}
         source={source}
         finding={<Finding weeks={weeks} source={source} />}
