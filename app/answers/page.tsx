@@ -5,7 +5,7 @@ import { WeekChart } from "../_components/WeekChart";
 import { korean } from "@/lib/check/dates";
 import { questionPage, TIRE_CATEGORY_PAGE } from "@/lib/genrank/pages";
 import { replacementCriteria } from "@/lib/tires/criteria";
-import { changedMinds, depthByWeek, quietPeriod, type Evidence } from "@/lib/tires/findings";
+import { changedMinds, depthByWeek, quietPeriod, saidInstead, WINTER_SLUG, type Evidence } from "@/lib/tires/findings";
 import { loadWeeks, period } from "@/lib/tires/store";
 import { tallyAnswers, type Tally } from "@/lib/tires/tally";
 
@@ -53,7 +53,7 @@ export default function AnswersPage() {
   return (
     <main>
       <header>
-        <h1>{quiet ? <>{korean(quiet.from)} 주부터<br />AI는 타이어 깊이를<br />말하지 않았습니다</> : "AI가 말한 타이어 깊이"}</h1>
+        <h1>{quiet ? <>{korean(quiet.from)} 주부터<br />AI 답변에서<br />“몇 mm”가 사라졌습니다</> : "AI가 말한 타이어 깊이"}</h1>
         {quiet && <p className="fact">그전 {quiet.before.weeks}주에는 답변 {quiet.before.total}편 중 {quiet.before.depth}편이 홈 깊이나 마모 한계를 말했습니다. 그 뒤 {quiet.quiet.weeks}주에는 {quiet.quiet.total}편 중 <strong>{quiet.quiet.depth}편</strong>입니다.</p>}
         <WeekChart counts={depthByWeek(weeks)} />
         <Source period={period(weeks)} pages={ALL_PAGES} />
@@ -64,7 +64,11 @@ export default function AnswersPage() {
           <h2>측정하는 AI가 바뀐 탓은 아닐까?</h2>
           <p>지금도 측정하는 AI만 골라 다시 세어도 {quiet.sameServices.total}편 중 {quiet.sameServices.depth}편에서 {quiet.quiet.total}편 중 {quiet.quiet.depth}편으로 줄었습니다. 다만 GenRank의 측정 방법도 12월 6일 주에 바뀌어, 왜 사라졌는지는 이 숫자만으로 알 수 없습니다.</p>
           <h2>대신 무엇을 말했나</h2>
+          <p>마모를 확인하라고만 하고 기준은 말하지 않은 답변이 {quiet.wearOnly}편 있었습니다.</p>
           <p>같은 기간 “겨울철 주행에 좋은 타이어는?”의 답변 {quiet.winter.total}편 중 {quiet.winter.temperature}편은 <b>기온 7도</b>를, {quiet.winter.pressure}편은 <b>공기압</b>을 말했습니다.</p>
+          {saidInstead(weeks, quiet.from, 6).map((s) => (
+            <blockquote key={s.service}>“{s.quote}”<cite>{s.service}, {korean(s.week)} 주 · <a href={questionPage(WINTER_SLUG)} target="_blank" rel="noreferrer">GenRank.com 질문</a></cite></blockquote>
+          ))}
           <Source period={`측정 주 ${quiet.from}부터 ${quiet.quiet.weeks}주`} pages={WINTER_PAGES.slice(0, 1)} />
         </section>
       )}
@@ -104,6 +108,7 @@ export default function AnswersPage() {
         <ul>
           <li>깊이·마모: 홈 깊이, 트레드 깊이, 마모 한계, 마모 지시, 한 자리 숫자 mm, 32분의 1인치</li>
           <li>교체 기준: 홈이나 마모를 말한 문장에 나온 1~5mm 숫자와 “절반 이하”. 인치는 mm로 바꿉니다. 한 답변이 둘 이상을 말하면 깊은 쪽을 셉니다.</li>
+          <li>마모 확인: “마모 상태”, “마모도”, “마모가 심”이 나온 문장에서 확인하라고 한 답변</li>
           <li>동전·게이지: 동전, 100원, 게이지 (공기압 게이지는 뺌)</li>
         </ul>
         <p>따옴표 안은 답변에서 옮긴 문장입니다. 꾸밈 기호와 각주 번호만 지웠고, 길면 끝을 줄였습니다. GenRank.com 질문 페이지는 최신 주의 답변을 보여 주므로 지난 주의 문장은 거기 없을 수 있습니다.</p>

@@ -1,3 +1,5 @@
+import { wearForecast } from "../lib/check/wear";
+import { outlook, parseForecast } from "../lib/weather";
 import { describe, expect, it } from "vitest";
 import { GET } from "../app/calendar/route";
 import { addMonth, daysUntil, nextCheck, parseDate } from "../lib/check/dates";
@@ -74,4 +76,22 @@ it("가게에 보낼 글에는 잰 바퀴만 적는다", () => {
   const memo = shopMemo(wheelStates([{ wheel: "뒤 왼쪽", mm: 2.6, date: "2026-12-30" }]));
   expect(memo).toContain("뒤 왼쪽 2.6mm");
   expect(memo).not.toContain("앞 왼쪽");
+});
+
+describe("3mm가 되는 날", () => {
+  const at = (before: number, now: number) => wheelStates([{ wheel: "뒤 왼쪽", mm: before, date: "2026-10-01" }, { wheel: "뒤 왼쪽", mm: now, date: "2026-12-30" }]);
+  it("닳은 속도로 어림한다", () => expect(wearForecast(at(5, 4))).toEqual({ wheel: "뒤 왼쪽", date: "2027-03-30" }));
+  it.each([["오차 안", 4.5, 4], ["이미 3mm 이하", 4, 3], ["깊어짐", 4, 5], ["1년보다 멂", 8, 7.2]])("알 수 없음: %s", (_, before, now) => expect(wearForecast(at(before, now))).toBeNull());
+  it("한 번만 쟀으면 알 수 없다", () => expect(wearForecast(wheelStates([{ wheel: "뒤 왼쪽", mm: 4, date: "2026-12-30" }]))).toBeNull());
+});
+
+describe("대전 예보", () => {
+  const body = (min: unknown[], snow: unknown[]) => ({ daily: { time: ["2026-12-30", "2026-12-31"], temperature_2m_min: min, snowfall_sum: snow } });
+  it("눈 오는 첫날과 가장 추운 날을 고른다", () => {
+    expect(outlook(parseForecast(body([-3, -9], [0.1, 1.5]))!)).toEqual({ snow: { date: "2026-12-31", min: -9, snow: 1.5 }, coldest: { date: "2026-12-31", min: -9, snow: 1.5 }, allCold: true });
+    expect(outlook(parseForecast(body([8, 2], [0, 0]))!)).toMatchObject({ snow: null, allCold: false });
+  });
+  it("모양이 다르면 받지 못한 것으로 본다", () => {
+    for (const bad of [null, {}, { daily: { time: [] } }, body([null, 1], [0, 0]), body([1], [0, 0])]) expect(parseForecast(bad)).toBeNull();
+  });
 });

@@ -151,7 +151,7 @@ h4 { font-size: 1.05rem; margin: 0; }
 .weeks .when { position: absolute; bottom: 0; left: 0; color: var(--dim); font-size: .78rem; white-space: nowrap; }
 
 .with-quote td { padding-bottom: 0; border-bottom: 0; }
-blockquote { margin: 4px 0; font-size: .95rem; line-height: 1.55; }
+blockquote { margin: 10px 0; font-size: .95rem; line-height: 1.55; }
 cite { display: block; margin-top: 2px; color: var(--dim); font-size: .82rem; font-style: normal; }
 .changed { margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--rubber); }
 .changed > div { display: grid; grid-template-columns: 82px 1fr; gap: 10px; margin-top: 10px; }
@@ -176,3 +176,27 @@ td { vertical-align: top; }
 .replace { color: #ffa24d; }
 
 a.button.primary { color: #17191b; }
+
+.try { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--rubber); }
+.try-view { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 12px; }
+.try-view svg { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--asphalt); }
+.try-view p { margin: 0 0 4px; line-height: 1.3; }
+.try-view strong { font-size: 3.3rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.try-tire { fill: #3b4045; stroke: var(--grade); stroke-width: 2.5; }
+.try-back { fill: #e0a83c; }
+.try-front { fill: #e9eff2; }
+.try-gap { fill: none; stroke: var(--ink); stroke-width: 3; }
+.try label { display: block; margin: 8px 0 2px; }
+.try label span { color: var(--dim); font-size: .9rem; }
+.try input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--grade); cursor: pointer; }
+.try ul { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin: 0; padding: 0; }
+.try li { padding: 5px 0; border: 1px solid var(--edge); border-radius: 6px; color: var(--dim); text-align: center; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.try li.on { background: var(--grade); border-color: var(--grade); color: #17191b; font-weight: 700; }
+.weather { margin-top: 20px; }
+.weather ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); margin: 10px 0; padding: 8px 0; border-block: 1px solid var(--edge); }
+.weather li { display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: .75rem; line-height: 1.5; color: var(--dim); }
+.weather li b { color: var(--ink); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.weather .snow { background: #dfeaf2; color: #17191b; }
+.weather .snow b { color: #17191b; }
+h3 { margin: 18px 0 4px; font-size: 1.05rem; }
+#measure, #shops { scroll-margin-top: 12px; }

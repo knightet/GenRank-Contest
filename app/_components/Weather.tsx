@@ -1,0 +1,59 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { korean } from "@/lib/check/dates";
+import { questionPage } from "@/lib/genrank/pages";
+import { WINTER_SLUG } from "@/lib/tires/findings";
+import { outlook, type Day } from "@/lib/weather";
+
+const degrees = (n: number) => `${Math.round(n)}도`.replace("-", "영하 ");
+
+/** 대전 7일 예보. 눈이 오기 전에 다시 재도록 날짜를 짚어 준다. */
+export function Weather() {
+  const [days, setDays] = useState<Day[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [round, setRound] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    setFailed(false);
+    fetch("/weather", { signal: AbortSignal.timeout(10_000) })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: Day[]) => alive && setDays(d))
+      .catch(() => alive && setFailed(true));
+    return () => {
+      alive = false;
+    };
+  }, [round]);
+
+  if (failed) {
+    return (
+      <section className="weather" role="status">
+        <p>대전 예보를 받지 못했습니다. 타이어 재기는 그대로 쓸 수 있습니다.</p>
+        <button type="button" className="small" onClick={() => setRound(round + 1)}>예보 다시 받기</button>
+      </section>
+    );
+  }
+  if (!days) return <section className="weather" role="status"><p>대전 눈 예보를 받는 중입니다.</p></section>;
+
+  const { snow, coldest, allCold } = outlook(days);
+  return (
+    <section className="weather">
+      <h2>{snow ? `대전 ${korean(snow.date)} 눈 예보` : "대전 7일 안에 눈 예보 없음"}</h2>
+      <p>{snow && snow.date > days[0].date ? "그 전에 재 두세요. " : ""}가장 추운 날은 {korean(coldest.date)}, {degrees(coldest.min)}입니다.</p>
+      <ol>
+        {days.map((d) => (
+          <li key={d.date} className={d === snow ? "snow" : ""}>
+            <span>{Number(d.date.slice(8))}일</span>
+            <b>{Math.round(d.min)}°</b>
+            <span>{d.snow > 0 ? <><span className="sr">눈 </span>{d.snow.toFixed(1)}cm</> : <span className="sr">눈 없음</span>}</span>
+          </li>
+        ))}
+      </ol>
+      {allCold && (
+        <p>AI 답변 여럿이 <a href={questionPage(WINTER_SLUG)} target="_blank" rel="noreferrer">겨울 타이어로 바꿀 기온</a>을 7도로 말합니다. 7일 내내 최저기온이 그보다 낮으니, 이제 볼 것은 홈 깊이입니다.</p>
+      )}
+      <p className="source">날씨: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a> (CC BY 4.0), 3시간마다 갱신</p>
+    </section>
+  );
+}

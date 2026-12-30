@@ -4,14 +4,14 @@ import { classify, matchedSentences } from "../lib/tires/classify";
 import { compareDepth, replacementCriteria } from "../lib/tires/criteria";
 import { DAEJEON_SLUG } from "../lib/tires/questions";
 import { kakaoMapUrl } from "../lib/tires/maps";
-import { changedMinds, depthByWeek, evidence, quietPeriod, WINTER_SLUG } from "../lib/tires/findings";
+import { changedMinds, depthByWeek, evidence, quietPeriod, saidInstead, WINTER_SLUG } from "../lib/tires/findings";
 import { daejeonShops, SHOP_WEEKS, shopWeeks } from "../lib/tires/shops";
 import { loadStatus, onlyQuestion } from "../lib/tires/store";
 import { tallyAnswers } from "../lib/tires/tally";
 import type { AnswerRecord, WeekFile } from "../lib/tires/types";
 
 const answer = (service: string, names: string[], extra: Partial<AnswerRecord> = {}): AnswerRecord => ({
-  serviceId: service, service, criteria: false, method: false, pressure: false, replaceMm: null, replaceHalf: false, quote: null, temperature: false, names, ...extra,
+  serviceId: service, service, criteria: false, method: false, wear: false, pressure: false, replaceMm: null, replaceHalf: false, quote: null, temperature: false, temperatureQuote: null, names, ...extra,
 });
 const week = (date: string, answers: AnswerRecord[]): WeekFile => ({
   week: date, collectedAt: "", source: "GenRank.com", questions: [{ slug: DAEJEON_SLUG, text: "대전 질문", answers, brands: {} }],
@@ -161,4 +161,20 @@ describe("답변에서 찾은 사실", () => {
     expect(classify("좋은 타이어입니다.").quote).toBeNull();
     expect(classify("홈 깊이가 3mm 이하이면 교체 " + "가".repeat(200)).quote!.length).toBeLessThanOrEqual(111);
   });
+});
+
+it("마모를 확인하라는 말과 마모 이야기를 구분한다", () => {
+  expect(classify("- 마모도 확인: 다시 끼울 때는 트레드 마모 상태를 먼저 확인하세요.")).toMatchObject({ wear: true, criteria: false });
+  expect(classify("핸들링이나 마모는 제품별로 확인해야 합니다.").wear).toBe(false);
+  expect(classify("따뜻한 날에는 마모가 빨라집니다. 규격을 확인하세요.").wear).toBe(false);
+});
+
+it("깊이를 말하지 않은 주에 대신 한 말은 겨울 질문에서 AI마다 최근 하나씩 고른다", () => {
+  const said = (q: string) => ({ temperature: true, temperatureQuote: q });
+  const weeks = [week("2026-12-20", [answer("가", [], said("새 말"))]), week("2026-12-13", [answer("가", [], said("옛 말")), answer("나", [], said("나의 말"))]), week("2026-11-29", [answer("다", [], said("전에 한 말"))])];
+  expect(saidInstead(weeks, "2026-12-06")).toEqual([]);
+  const winter = weeks.map((w) => ({ ...w, questions: w.questions.map((q) => ({ ...q, slug: WINTER_SLUG })) }));
+  expect(saidInstead(winter, "2026-12-06").map((s) => s.quote)).toEqual(["새 말", "나의 말"]);
+  expect(classify("7도에서도 부드럽습니다. 7도가 되면 교체하세요.").temperatureQuote).toBe("7도가 되면 교체하세요.");
+  expect(classify("좋습니다. **영상 7도 이하**에서 바꾸세요.").temperatureQuote).toBe("영상 7도 이하에서 바꾸세요.");
 });

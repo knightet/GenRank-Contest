@@ -17,7 +17,9 @@
           "replaceMm": null,
           "replaceHalf": false,
           "quote": null,
-          "temperature": false
+          "temperature": false,
+          "wear": false,
+          "temperatureQuote": null
         },
         {
           "serviceId": "예시 AI 나",
@@ -29,7 +31,9 @@
           "replaceMm": null,
           "replaceHalf": false,
           "quote": null,
-          "temperature": false
+          "temperature": false,
+          "wear": false,
+          "temperatureQuote": null
         },
         {
           "serviceId": "예시 AI 다",
@@ -41,7 +45,9 @@
           "replaceMm": null,
           "replaceHalf": false,
           "quote": null,
-          "temperature": false
+          "temperature": false,
+          "wear": false,
+          "temperatureQuote": null
         }
       ],
       "brands": {}
@@ -63,7 +69,9 @@
           "replaceMm": null,
           "replaceHalf": false,
           "quote": null,
-          "temperature": false
+          "temperature": false,
+          "wear": false,
+          "temperatureQuote": null
         },
         {
           "serviceId": "예시 AI 나",
@@ -78,7 +86,9 @@
           "replaceMm": null,
           "replaceHalf": false,
           "quote": null,
-          "temperature": false
+          "temperature": false,
+          "wear": false,
+          "temperatureQuote": null
         },
         {
           "serviceId": "예시 AI 다",
@@ -92,7 +102,9 @@
           "replaceMm": null,
           "replaceHalf": false,
           "quote": null,
-          "temperature": false
+          "temperature": false,
+          "wear": false,
+          "temperatureQuote": null
         }
       ],
       "brands": {}

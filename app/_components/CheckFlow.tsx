@@ -5,11 +5,14 @@ import { daysUntil, korean, nextCheck, parseDate, today } from "@/lib/check/date
 import { gradeOf, needsGauge } from "@/lib/check/grade";
 import { addReading, changeText, parseHistory, shallowest, WHEELS, wheelStates, type Reading, type Wheel } from "@/lib/check/history";
 import { shopMemo } from "@/lib/check/memo";
+import { wearForecast } from "@/lib/check/wear";
 import type { Criterion } from "@/lib/tires/criteria";
 import { AiCriteria } from "./AiCriteria";
 import { CardMeasure } from "./CardMeasure";
 import { CarView } from "./CarView";
 import { NextSteps } from "./NextSteps";
+import { TryDepth } from "./TryDepth";
+import { Weather } from "./Weather";
 
 const HISTORY_KEY = "tire-checks-v1";
 const NEXT_KEY = "tire-next-v1";
@@ -106,9 +109,14 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
   const planned = (!example && next) || suggested;
   const days = worst && now && parseDate(planned) ? daysUntil(now, planned) : null;
 
+  const wear = wearForecast(states);
+  const twice = states.some((s) => s.current && s.previous);
+
   return (
     <>
-      <section ref={top} className="first" aria-label="네 바퀴">
+      {!worst && <TryDepth criteria={criteria} />}
+      {!example && !worst && <Weather />}
+      <section ref={top} id="measure" className="first" aria-label="네 바퀴">
         {example && (
           <div className="notice">
             <b>예시 화면입니다.</b> 실제로 잰 값이 아니며 저장하지 않습니다.
@@ -118,9 +126,12 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
         {!example && worst && days !== null && (
           <p className="due"><b>{days > 0 ? `다음 점검까지 ${days}일` : "다시 잴 때입니다"}</b> {korean(planned)} · 지난 점검 {korean(worst.date)}</p>
         )}
+        {!example && !worst && <h2>잴 바퀴를 고르세요</h2>}
         <CarView states={states} selected={wheel} onSelect={choose} />
         {message && <p className="warn" role="alert">{message}</p>}
       </section>
+
+      {!example && worst && <Weather />}
 
       {worst && grade && (
         <section className={`verdict-box grade-${grade.id}`} aria-live="polite">
@@ -130,6 +141,11 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
           <ul>
             {states.map(({ wheel: w, current, previous }) => current && previous && <li key={w}>{w}: {changeText(current.mm, previous.mm)}</li>)}
           </ul>
+          {wear ? (
+            <p>이 속도로 닳으면 {wear.wheel} 바퀴는 <b>{korean(wear.date)}쯤 3mm</b>가 됩니다. 두 번 잰 값으로 어림한 날짜입니다.</p>
+          ) : (
+            !twice && worst.mm > 3 && <p>다음에 한 번 더 재면 언제 3mm가 될지 알려 드립니다.</p>
+          )}
           {!example && <p className="dim">{korean(worst.date)}에 잰 값{left > 0 && ` · 아직 재지 않은 바퀴 ${left}개`}</p>}
         </section>
       )}
@@ -152,6 +168,8 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
         </section>
       )}
 
+      {!worst && finding}
+
       {criteria.length > 0 && (
         <section>
           <h2>{worst ? "AI가 말한 기준과 비교" : "AI마다 교체 기준이 다릅니다"}</h2>
@@ -161,7 +179,7 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
         </section>
       )}
 
-      {finding}
+      {worst && finding}
 
       {!example && worst && now && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}
       {worst ? shops : <a className="button wide" href="/shops">AI가 말한 대전 가게 보기</a>}

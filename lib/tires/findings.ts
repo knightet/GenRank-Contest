@@ -38,8 +38,19 @@ export function quietPeriod(weeks: WeekFile[]) {
     quiet: sum(counts.slice(start)),
     before: sum(counts.slice(0, start)),
     sameServices: { total: kept.length, depth: kept.filter((a) => a.criteria).length },
+    /** 기준 없이 마모를 확인하라고만 한 답변 */
+    wearOnly: quiet.flatMap((w) => answersOf(w)).filter((a) => a.wear && !a.criteria).length,
     winter: { total: winter.length, temperature: winter.filter((a) => a.temperature).length, pressure: winter.filter((a) => a.pressure).length },
   };
+}
+
+/** 홈 깊이를 말하지 않은 기간에 AI가 대신 말한 문장. AI마다 가장 최근 하나씩. */
+export function saidInstead(weeks: WeekFile[], from: string, max = 3): { week: string; service: string; quote: string }[] {
+  const said = oldestFirst(weeks)
+    .filter((w) => w.week >= from)
+    .reverse()
+    .flatMap((w) => answersOf(w, WINTER_SLUG).flatMap((a) => (a.temperatureQuote ? [{ week: w.week, service: a.service, quote: a.temperatureQuote }] : [])));
+  return [...Map.groupBy(said, (s) => s.service).values()].map((list) => list[0]).slice(0, max);
 }
 
 /** 교체 기준을 말한 문장 (최신 주부터) */

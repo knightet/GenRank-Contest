@@ -14,7 +14,10 @@ export const metadata: Metadata = {
 };
 
 /** 결과 화면을 미리 보는 값. 실제로 잰 값이 아니다. */
-const EXAMPLE_MM = [4.6, 4.4, 2.6, 3.1];
+const EXAMPLE = [
+  { date: "2026-08-30", mm: [5.1, 4.8, 3.6, 3.9] },
+  { date: "2026-12-27", mm: [4.6, 4.4, 2.6, 3.1] },
+];
 
 export default function ExamplePage() {
   const weeks = loadWeeks();
@@ -23,7 +26,7 @@ export default function ExamplePage() {
     <main>
       <h1>재고 나면<br />이렇게 나옵니다</h1>
       <CheckFlow
-        example={WHEELS.map((wheel, i) => ({ wheel, mm: EXAMPLE_MM[i], date: "2026-12-27" }))}
+        example={EXAMPLE.flatMap(({ date, mm }) => WHEELS.map((wheel, i) => ({ wheel, mm: mm[i], date })))}
         criteria={replacementCriteria(weeks)}
         source={source}
         finding={<Finding weeks={weeks} source={source} />}
