@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { ColdMap } from "../_components/ColdMap";
 import { RegionMap } from "../_components/RegionMap";
 import { ShopFacts } from "../_components/ShopFacts";
 import { snowByRegion } from "@/lib/forecast";
 import { REGIONS } from "@/lib/regions";
+import { loadWeeks } from "@/lib/tires/store";
 
 export const metadata: Metadata = {
   title: `AI가 말한 타이어 가게, 전국 ${REGIONS.length}개 지역`,
-  description: `서울, 부산, 대전 등 ${REGIONS.length}개 지역에서 AI들이 이름을 부른 타이어 가게와 지도 링크, 7일 눈 예보를 봅니다.`,
+  description: `서울, 부산, 대전 등 ${REGIONS.length}개 지역에서 AI들이 이름을 부른 타이어 가게와 지도 링크, 7일 눈 예보, 기온이 7도 밑으로 내려간 날을 봅니다.`,
   alternates: { canonical: "/shops" },
 };
 
@@ -24,6 +26,7 @@ export default async function ShopsPage() {
       </header>
       <div><RegionMap initial={await snowByRegion()} /></div>
       </div>
+      <ColdMap weeks={loadWeeks()} />
       <ShopFacts />
       <footer><p>가게의 품질을 평가하거나 보증하지 않습니다. AI 답변에 이름이 나왔다는 사실만 보여 줍니다.</p></footer>
     </main>

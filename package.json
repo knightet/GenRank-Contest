@@ -14,7 +14,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "collect": "tsx --env-file-if-exists=.env.local scripts/collect.ts",
-    "phone": "node scripts/phone.mjs"
+    "phone": "node scripts/phone.mjs",
+    "cold": "tsx scripts/cold.ts"
   },
   "dependencies": {
     "next": "^16.5.3",

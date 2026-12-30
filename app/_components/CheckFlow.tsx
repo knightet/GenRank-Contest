@@ -12,6 +12,8 @@ import type { SnowByRegion } from "@/lib/weather";
 import type { Criterion } from "@/lib/tires/criteria";
 import { Backup } from "./Backup";
 import { AiCriteria } from "./AiCriteria";
+import { shareCard } from "@/lib/check/share";
+import { Braking } from "./Braking";
 import { CardMeasure } from "./CardMeasure";
 import { RegionMap } from "./RegionMap";
 import { RegionPicker } from "./RegionPicker";
@@ -19,6 +21,7 @@ import type { ShopListData } from "@/lib/tires/list";
 import { RegionShops } from "./RegionShops";
 import { CarView } from "./CarView";
 import { NextSteps } from "./NextSteps";
+import { ScreenGauge } from "./ScreenGauge";
 import { SnowSoon } from "./SnowSoon";
 import { Trend } from "./Trend";
 import { TryDepth } from "./TryDepth";
@@ -85,10 +88,13 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
       setSaved(parseLog(localStorage.getItem(HISTORY_KEY), localStorage.getItem(REPLACED_KEY)));
       setNext(localStorage.getItem(NEXT_KEY) ?? "");
       const chosen = regionOf(localStorage.getItem(REGION_KEY));
-      if (chosen) setRegion(chosen);
+      if (chosen) return setRegion(chosen);
     } catch {
       // 저장소를 막아 둔 브라우저에서는 기록 없이 시작한다.
     }
+    // 고른 지역이 없으면, 받은 링크에 적힌 지역의 예보부터 보여 준다. 저장하지는 않는다.
+    const sent = regionOf(new URLSearchParams(location.search).get("region"));
+    if (sent && !given) setRegion(sent);
   }, []);
 
   // 결과가 그려진 다음에 결과가 보이는 곳으로 옮긴다.
@@ -154,6 +160,7 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
   const states = wheelStates(log);
   const worst = shallowest(states);
   const grade = worst && gradeOf(worst.mm);
+  const card = worst && grade ? shareCard(states, grade.name, worst.date) : null;
   const left = states.filter((s) => !s.current).length;
   const suggested = worst && grade ? nextCheck(example && now ? now : worst.date, grade.id) : "";
   const planned = (!example && next) || suggested;
@@ -189,6 +196,9 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
           >
             {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 저장</button>}
           </CardMeasure>
+          <ScreenGauge key={`screen-${round}`}>
+            {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 {mm.toFixed(1)}mm로 저장</button>}
+          </ScreenGauge>
           {!worst && (
             <p className="after"><a href="/example">재기 전에 결과 예시 보기</a></p>
           )}
@@ -237,7 +247,8 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
         <section className={`verdict-box grade-${grade.id}`} aria-live="polite">
           <h2><span className="grade-name">{grade.name}</span></h2>
           <p>가장 얕은 {worst.wheel} 바퀴가 {worst.mm.toFixed(1)}mm입니다. {grade.advice}</p>
-          {needsGauge(worst.mm) && <p><b>사진으로 잰 값이라 어긋날 수 있습니다. 가게에서 게이지로 꼭 확인하세요.</b></p>}
+          {needsGauge(worst.mm) && <p><b>카드로 잰 값이라 어긋날 수 있습니다. 가게에서 게이지로 꼭 확인하세요.</b></p>}
+          {worst.mm <= 3 && <Braking mm={worst.mm} />}
           <ul>
             {states.map(({ wheel: w, current, previous }) => current && previous && <li key={w}>{w}: {changeText(current.mm, previous.mm)}</li>)}
           </ul>
@@ -251,7 +262,7 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
         </div>
         <div>
           {place}
-          <NextSteps grade={grade.id} memo={shopMemo(states)} date={now && planned >= now ? planned : ""} region={region?.name ?? null} />
+          <NextSteps grade={grade.id} memo={shopMemo(states)} date={now && planned >= now ? planned : ""} region={region?.name ?? null} share={card && !example ? { card, region: region?.slug ?? null } : undefined} />
         </div>
       </div>
       {compared && trend}

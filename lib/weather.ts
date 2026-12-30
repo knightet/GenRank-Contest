@@ -7,8 +7,6 @@ export type SnowByRegion = Record<string, SnowDay>;
 export const forecastUrl = (places: { lat: number; lon: number }[]) =>
   `https://api.open-meteo.com/v1/forecast?latitude=${places.map((p) => p.lat).join()}&longitude=${places.map((p) => p.lon).join()}&daily=temperature_2m_min,snowfall_sum&timezone=Asia%2FSeoul&forecast_days=7`;
 
-/** AI들이 겨울 타이어로 바꿀 때라고 말한 기온 */
-const WINTER_TEMP = 7;
 /** 이보다 적은 눈은 예보에서 흔들리는 값이라 "약한 눈"으로만 알린다. */
 const SNOW_CM = 0.5;
 
@@ -39,6 +37,5 @@ export function outlook(days: Day[]) {
     snow: firstSnow(days),
     light: days.some((d) => d.snow > 0),
     coldest: days.reduce((a, b) => (b.min < a.min ? b : a)),
-    allCold: days.every((d) => d.min < WINTER_TEMP),
   };
 }

@@ -29,13 +29,13 @@ jobs:
       - name: 수집과 테스트
         id: collect
         if: env.GENRANK_API_KEY != ''
-        run: npm ci && npm run collect && npm test
+        run: npm ci && npm run collect && npm run cold && npm test
       # 실패하면 받다 만 주는 버리고 실패 기록만 올린다. 화면이 그 기록을 읽어 알린다.
       - name: 새 측정 주나 실패 기록을 커밋
         if: always() && env.GENRANK_API_KEY != ''
         run: |
           git add data/status.json
-          if [ "${{ steps.collect.outcome }}" = "success" ]; then git add data/weeks data/regions; fi
+          if [ "${{ steps.collect.outcome }}" = "success" ]; then git add data/weeks data/regions data/cold.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -221,9 +221,47 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .snow-note i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; background: #dfeaf2; vertical-align: -2px; }
 .region-map [aria-pressed="true"], .region-map [aria-current] { background: var(--paint); border-color: var(--paint); color: #17191b; }
 .region-picker { margin-top: 24px; }
+/* 7도 밑으로 내려간 날. 이를수록 밝다. 눈 예보의 흰 하늘색과 누르는 노랑은 쓰지 않는다. */
+.cold-map a { border-color: transparent; }
+.cold-map [data-step="0"] { background: #e6e8e9; color: #17191b; }
+.cold-map [data-step="1"] { background: #aeb4b9; color: #17191b; }
+.cold-map [data-step="2"] { background: #5d646a; color: #fff; }
+.cold-map [data-step="3"] { background: #33383c; color: var(--ink); }
+.cold-map [data-step="none"] { background: none; border: 1px dashed var(--edge); color: var(--dim); }
+#cold { scroll-margin-top: 12px; }
+#cold .pair { margin-top: 0; }
+#cold summary { min-height: 44px; padding: 9px 0; cursor: pointer; }
 .snow-soon { margin: 12px 0 0; }
 .updates { margin: 6px 0 0; font-size: .85rem; }
 .eve { margin-bottom: 14px; }
+.braking { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--edge); }
+.braking figcaption { margin-bottom: 8px; font-weight: 700; }
+.braking div { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: .9rem; }
+.braking span { flex: none; width: 5.2em; color: var(--dim); }
+/* 긴 막대는 이름표와 "약 2배"를 뺀 나머지 폭, 짧은 막대는 그 절반이다. */
+.braking i { flex: none; width: calc((100% - 10.5em) / 2); height: 14px; border-radius: 0 4px 4px 0; background: var(--dim); }
+.braking .far { width: calc(100% - 10.5em); background: var(--bad); }
+.braking b { flex: none; }
+.steps li p { margin: 6px 0 0; }
+/* 화면에 대고 재기. 띠와 선의 길이는 화면 점 그대로여야 해서 다른 곳처럼 rem을 쓰지 않는다. */
+.screen-gauge { margin-top: 12px; padding: 16px; border: 1px solid var(--edge); border-radius: 12px; }
+.screen-gauge h3 { margin-top: 0; }
+.screen-gauge ol { margin: 8px 0 12px; padding-left: 1.3em; }
+.fit { display: flex; align-items: flex-start; gap: 12px; margin: 12px 0; color: var(--dim); font-size: .9rem; }
+.fit i { flex: none; width: 28px; border-radius: 0 0 4px 4px; background: var(--paint); }
+.ruler { position: relative; margin: 12px 0; border-radius: 8px; background: var(--rubber); }
+.ruler i { position: absolute; left: 0; right: 5.5em; height: 0; }
+.ruler .base { top: 28px; border-top: 2px solid var(--ink); }
+.ruler .nail { border-top: 2px solid var(--paint); }
+.ruler span { position: absolute; right: 10px; font-size: .8rem; line-height: 1; }
+.ruler .base-label { top: 10px; color: var(--ink); }
+.ruler .nail-label { margin-top: 6px; color: var(--paint); }
+.nudge { display: flex; align-items: center; gap: 8px; }
+.nudge input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--paint); }
+.nudge button { flex: none; width: 48px; padding: 0; font-size: 1.3rem; }
+.reading { margin: 8px 0; }
+.reading b { font: 3rem/1 var(--road), sans-serif; }
+.screen-gauge .small { margin-top: 4px; }
 .snow-soon a { white-space: nowrap; }
 .verdict-box { scroll-margin-top: 12px; }
 .snow-soon b { color: #dfeaf2; font-size: 1.1rem; }

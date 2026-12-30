@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AiCriteria } from "../_components/AiCriteria";
+import { ColdMap } from "../_components/ColdMap";
 import { NoData, Source, WINTER_PAGES } from "../_components/Source";
 import { WeekChart } from "../_components/WeekChart";
 import { korean } from "@/lib/check/dates";
@@ -92,6 +93,8 @@ export default function AnswersPage() {
         </section>
       )}
       </div>
+
+      <ColdMap weeks={weeks} />
 
       <div className="pair">
       <section>

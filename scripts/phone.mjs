@@ -19,6 +19,7 @@ const PAGES = [
   { name: "첫 화면", path: "/" },
   { name: "첫 화면(잰 뒤)", path: "/", storage: { "tire-checks-v1": JSON.stringify(RECORDS), "tire-region-v1": "jeonju" } },
   { name: "결과 예시", path: "/example" },
+  { name: "화면에 대고 재기", path: "/", open: "사진 없이, 화면에 대고 재기" },
   { name: "지역 지도", path: "/shops" },
   { name: "지역 가게", path: "/shops/daejeon" },
   { name: "AI가 빠뜨린 것", path: "/answers" },
@@ -29,7 +30,7 @@ const PAGES = [
 /** 화면에 보이는 것만 잰다. 글 속 링크는 줄 높이를 따르므로 누르는 칸에서 뺀다. */
 function measure() {
   const shown = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
-  const taps = [...document.querySelectorAll("button, .button, summary, nav a, select, input:not([type=file]):not([type=range]), .region-map a")].filter(shown);
+  const taps = [...document.querySelectorAll("button, .button, summary, nav a, select, input:not([type=file]), .region-map a")].filter(shown);
   const low = taps.map((el) => ({ h: Math.round(el.getBoundingClientRect().height), what: (el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 20) })).sort((a, b) => a.h - b.h)[0];
   const fields = [...document.querySelectorAll("input:not([type=file]):not([type=range]), select, textarea")].filter(shown);
   const wide = [...document.querySelectorAll("body *")].filter((el) => shown(el) && el.getBoundingClientRect().right > window.innerWidth + 1 && !el.closest("[data-scroll]")).length;
@@ -54,6 +55,7 @@ await Promise.all(WIDTHS.map(async (width) => {
     else await tab.addInitScript(() => localStorage.clear());
     await tab.goto(base + page.path, { waitUntil: "load" });
     await tab.waitForTimeout(900); // 저장한 기록과 예보가 화면에 들어올 때까지
+    if (page.open) await tab.getByText(page.open).click();
     const m = await tab.evaluate(measure);
     rows.push({ width, ...page, ...m });
     if (m.overflow > 0 || m.wide > 0) bad.push(`${page.name} ${width}px: 가로로 ${m.overflow}px 넘침, 화면 밖 요소 ${m.wide}개`);

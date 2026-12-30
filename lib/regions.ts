@@ -64,3 +64,9 @@ export function nearestRegion(lat: number, lon: number): Region | null {
   const best = REGIONS.reduce((a, b) => (km(b) < km(a) ? b : a));
   return km(best) <= 100 ? best : null;
 }
+
+/** 지역 여럿을 문장에 넣을 때. 셋부터는 두 곳만 적고 "등 N곳"으로 줄인다. */
+export function regionNames(slugs: string[]): string {
+  const name = (slug: string) => REGIONS.find((r) => r.slug === slug)?.name ?? slug;
+  return slugs.length > 2 ? `${slugs.slice(0, 2).map(name).join(", ")} 등 ${slugs.length}곳` : slugs.map(name).join(", ");
+}

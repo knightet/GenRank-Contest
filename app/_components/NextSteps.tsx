@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { korean } from "@/lib/check/dates";
 import type { GradeId } from "@/lib/check/grade";
+import type { ShareCard } from "@/lib/check/share";
+import { ShareResult } from "./ShareResult";
 
 /** 결과를 본 뒤 할 일. 교체할 때가 가까우면 가게부터, 아니면 다음 점검일부터 권한다. */
-export function NextSteps({ grade, memo, date, region }: { grade: GradeId; memo: string; date: string; region: string | null }) {
+export function NextSteps({ grade, memo, date, region, share }: { grade: GradeId; memo: string; date: string; region: string | null; /** 보낼 결과. 예시 화면에서는 주지 않는다. */ share?: { card: ShareCard; region: string | null } }) {
   const [sent, setSent] = useState("");
   const urgent = grade === "soon" || grade === "now";
 
@@ -26,7 +28,10 @@ export function NextSteps({ grade, memo, date, region }: { grade: GradeId; memo:
   return (
     <section className="steps">
       <h2>이제 할 일</h2>
-      <ol>{urgent ? [shop, calendar] : [calendar, shop]}</ol>
+      <ol>
+        {urgent ? [shop, calendar] : [calendar, shop]}
+        {share && <li><ShareResult card={share.card} region={share.region} /></li>}
+      </ol>
       <details>
         <summary>가게에 보낼 글</summary>
         <pre>{memo}</pre>
