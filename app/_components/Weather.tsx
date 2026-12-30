@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { korean } from "@/lib/check/dates";
 import { questionPage } from "@/lib/genrank/pages";
+import type { Region } from "@/lib/regions";
 import { WINTER_SLUG } from "@/lib/tires/findings";
 import { outlook, type Day } from "@/lib/weather";
 
 const degrees = (n: number) => `${Math.round(n)}도`.replace("-", "영하 ");
 
-/** 대전 7일 예보. 눈이 오기 전에 다시 재도록 날짜를 짚어 준다. */
-export function Weather() {
+/** 고른 지역의 7일 예보. 눈이 오기 전에 다시 재도록 날짜를 짚어 준다. */
+export function Weather({ region, onChange }: { region: Region; onChange?: () => void }) {
   const [days, setDays] = useState<Day[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [round, setRound] = useState(0);
@@ -17,29 +18,31 @@ export function Weather() {
   useEffect(() => {
     let alive = true;
     setFailed(false);
-    fetch("/weather", { signal: AbortSignal.timeout(10_000) })
+    fetch(`/weather?region=${region.slug}`, { signal: AbortSignal.timeout(10_000) })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: Day[]) => alive && setDays(d))
       .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
-  }, [round]);
+  }, [region.slug, round]);
+
+  const change = onChange && <button type="button" className="small" onClick={onChange}>지역 바꾸기</button>;
 
   if (failed) {
     return (
       <section className="weather" role="status">
-        <p>대전 예보를 받지 못했습니다. 타이어 재기는 그대로 쓸 수 있습니다.</p>
-        <button type="button" className="small" onClick={() => setRound(round + 1)}>예보 다시 받기</button>
+        <p>{region.name} 예보를 받지 못했습니다. 타이어 재기는 그대로 쓸 수 있습니다.</p>
+        <button type="button" className="small" onClick={() => setRound(round + 1)}>예보 다시 받기</button> {change}
       </section>
     );
   }
-  if (!days) return <section className="weather" role="status"><p>대전 눈 예보를 받는 중입니다.</p></section>;
+  if (!days) return <section className="weather" role="status"><p>{region.name} 눈 예보를 받는 중입니다.</p></section>;
 
-  const { snow, coldest, allCold } = outlook(days);
+  const { snow, light, coldest, allCold } = outlook(days);
   return (
     <section className="weather">
-      <h2>{snow ? `대전 ${korean(snow.date)} 눈 예보` : "대전 7일 안에 눈 예보 없음"}</h2>
+      <div className="weather-head"><h2>{snow ? `${region.name} ${korean(snow.date)} 눈 예보` : `${region.name} 7일 안에 ${light ? "약한 눈만 예보" : "눈 예보 없음"}`}</h2>{change}</div>
       <p>{snow && snow.date > days[0].date ? "그 전에 재 두세요. " : ""}가장 추운 날은 {korean(coldest.date)}, {degrees(coldest.min)}입니다.</p>
       <ol>
         {days.map((d) => (

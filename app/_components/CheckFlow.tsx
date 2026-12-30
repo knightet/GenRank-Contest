@@ -6,9 +6,12 @@ import { gradeOf, needsGauge } from "@/lib/check/grade";
 import { addReading, changeText, parseHistory, shallowest, WHEELS, wheelStates, type Reading, type Wheel } from "@/lib/check/history";
 import { shopMemo } from "@/lib/check/memo";
 import { wearForecast } from "@/lib/check/wear";
+import { regionOf, type Region } from "@/lib/regions";
 import type { Criterion } from "@/lib/tires/criteria";
 import { AiCriteria } from "./AiCriteria";
 import { CardMeasure } from "./CardMeasure";
+import { RegionPicker } from "./RegionPicker";
+import { RegionShops } from "./RegionShops";
 import { CarView } from "./CarView";
 import { NextSteps } from "./NextSteps";
 import { TryDepth } from "./TryDepth";
@@ -16,6 +19,7 @@ import { Weather } from "./Weather";
 
 const HISTORY_KEY = "tire-checks-v1";
 const NEXT_KEY = "tire-next-v1";
+const REGION_KEY = "tire-region-v1";
 
 function NextCheck({ date, now, onChange }: { date: string; now: string; onChange: (date: string) => void }) {
   const valid = parseDate(date) !== null && date >= now;
@@ -40,17 +44,18 @@ type Props = {
   /** 처음부터 예시 값으로 결과를 보여 줄 때. 저장하지 않는다. */
   example?: Reading[];
   criteria: Criterion[];
-  /** 서버에서 그린 카드 꽂는 법, GenRank 출처, 새로 찾은 사실, 대전 가게 */
+  /** 서버에서 그린 카드 꽂는 법, GenRank 출처, 새로 찾은 사실 */
   howTo?: ReactNode;
   source: ReactNode;
   finding: ReactNode;
-  shops: ReactNode;
 };
 
-export function CheckFlow({ example: given, criteria, howTo, source, finding, shops }: Props) {
+export function CheckFlow({ example: given, criteria, howTo, source, finding }: Props) {
   const [saved, setSaved] = useState<Reading[]>([]);
   const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
+  const [region, setRegion] = useState<Region | null>(null);
+  const [picking, setPicking] = useState(false);
   const [now, setNow] = useState("");
   const [wheel, setWheel] = useState<Wheel>(WHEELS[0]);
   const [round, setRound] = useState(0);
@@ -62,6 +67,7 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
     try {
       setSaved(parseHistory(localStorage.getItem(HISTORY_KEY)));
       setNext(localStorage.getItem(NEXT_KEY) ?? "");
+      setRegion(regionOf(localStorage.getItem(REGION_KEY)));
     } catch {
       // 저장소를 막아 둔 브라우저에서는 기록 없이 시작한다.
     }
@@ -89,6 +95,16 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
     top.current?.scrollIntoView();
   }
 
+  function chooseRegion(r: Region) {
+    setRegion(r);
+    setPicking(false);
+    try {
+      localStorage.setItem(REGION_KEY, r.slug);
+    } catch {
+      // 저장하지 못해도 이번에는 고른 지역을 쓴다.
+    }
+  }
+
   function preview(readings: Reading[] | null) {
     setExample(readings);
     setRound(round + 1);
@@ -112,10 +128,12 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
   const wear = wearForecast(states);
   const twice = states.some((s) => s.current && s.previous);
 
+  const place = region && !picking ? <Weather region={region} onChange={() => setPicking(true)} /> : <RegionPicker selected={region?.slug} onSelect={chooseRegion} />;
+
   return (
     <>
       {!worst && <TryDepth criteria={criteria} />}
-      {!example && !worst && <Weather />}
+      {!worst && place}
       <section ref={top} id="measure" className="first" aria-label="네 바퀴">
         {example && (
           <div className="notice">
@@ -130,8 +148,6 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
         <CarView states={states} selected={wheel} onSelect={choose} />
         {message && <p className="warn" role="alert">{message}</p>}
       </section>
-
-      {!example && worst && <Weather />}
 
       {worst && grade && (
         <section className={`verdict-box grade-${grade.id}`} aria-live="polite">
@@ -150,7 +166,9 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
         </section>
       )}
 
-      {worst && grade && <NextSteps grade={grade.id} memo={shopMemo(states)} date={now && planned >= now ? planned : ""} />}
+      {worst && place}
+
+      {worst && grade && <NextSteps grade={grade.id} memo={shopMemo(states)} date={now && planned >= now ? planned : ""} region={region?.name ?? null} />}
 
       {!example && (
         <section aria-label="측정">
@@ -182,7 +200,14 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding, sh
       {worst && finding}
 
       {!example && worst && now && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}
-      {worst ? shops : <a className="button wide" href="/shops">AI가 말한 대전 가게 보기</a>}
+      {worst ? (
+        <section id="shops">
+          <h2>{region ? `${region.name} 타이어 가게` : "타이어 가게"}</h2>
+          {region ? <RegionShops key={region.slug} region={region} /> : <p>위에서 운전하는 지역을 누르면 가게가 나옵니다.</p>}
+        </section>
+      ) : (
+        <a className="button wide" href={region ? `/shops/${region.slug}` : "/shops"}>AI가 말한 {region?.name ?? "지역별"} 가게 보기</a>
+      )}
       {!example && worst && <button type="button" className="small erase" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([], "")}>측정값 모두 지우기</button>}
     </>
   );

@@ -1,12 +1,11 @@
 export type Day = { date: string; min: number; snow: number };
 
-/** 대전시청 부근 */
-export const FORECAST_URL =
-  "https://api.open-meteo.com/v1/forecast?latitude=36.35&longitude=127.385&daily=temperature_2m_min,snowfall_sum&timezone=Asia%2FSeoul&forecast_days=7";
+export const forecastUrl = ({ lat, lon }: { lat: number; lon: number }) =>
+  `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_min,snowfall_sum&timezone=Asia%2FSeoul&forecast_days=7`;
 
 /** AI들이 겨울 타이어로 바꿀 때라고 말한 기온 */
 const WINTER_TEMP = 7;
-/** 이보다 적은 눈은 예보에서 흔들리는 값이라 알리지 않는다. */
+/** 이보다 적은 눈은 예보에서 흔들리는 값이라 "약한 눈"으로만 알린다. */
 const SNOW_CM = 0.5;
 
 /** 모양이 다르거나 빈 값이 있으면 null. 화면은 null을 "받지 못함"으로 알린다. */
@@ -21,6 +20,7 @@ export function parseForecast(body: unknown): Day[] | null {
 export function outlook(days: Day[]) {
   return {
     snow: days.find((d) => d.snow >= SNOW_CM) ?? null,
+    light: days.some((d) => d.snow > 0),
     coldest: days.reduce((a, b) => (b.min < a.min ? b : a)),
     allCold: days.every((d) => d.min < WINTER_TEMP),
   };

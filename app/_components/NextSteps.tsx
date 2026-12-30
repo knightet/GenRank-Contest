@@ -5,7 +5,7 @@ import { korean } from "@/lib/check/dates";
 import type { GradeId } from "@/lib/check/grade";
 
 /** 결과를 본 뒤 할 일. 교체할 때가 가까우면 가게부터, 아니면 다음 점검일부터 권한다. */
-export function NextSteps({ grade, memo, date }: { grade: GradeId; memo: string; date: string }) {
+export function NextSteps({ grade, memo, date, region }: { grade: GradeId; memo: string; date: string; region: string | null }) {
   const [sent, setSent] = useState("");
   const urgent = grade === "soon" || grade === "now";
 
@@ -21,7 +21,7 @@ export function NextSteps({ grade, memo, date }: { grade: GradeId; memo: string;
     }
   }
 
-  const shop = <li key="shop"><a className={urgent ? "button primary wide" : "button wide"} href="#shops">대전 가게 고르기</a></li>;
+  const shop = <li key="shop"><a className={urgent ? "button primary wide" : "button wide"} href="#shops">{region ? `${region} 가게 고르기` : "가까운 가게 찾기"}</a></li>;
   const calendar = date && <li key="calendar"><a className={urgent ? "button wide" : "button primary wide"} href={`/calendar?date=${date}`}>{korean(date)}에 다시 재기, 달력에 넣기</a></li>;
   return (
     <section className="steps">

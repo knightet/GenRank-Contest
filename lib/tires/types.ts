@@ -38,3 +38,15 @@ export type WeekFile = {
   source: "GenRank.com";
   questions: QuestionRecord[];
 };
+
+/** 한 지역의 가게 질문에 AI들이 부른 이름 */
+export type ShopAnswers = {
+  answers: { service: string; names: string[] }[];
+  brands: Record<string, string>;
+};
+
+/** data/regions/<측정 주>.json. 그 주에 측정하지 않은 지역은 없다. */
+export type RegionFile = { week: string; collectedAt: string; source: "GenRank.com"; regions: Record<string, ShopAnswers> };
+
+/** 한 지역의 한 주 */
+export type ShopWeek = ShopAnswers & { week: string };

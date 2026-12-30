@@ -35,7 +35,7 @@ jobs:
         if: always() && env.GENRANK_API_KEY != ''
         run: |
           git add data/status.json
-          if [ "${{ steps.collect.outcome }}" = "success" ]; then git add data/weeks; fi
+          if [ "${{ steps.collect.outcome }}" = "success" ]; then git add data/weeks data/regions; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,8 +1,2 @@
-export const DAEJEON_SLUG = "services-auto-tires--daejeon";
-
-/** 세 질문 모두 GenRank 한국 지수에서 매주 측정한다. */
-export const QUESTIONS = [
-  { slug: "tires-winter-driving-ko", scope: "national" },
-  { slug: "auto-tires-best-winter-tires", scope: "national" },
-  { slug: DAEJEON_SLUG, scope: "regional" },
-] as const;
+/** 교체 기준과 주별 변화를 세는 전국 질문. 지역 가게 질문은 lib/regions.ts에 있다. */
+export const QUESTIONS = [{ slug: "tires-winter-driving-ko" }, { slug: "auto-tires-best-winter-tires" }] as const;

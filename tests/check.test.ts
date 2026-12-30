@@ -88,8 +88,9 @@ describe("3mm가 되는 날", () => {
 describe("대전 예보", () => {
   const body = (min: unknown[], snow: unknown[]) => ({ daily: { time: ["2026-12-30", "2026-12-31"], temperature_2m_min: min, snowfall_sum: snow } });
   it("눈 오는 첫날과 가장 추운 날을 고른다", () => {
-    expect(outlook(parseForecast(body([-3, -9], [0.1, 1.5]))!)).toEqual({ snow: { date: "2026-12-31", min: -9, snow: 1.5 }, coldest: { date: "2026-12-31", min: -9, snow: 1.5 }, allCold: true });
-    expect(outlook(parseForecast(body([8, 2], [0, 0]))!)).toMatchObject({ snow: null, allCold: false });
+    expect(outlook(parseForecast(body([-3, -9], [0.1, 1.5]))!)).toEqual({ light: true, snow: { date: "2026-12-31", min: -9, snow: 1.5 }, coldest: { date: "2026-12-31", min: -9, snow: 1.5 }, allCold: true });
+    expect(outlook(parseForecast(body([8, 2], [0, 0]))!)).toMatchObject({ snow: null, light: false, allCold: false });
+    expect(outlook(parseForecast(body([-1, -2], [0, 0.3]))!)).toMatchObject({ snow: null, light: true });
   });
   it("모양이 다르면 받지 못한 것으로 본다", () => {
     for (const bad of [null, {}, { daily: { time: [] } }, body([null, 1], [0, 0]), body([1], [0, 0])]) expect(parseForecast(bad)).toBeNull();

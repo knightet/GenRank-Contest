@@ -1,19 +1,32 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { WeekFile } from "./types";
+import type { RegionFile, ShopWeek, WeekFile } from "./types";
 
 const WEEK_FILE = /^\d{4}-\d{2}-\d{2}\.json$/;
 
-export const weeksDir = () => path.join(process.cwd(), process.env.TIRE_DATA_DIR ?? "data", "weeks");
+const dataDir = (name: string) => path.join(process.cwd(), process.env.TIRE_DATA_DIR ?? "data", name);
+export const weeksDir = () => dataDir("weeks");
+export const regionsDir = () => dataDir("regions");
 
 /** 저장한 측정 주를 최신순으로 읽는다. 아직 수집하지 않았으면 빈 배열. */
-export function loadWeeks(dir = weeksDir()): WeekFile[] {
+function read<T>(dir: string): T[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => WEEK_FILE.test(f))
     .sort()
     .reverse()
-    .map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as WeekFile);
+    .map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as T);
+}
+
+export const loadWeeks = (dir = weeksDir()) => read<WeekFile>(dir);
+
+/** 가게는 GenRank가 점수를 낼 때 보는 기간과 같은 최근 4주만 본다. */
+export const SHOP_WEEKS = 4;
+
+export function loadShopWeeks(region: string, dir = regionsDir()): ShopWeek[] {
+  return read<RegionFile>(dir)
+    .slice(0, SHOP_WEEKS)
+    .flatMap(({ week, regions }) => (regions[region] ? [{ week, ...regions[region] }] : []));
 }
 
 /** 한 질문만 남긴다. 그 질문이 없는 주는 뺀다. */
@@ -24,13 +37,13 @@ export function onlyQuestion(weeks: WeekFile[], slug: string): WeekFile[] {
 /** 지난 수집의 결과. scripts/collect.ts가 적는다. */
 export type CollectStatus = { checkedAt: string; ok: boolean; reason: string };
 
-export const statusFile = () => path.join(weeksDir(), "..", "status.json");
+export const statusFile = () => dataDir("status.json");
 
 export function loadStatus(file = statusFile()): CollectStatus | null {
   return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as CollectStatus) : null;
 }
 
-export function period(weeks: WeekFile[]): string {
+export function period(weeks: { week: string }[]): string {
   const last = weeks[0].week;
   const first = weeks[weeks.length - 1].week;
   return first === last ? `측정 주 ${last}` : `측정 주 ${first} ~ ${last} (${weeks.length}주)`;

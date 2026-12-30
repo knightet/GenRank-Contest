@@ -2,20 +2,22 @@ import { describe, expect, it } from "vitest";
 import { toQuestionRecord, type QuestionResults } from "../lib/genrank/toQuestionRecord";
 import { classify, matchedSentences } from "../lib/tires/classify";
 import { compareDepth, replacementCriteria } from "../lib/tires/criteria";
-import { DAEJEON_SLUG } from "../lib/tires/questions";
+import { nearestRegion, REGIONS } from "../lib/regions";
 import { kakaoMapUrl } from "../lib/tires/maps";
 import { changedMinds, depthByWeek, evidence, quietPeriod, saidInstead, WINTER_SLUG } from "../lib/tires/findings";
-import { daejeonShops, SHOP_WEEKS, shopWeeks } from "../lib/tires/shops";
+import { hasPage, regionShops, shopHistory } from "../lib/tires/shops";
 import { loadStatus, onlyQuestion } from "../lib/tires/store";
 import { tallyAnswers } from "../lib/tires/tally";
-import type { AnswerRecord, WeekFile } from "../lib/tires/types";
+import type { AnswerRecord, ShopWeek, WeekFile } from "../lib/tires/types";
 
 const answer = (service: string, names: string[], extra: Partial<AnswerRecord> = {}): AnswerRecord => ({
   serviceId: service, service, criteria: false, method: false, wear: false, pressure: false, replaceMm: null, replaceHalf: false, quote: null, temperature: false, temperatureQuote: null, names, ...extra,
 });
 const week = (date: string, answers: AnswerRecord[]): WeekFile => ({
-  week: date, collectedAt: "", source: "GenRank.com", questions: [{ slug: DAEJEON_SLUG, text: "대전 질문", answers, brands: {} }],
+  week: date, collectedAt: "", source: "GenRank.com", questions: [{ slug: "auto-tires-best-winter-tires", text: "전국 질문", answers, brands: {} }],
 });
+const shopWeek = (date: string, answers: { service: string; names: string[] }[], brands = {}): ShopWeek => ({ week: date, answers, brands });
+const said = (service: string, ...names: string[]) => ({ service, names });
 
 describe("classify", () => {
   it.each(["홈 깊이가 3mm 이하면 교체", "트레드 깊이를 보세요", "1.6 mm에 닿기 전에", "마모한계선 확인"])("교체 기준: %s", (t) => {
@@ -66,20 +68,21 @@ it("답변이 없는 칸은 빼고, 원문은 남기지 않는다", () => {
   expect(JSON.stringify(record)).not.toContain("비밀문장");
 });
 
-describe("daejeonShops", () => {
+describe("지역 가게", () => {
   it("띄어쓰기만 다른 이름을 합치고, 가게가 아닌 이름을 빼고, 이름순으로 놓는다", () => {
-    const shops = daejeonShops([
-      week("2026-12-20", [answer("나", ["하늘 타이어", "다나와"]), answer("가", ["하늘타이어", "대전 강 타이어"])]),
-    ]);
-    expect(shops.map((s) => s.name)).toEqual(["대전 강 타이어", "하늘 타이어"]);
-    expect(shops[1]).toMatchObject({ services: ["가", "나"], answers: 2, mapQuery: "대전 하늘 타이어" });
-    expect(shops[0].mapQuery).toBe("대전 강 타이어");
+    const shops = regionShops([shopWeek("2026-12-20", [said("나", "하늘 타이어", "다나와"), said("가", "하늘타이어", "부산 강 타이어")], { "하늘 타이어": "sky-busan" })], "부산");
+    expect(shops.map((s) => s.name)).toEqual(["부산 강 타이어", "하늘 타이어"]);
+    expect(shops[1]).toMatchObject({ services: ["가", "나"], answers: 2, mapQuery: "부산 하늘 타이어", brand: "sky-busan" });
+    expect(shops[0].mapQuery).toBe("부산 강 타이어");
+    expect(shops.map(hasPage)).toEqual([false, true]);
   });
-  it("받은 주 안에서만 찾는다", () => {
-    const old = week("2026-11-22", [answer("가", ["옛 가게"])]);
-    const recent = ["2026-12-20", "2026-12-13", "2026-12-06", "2026-11-29"].map((d) => week(d, []));
-    expect(daejeonShops([...recent, old]).map((s) => s.name)).toEqual(["옛 가게"]);
-    expect(daejeonShops([...recent, old].slice(0, SHOP_WEEKS))).toEqual([]);
+  it("고른 자리에서 가장 가까운 지역을 찾는다", () => {
+    for (const r of REGIONS) expect(nearestRegion(r.lat, r.lon)?.slug).toBe(r.slug);
+    expect(nearestRegion(36.37, 127.36)?.name).toBe("대전");
+    expect(nearestRegion(35.68, 139.76)).toBeNull();
+  });
+  it("지도에서 두 지역이 같은 칸을 쓰지 않는다", () => {
+    expect(new Set(REGIONS.map((r) => `${r.col},${r.row}`)).size).toBe(REGIONS.length);
   });
   it("지도 주소에 넣을 글자를 바꿔 쓴다", () => {
     expect(kakaoMapUrl("대전 A/B")).toBe("https://map.kakao.com/link/search/%EB%8C%80%EC%A0%84%20A%2FB");
@@ -94,13 +97,13 @@ it("서비스별 합이 전체와 같다", () => {
 });
 
 it("앱과 지점 없는 체인 이름은 빼고, 지점은 남긴다. 지도 검색어에서 괄호 설명을 뺀다", () => {
-  const shops = daejeonShops([week("2026-12-20", [answer("가", ["마이클", "티스테이션", "티스테이션 노은점", "올마이티 대전점 (대덕구 목상동)"])])]);
+  const shops = regionShops([shopWeek("2026-12-20", [said("가", "마이클", "티스테이션", "티스테이션 노은점", "올마이티 대전점 (대덕구 목상동)")])], "대전");
   expect(shops.map((s) => s.mapQuery)).toEqual(["올마이티 대전점", "대전 티스테이션 노은점"]);
 });
 
 it("가게마다 어느 주에 어느 AI가 불렀는지 센다", () => {
-  const weeks = [week("2026-12-20", [answer("가", ["하늘 타이어"])]), week("2026-12-13", [answer("가", ["강 타이어"]), answer("나", ["하늘타이어"])]), week("2026-12-06", [])];
-  expect(shopWeeks(weeks, "하늘 타이어")).toEqual([{ week: "2026-12-20", services: ["가"] }, { week: "2026-12-13", services: ["나"] }, { week: "2026-12-06", services: [] }]);
+  const weeks = [shopWeek("2026-12-20", [said("가", "하늘 타이어")]), shopWeek("2026-12-13", [said("가", "강 타이어"), said("나", "하늘타이어")]), shopWeek("2026-12-06", [])];
+  expect(shopHistory(weeks, "하늘 타이어")).toEqual([{ week: "2026-12-20", services: ["가"] }, { week: "2026-12-13", services: ["나"] }, { week: "2026-12-06", services: [] }]);
 });
 
 it("없는 질문과 없는 수집 기록은 빈 값으로 돌려준다", () => {

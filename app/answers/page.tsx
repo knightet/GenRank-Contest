@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AiCriteria } from "../_components/AiCriteria";
-import { ALL_PAGES, NoData, Source, WINTER_PAGES } from "../_components/Source";
+import { NoData, Source, WINTER_PAGES } from "../_components/Source";
 import { WeekChart } from "../_components/WeekChart";
 import { korean } from "@/lib/check/dates";
 import { questionPage, TIRE_CATEGORY_PAGE } from "@/lib/genrank/pages";
@@ -56,7 +56,7 @@ export default function AnswersPage() {
         <h1>{quiet ? <>{korean(quiet.from)} 주부터<br />AI 답변에서<br />“몇 mm”가 사라졌습니다</> : "AI가 말한 타이어 깊이"}</h1>
         {quiet && <p className="fact">그전 {quiet.before.weeks}주에는 답변 {quiet.before.total}편 중 {quiet.before.depth}편이 홈 깊이나 마모 한계를 말했습니다. 그 뒤 {quiet.quiet.weeks}주에는 {quiet.quiet.total}편 중 <strong>{quiet.quiet.depth}편</strong>입니다.</p>}
         <WeekChart counts={depthByWeek(weeks)} />
-        <Source period={period(weeks)} pages={ALL_PAGES} />
+        <Source period={period(weeks)} pages={WINTER_PAGES} />
       </header>
 
       {quiet && (
@@ -89,7 +89,7 @@ export default function AnswersPage() {
       <section>
         <h2>AI마다 다른 교체 기준</h2>
         <AiCriteria criteria={replacementCriteria(weeks)} />
-        <Source period={period(weeks)} pages={ALL_PAGES} />
+        <Source period={period(weeks)} pages={WINTER_PAGES} />
         <a className="button primary wide" href="/">내 타이어와 비교하기</a>
       </section>
 
@@ -99,7 +99,7 @@ export default function AnswersPage() {
         <TallyTable head="질문" rows={byQuestion.map((r) => ({ ...r, href: `/questions/${slugs.get(r.name)}` }))} />
         <br />
         <TallyTable head="AI 서비스" rows={byService} />
-        <Source period={period(weeks)} pages={[...ALL_PAGES, { label: "타이어 카테고리", href: TIRE_CATEGORY_PAGE }]} />
+        <Source period={period(weeks)} pages={[...WINTER_PAGES, { label: "타이어 카테고리", href: TIRE_CATEGORY_PAGE }]} />
       </section>
 
       <section>

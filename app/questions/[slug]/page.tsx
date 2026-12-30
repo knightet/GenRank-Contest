@@ -6,7 +6,7 @@ import { WeekChart } from "../../_components/WeekChart";
 import { questionPage } from "@/lib/genrank/pages";
 import { replacementCriteria } from "@/lib/tires/criteria";
 import { depthByWeek } from "@/lib/tires/findings";
-import { DAEJEON_SLUG, QUESTIONS } from "@/lib/tires/questions";
+import { QUESTIONS } from "@/lib/tires/questions";
 import { loadWeeks, onlyQuestion, period } from "@/lib/tires/store";
 import { tallyAnswers } from "@/lib/tires/tally";
 
@@ -51,7 +51,7 @@ export default async function QuestionPage({ params }: Props) {
         <p className="dim">GenRank가 공개한 답변을 이 사이트가 센 값입니다. <a href="/answers">세는 방법</a></p>
       </section>
       <a className="button primary wide" href="/">내 타이어 재기</a>
-      {slug === DAEJEON_SLUG && <a className="button wide" href="/shops">답변에 나온 가게 보기</a>}
+      <a className="button wide" href="/shops">지역별 가게 보기</a>
     </main>
   );
 }

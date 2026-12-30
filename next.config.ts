@@ -20,7 +20,10 @@ const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
   // 처음 공개한 주소로 들어온 사람도 첫 화면으로 보낸다.
-  redirects: async () => [{ source: "/check", destination: "/", permanent: false }],
+  redirects: async () => [
+    { source: "/check", destination: "/", permanent: false },
+    { source: "/questions/services-auto-tires--daejeon", destination: "/shops/daejeon", permanent: true },
+  ],
   headers: async () => [
     {
       source: "/:path*",
