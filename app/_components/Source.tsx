@@ -1,4 +1,5 @@
 import { questionPage, regionCategoryPage } from "@/lib/genrank/pages";
+import { EMPTY } from "@/lib/notices";
 import { regionQuestion, type Region } from "@/lib/regions";
 
 type Page = { label: string; href: string };
@@ -20,5 +21,5 @@ export function Source({ period, pages }: { period: string; pages: Page[] }) {
 }
 
 export function NoData() {
-  return <p className="empty">아직 GenRank 데이터를 받지 않았습니다. 받은 뒤 이 화면에 표시합니다.</p>;
+  return <p className="empty">{EMPTY.noData}</p>;
 }

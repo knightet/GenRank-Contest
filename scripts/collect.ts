@@ -42,6 +42,10 @@ function missing(dir: string, weeks: string[]) {
 
 const collectedAt = () => new Date().toISOString();
 
+/** 저장한 파일마다 어느 API 경로의 응답으로 만들었는지 적어 둔다. */
+const API = "https://www.genrank.com/api/v2";
+const calledFor = (scope: string, slug: string, week: string) => [`GET ${API}/runs?language=${language}&scope=${scope}&weeks=${WEEKS}`, `GET ${API}/questions/${slug}/results?language=${language}&week=${week}`];
+
 async function collectRegions() {
   const weeks = [...(await completedWeeks("regional"))].sort().slice(-SHOP_WEEKS);
   for (const { week, file } of missing(regionsDir(), weeks)) {
@@ -53,7 +57,7 @@ async function collectRegions() {
       regions[slug] = { answers: answers.map(({ service, names }) => ({ service, names })), brands };
     }
     if (Object.keys(regions).length === 0) continue;
-    writeFileSync(file, JSON.stringify({ week, collectedAt: collectedAt(), source: "GenRank.com", regions } satisfies RegionFile, null, 1) + "\n");
+    writeFileSync(file, JSON.stringify({ week, collectedAt: collectedAt(), source: "GenRank.com", api: calledFor("regional", `${regionQuestion("{지역}")}`, week), regions } satisfies RegionFile, null, 1) + "\n");
     console.error(`${week}: 지역 ${Object.keys(regions).length}곳 저장`);
   }
 }
@@ -73,7 +77,7 @@ async function collectNational() {
       console.error(`${week}: 측정하지 않은 질문이 있어 건너뜁니다.`);
       continue;
     }
-    const data: WeekFile = { week, collectedAt: collectedAt(), source: "GenRank.com", questions: all.map(toQuestionRecord) };
+    const data: WeekFile = { week, collectedAt: collectedAt(), source: "GenRank.com", api: calledFor("national", "{질문}", week), questions: all.map(toQuestionRecord) };
     writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
     console.error(`${week}: 답변 ${data.questions.reduce((n, q) => n + q.answers.length, 0)}편 저장`);
 

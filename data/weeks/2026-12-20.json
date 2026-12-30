@@ -2,6 +2,10 @@
   "week": "2026-12-20",
   "collectedAt": "2026-12-30T01:30:03.095Z",
   "source": "GenRank.com",
+  "api": [
+    "GET https://www.genrank.com/api/v2/runs?language=ko&scope=national&weeks=10",
+    "GET https://www.genrank.com/api/v2/questions/{질문}/results?language=ko&week=2026-12-20"
+  ],
   "questions": [
     {
       "slug": "tires-winter-driving-ko",

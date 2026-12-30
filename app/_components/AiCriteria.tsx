@@ -1,5 +1,6 @@
 import { korean } from "@/lib/check/dates";
 import { questionPage } from "@/lib/genrank/pages";
+import { EMPTY } from "@/lib/notices";
 import { Fragment } from "react";
 import { compareDepth, type Criterion } from "@/lib/tires/criteria";
 
@@ -18,7 +19,7 @@ function verdict(depth: number, mm: number | null) {
 export function AiCriteria({ criteria, depth }: { criteria: Criterion[]; depth?: number }) {
   const measured = depth !== undefined;
   const numbered = criteria.filter((c) => c.mm !== null);
-  if (criteria.length === 0) return <p className="empty">이 기간의 답변에는 교체 기준이 없었습니다.</p>;
+  if (criteria.length === 0) return <p className="empty">{EMPTY.noCriteria}</p>;
   const { total, replace, notYet } = compareDepth(criteria, depth ?? 0);
   return (
     <>

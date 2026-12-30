@@ -1,3 +1,4 @@
+import { FAILED } from "@/lib/notices";
 import { daysOf, HOURS_3, snowByRegion } from "@/lib/forecast";
 import { regionOf } from "@/lib/regions";
 
@@ -8,5 +9,5 @@ export async function GET(request: Request): Promise<Response> {
   if (slug !== null && !region) return Response.json({ error: "없는 지역입니다." }, { status: 400 });
   const body = region ? await daysOf(region) : await snowByRegion();
   if (body) return Response.json(body, { headers: { "Cache-Control": `public, s-maxage=${HOURS_3}` } });
-  return Response.json({ error: "예보를 받지 못했습니다." }, { status: 502, headers: { "Cache-Control": "no-store" } });
+  return Response.json({ error: FAILED.forecastApi }, { status: 502, headers: { "Cache-Control": "no-store" } });
 }

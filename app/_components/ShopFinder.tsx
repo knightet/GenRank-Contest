@@ -1,5 +1,6 @@
 "use client";
 
+import { EMPTY } from "@/lib/notices";
 import { useState } from "react";
 import { brandPage } from "@/lib/genrank/pages";
 import { kakaoMapUrl, naverMapUrl } from "@/lib/tires/maps";
@@ -68,7 +69,7 @@ export function ShopFinder({ shops, region, limit = Infinity }: { shops: Shop[];
         </label>
         {spread.everyWeek > 0 && <button type="button" aria-pressed={steady} onClick={() => setSteady(!steady)}>매주 나온 가게만</button>}
       </div>
-      {found.length === 0 && <p className="empty">{query ? `“${query}” 검색 결과가 없습니다. 가까운 동네 이름으로 바꿔 보세요.` : "조건에 맞는 가게가 없습니다."}</p>}
+      {found.length === 0 && <p className="empty">{EMPTY.noSearch(query)}</p>}
       <ShopList {...list} title="AI 두 곳 이상이 말한 가게" note="이름순입니다. GenRank 순위가 아닙니다. 노란 칸은 이름이 나온 주입니다." shops={found.filter((s) => s.services.length > 1)} />
       <ShopList {...list} title="AI 한 곳만 말한 가게" note="이름순입니다. 가게가 지금도 있는지 지도에서 먼저 확인하세요." shops={found.filter((s) => s.services.length === 1)} />
     </>

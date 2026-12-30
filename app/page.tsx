@@ -4,9 +4,10 @@ import { Finding } from "./_components/Finding";
 import { HowTo } from "./_components/HowTo";
 import { WINTER_PAGES, Source } from "./_components/Source";
 import { snowByRegion } from "@/lib/forecast";
-import { korean } from "@/lib/check/dates";
+import { today } from "@/lib/check/dates";
+import { ThisWeek, WeekLine } from "./_components/ThisWeek";
 import { replacementCriteria } from "@/lib/tires/criteria";
-import { loadWeeks, period } from "@/lib/tires/store";
+import { loadStatus, loadWeeks, period } from "@/lib/tires/store";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -15,13 +16,15 @@ export const revalidate = 10800;
 
 export default async function Page() {
   const weeks = loadWeeks();
+  const status = loadStatus();
   const source = weeks.length > 0 && <Source period={period(weeks)} pages={WINTER_PAGES} />;
   return (
     <main>
       <CheckFlow
         snow={await snowByRegion()}
         intro={<header><h1>내 타이어,<br />바꿀 때가 됐을까?</h1><p className="lead">카드 두 장으로 네 바퀴의 홈 깊이를 재고, 바꿀 때면 가까운 가게를 찾습니다.</p></header>}
-        updates={weeks.length > 0 && <p className="dim updates">눈 예보는 3시간마다, AI 답변은 매주 월요일에 새로 받습니다. 지금은 {korean(weeks.map((w) => w.week).sort().at(-1)!)} 주까지입니다.</p>}
+        updates={<WeekLine weeks={weeks} />}
+        week={<ThisWeek weeks={weeks} checked={status?.ok ? today(new Date(status.checkedAt)) : null} source={source} />}
         criteria={replacementCriteria(weeks)} howTo={<HowTo />}
         source={source}
         finding={<Finding weeks={weeks} source={source} />}

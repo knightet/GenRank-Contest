@@ -1,5 +1,6 @@
 "use client";
 
+import { FAILED } from "@/lib/notices";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { daysUntil, korean, nextCheck, parseDate, today } from "@/lib/check/dates";
 import { gradeOf, needsGauge } from "@/lib/check/grade";
@@ -9,7 +10,7 @@ import { shopMemo } from "@/lib/check/memo";
 import { wearForecast } from "@/lib/check/wear";
 import { regionOf, type Region } from "@/lib/regions";
 import type { SnowByRegion } from "@/lib/weather";
-import type { Criterion } from "@/lib/tires/criteria";
+import { compareDepth, type Criterion } from "@/lib/tires/criteria";
 import { Backup } from "./Backup";
 import { AiCriteria } from "./AiCriteria";
 import { shareCard } from "@/lib/check/share";
@@ -56,6 +57,8 @@ type Props = {
   intro: ReactNode;
   /** 첫 화면에서 무엇이 언제 바뀌는지 알리는 줄 */
   updates?: ReactNode;
+  /** 이번 측정 주에 달라진 것과 다음에 바뀌는 날 */
+  week?: ReactNode;
   /** 처음부터 예시 값으로 결과를 보여 줄 때. 저장하지 않는다. */
   example?: Reading[];
   /** 예시에서 처음에 보여 줄 지역과 그 가게 목록 */
@@ -69,7 +72,7 @@ type Props = {
   finding: ReactNode;
 };
 
-export function CheckFlow({ intro, updates, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
+export function CheckFlow({ intro, updates, week, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
   const [saved, setSaved] = useState<Log>({ readings: [], replaced: [] });
   const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
@@ -113,7 +116,7 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
       localStorage.setItem(NEXT_KEY, nextDate);
       setMessage("");
     } catch {
-      setMessage("이 브라우저에 기록을 저장하지 못했습니다. 화면을 닫으면 값이 사라집니다.");
+      setMessage(FAILED.save);
     }
   }
 
@@ -166,6 +169,7 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
   const planned = (!example && next) || suggested;
   const days = worst && now && parseDate(planned) ? daysUntil(now, planned) : null;
 
+  const agree = worst ? compareDepth(criteria, worst.mm) : null;
   const wear = wearForecast(states);
   const twice = states.some((s) => s.current && s.previous);
 
@@ -206,7 +210,7 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
         </section>
   );
   const comparison = criteria.length > 0 && (
-        <section>
+        <section id="compare">
           <h2>{worst ? "AI가 말한 기준과 비교" : "AI마다 교체 기준이 다릅니다"}</h2>
           {!worst && <p>같은 타이어도 어느 AI에게 묻느냐에 따라 답이 달라집니다. 재고 나면 기준마다 내 타이어를 대 봅니다.</p>}
           <AiCriteria criteria={criteria} depth={worst?.mm} />
@@ -232,6 +236,7 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
         <div className="pair hero"><div>{intro}<SnowSoon initial={snow} />{updates}</div><TryDepth criteria={criteria} source={source} /></div>
         <div className="pair"><div id="region">{place}{region && !picking && <div className="wide-only"><RegionMap initial={snow} selected={region.slug} onSelect={chooseRegion} /></div>}</div><div>{wheels}{measuring}</div></div>
         {trend}
+        {week}
         <div className="pair"><div>{finding}</div><div>{comparison}</div></div>
         <a className="button wide" href={region ? `/shops/${region.slug}` : "/shops"}>AI가 말한 {region?.name ?? "지역별"} 가게 보기</a>
         {!trend && <Backup log={saved} now={now} onImport={load} />}
@@ -241,12 +246,14 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
   return (
     <>
       {intro}
+      {updates}
       <div className="pair">
         <div>
           {wheels}
         <section className={`verdict-box grade-${grade.id}`} aria-live="polite">
           <h2><span className="grade-name">{grade.name}</span></h2>
           <p>가장 얕은 {worst.wheel} 바퀴가 {worst.mm.toFixed(1)}mm입니다. {grade.advice}</p>
+          {agree && agree.total > 0 && <p className="ai-line">AI 답변 {agree.total}편 중 <b>{agree.replace}편</b>의 기준으로는 교체, {agree.notYet}편의 기준으로는 아직입니다. <a href="#compare">기준마다 보기</a></p>}
           {needsGauge(worst.mm) && <p><b>카드로 잰 값이라 어긋날 수 있습니다. 가게에서 게이지로 꼭 확인하세요.</b></p>}
           {worst.mm <= 3 && <Braking mm={worst.mm} />}
           <ul>
@@ -266,6 +273,7 @@ export function CheckFlow({ intro, updates, example: given, exampleRegion, snow,
         </div>
       </div>
       {compared && trend}
+      {week}
       <div className="pair">
         <div>{measuring}{comparison}</div>
         <div>

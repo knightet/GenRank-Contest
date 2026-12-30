@@ -1,5 +1,6 @@
 "use client";
 
+import { FAILED } from "@/lib/notices";
 import { useState } from "react";
 import { nearestRegion, type Region } from "@/lib/regions";
 import type { SnowByRegion } from "@/lib/weather";
@@ -10,15 +11,15 @@ export function RegionPicker({ snow, selected, onSelect }: { snow: SnowByRegion 
   const [message, setMessage] = useState("");
 
   function locate() {
-    if (!navigator.geolocation) return setMessage("이 브라우저에서는 위치를 쓸 수 없습니다. 지역을 눌러 주세요.");
+    if (!navigator.geolocation) return setMessage(FAILED.noLocation);
     setMessage("위치를 찾는 중입니다.");
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const region = nearestRegion(coords.latitude, coords.longitude);
         if (region) onSelect(region);
-        else setMessage("가까운 지역이 없습니다. 지역을 눌러 주세요.");
+        else setMessage(FAILED.farLocation);
       },
-      () => setMessage("위치를 받지 못했습니다. 지역을 눌러 주세요."),
+      () => setMessage(FAILED.location),
       { timeout: 10_000, maximumAge: 600_000 },
     );
   }

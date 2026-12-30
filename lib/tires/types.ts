@@ -36,6 +36,8 @@ export type WeekFile = {
   week: string;
   collectedAt: string;
   source: "GenRank.com";
+  /** 이 파일을 만들 때 부른 GenRank.com API 경로 */
+  api?: string[];
   questions: QuestionRecord[];
 };
 
@@ -46,7 +48,7 @@ export type ShopAnswers = {
 };
 
 /** data/regions/<측정 주>.json. 그 주에 측정하지 않은 지역은 없다. */
-export type RegionFile = { week: string; collectedAt: string; source: "GenRank.com"; regions: Record<string, ShopAnswers> };
+export type RegionFile = { week: string; collectedAt: string; source: "GenRank.com"; api?: string[]; regions: Record<string, ShopAnswers> };
 
 /** 한 지역의 한 주 */
 export type ShopWeek = ShopAnswers & { week: string };

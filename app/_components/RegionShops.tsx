@@ -1,5 +1,6 @@
 "use client";
 
+import { EMPTY, FAILED, WAITING } from "@/lib/notices";
 import { useEffect, useState } from "react";
 import type { Region } from "@/lib/regions";
 import type { ShopListData } from "@/lib/tires/list";
@@ -31,13 +32,13 @@ export function RegionShops({ region, initial = null }: { region: Region; /** �
   if (failed) {
     return (
       <div role="status">
-        <p>{region.name} 가게 목록을 받지 못했습니다. 인터넷 연결을 확인하세요.</p>
-        <button type="button" className="small" onClick={() => setRound(round + 1)}>다시 받기</button>
+        <p>{FAILED.shops(region.name)}</p>
+        <button type="button" className="small" onClick={() => setRound(round + 1)}>{FAILED.shopsRetry}</button>
       </div>
     );
   }
-  if (!list) return <p role="status">{region.name} 가게를 불러오는 중입니다.{slow && " 평소보다 늦어지고 있습니다."}</p>;
-  if (!list.period || list.shops.length === 0) return <p className="empty">최근 4주 답변에 {region.name} 가게 이름이 없었습니다. 가까운 다른 지역을 골라 보세요.</p>;
+  if (!list) return <p role="status">{WAITING.shops(region.name)}{slow && WAITING.shopsSlow}</p>;
+  if (!list.period || list.shops.length === 0) return <p className="empty">{EMPTY.noRegionShops(region.name)}</p>;
   return (
     <>
       <p>AI에게 {region.name} 타이어 가게를 물었을 때 이름이 나온 곳입니다. 가기 전에 지도에서 영업시간을 확인하세요.</p>

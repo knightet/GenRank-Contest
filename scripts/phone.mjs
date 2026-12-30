@@ -30,7 +30,7 @@ const PAGES = [
 /** 화면에 보이는 것만 잰다. 글 속 링크는 줄 높이를 따르므로 누르는 칸에서 뺀다. */
 function measure() {
   const shown = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
-  const taps = [...document.querySelectorAll("button, .button, summary, nav a, select, input:not([type=file]), .region-map a")].filter(shown);
+  const taps = [...document.querySelectorAll("button, .button, summary, nav a, select, input:not([type=file]), .region-map a, .this-week a.button")].filter(shown);
   const low = taps.map((el) => ({ h: Math.round(el.getBoundingClientRect().height), what: (el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 20) })).sort((a, b) => a.h - b.h)[0];
   const fields = [...document.querySelectorAll("input:not([type=file]):not([type=range]), select, textarea")].filter(shown);
   const wide = [...document.querySelectorAll("body *")].filter((el) => shown(el) && el.getBoundingClientRect().right > window.innerWidth + 1 && !el.closest("[data-scroll]")).length;

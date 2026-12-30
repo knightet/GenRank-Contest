@@ -1,3 +1,4 @@
+import { EMPTY } from "@/lib/notices";
 import type { Metadata } from "next";
 import { RegionMap } from "../../_components/RegionMap";
 import { ShopFinder } from "../../_components/ShopFinder";
@@ -41,7 +42,7 @@ export default async function RegionPage({ params }: Props) {
       </header>
       <Weather region={region} />
       </div>
-      {weeks.length === 0 ? <NoData /> : shops.length > 0 ? <ShopFinder shops={shops} region={region.slug} /> : <p className="empty">이 기간의 답변에는 가게 이름이 없었습니다.</p>}
+      {weeks.length === 0 ? <NoData /> : shops.length > 0 ? <ShopFinder shops={shops} region={region.slug} /> : <p className="empty">{EMPTY.noShopNames}</p>}
       <a className="button primary wide" href="/">가기 전에 내 타이어 재기</a>
       <section>
         <h2>다른 지역</h2>

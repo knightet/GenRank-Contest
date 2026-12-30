@@ -1,13 +1,15 @@
+/* 색은 여덟 가지뿐이다. 밤 주차장의 아스팔트와 도로 표시선에서 가져왔고, 쓰임을 하나씩만 준다.
+   대비와 쓰지 않기로 한 것(그라데이션, 이모지, 색 띠)은 tests/design.test.ts가 지킨다. 까닭은 docs/design.md에 있다. */
 :root {
   color-scheme: dark;
-  --asphalt: #17191b;
-  --rubber: #24272a;
-  --edge: #4a4f54;
-  --ink: #e6e8e9;
-  --dim: #aeb4b9;
-  --paint: #f5c83a;
-  --fit: #63e08f;
-  --bad: #ff9a80;
+  --asphalt: #17191b; /* 바탕. 밤 주차장에서 눈이 부시지 않게 어둡다 */
+  --rubber: #24272a;  /* 한 덩어리로 읽을 칸의 바탕 */
+  --edge: #4a4f54;    /* 칸과 버튼의 테두리 */
+  --ink: #e6e8e9;     /* 본문 글자. 바탕과의 대비 14.3 */
+  --dim: #aeb4b9;     /* 출처와 덧붙이는 말. 대비 8.4 */
+  --paint: #f5c83a;   /* 도로 표시선의 노랑. 누를 것과 꼭 읽을 숫자에만 쓴다 */
+  --fit: #63e08f;     /* 넉넉함, 맞게 눌렀음 */
+  --bad: #ff9a80;     /* 교체, 오류 */
 }
 * { box-sizing: border-box; }
 body {
@@ -233,6 +235,11 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 #cold summary { min-height: 44px; padding: 9px 0; cursor: pointer; }
 .snow-soon { margin: 12px 0 0; }
 .updates { margin: 6px 0 0; font-size: .85rem; }
+.updates .since { display: block; color: var(--paint); font-size: 1rem; }
+.this-week ul { margin: 8px 0; padding-left: 1.1em; }
+.this-week li { margin: 6px 0; }
+.this-week .source { margin-top: 10px; }
+.ai-line a { white-space: nowrap; }
 .eve { margin-bottom: 14px; }
 .braking { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--edge); }
 .braking figcaption { margin-bottom: 8px; font-weight: 700; }

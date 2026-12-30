@@ -1,5 +1,6 @@
 "use client";
 
+import { FAILED, WAITING } from "@/lib/notices";
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { findCard, measureStep, type MeasureError, type Point } from "@/lib/measure/cardStep";
 import { drawPracticePhoto, PRACTICE_DEPTH_MM } from "@/lib/measure/practicePhoto";
@@ -38,7 +39,7 @@ export function CardMeasure({ children, afterPractice }: { children: (depthMm: n
       URL.revokeObjectURL(url);
       if (id !== request.current) return;
       setOpening(false);
-      setMessage("이 사진을 열 수 없습니다. JPG나 PNG 사진으로 다시 올려 주세요.");
+      setMessage(FAILED.photo);
       return;
     }
     if (id !== request.current) return URL.revokeObjectURL(url);
@@ -94,7 +95,7 @@ export function CardMeasure({ children, afterPractice }: { children: (depthMm: n
         </label>
         {!photo && <button type="button" onClick={startPractice}>그림으로 연습</button>}
       </div>
-      {opening && <p role="status">사진을 여는 중입니다. 큰 사진은 몇 초 걸립니다.</p>}
+      {opening && <p role="status">{WAITING.photo}</p>}
       {message && <p className="warn" role="alert">{message}</p>}
 
       {photo && (

@@ -2,6 +2,10 @@
  "week": "2026-12-20",
  "collectedAt": "2026-12-30T02:16:02.295Z",
  "source": "GenRank.com",
+ "api": [
+  "GET https://www.genrank.com/api/v2/runs?language=ko&scope=regional&weeks=10",
+  "GET https://www.genrank.com/api/v2/questions/services-auto-tires--{지역}/results?language=ko&week=2026-12-20"
+ ],
  "regions": {
   "gg-paju": {
    "answers": [

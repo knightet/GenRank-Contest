@@ -1,5 +1,6 @@
 "use client";
 
+import { FAILED, WAITING } from "@/lib/notices";
 import { useEffect, useState } from "react";
 import { addDays, korean } from "@/lib/check/dates";
 import { questionPage } from "@/lib/genrank/pages";
@@ -36,12 +37,12 @@ export function Weather({ region, onChange, advice = "그 전에 재 두세요."
   if (failed) {
     return (
       <section className="weather" role="status">
-        <p>{region.name} 예보를 받지 못했습니다. 타이어 재기는 그대로 쓸 수 있습니다.</p>
-        <button type="button" className="small" onClick={() => setRound(round + 1)}>예보 다시 받기</button> {change}
+        <p>{FAILED.forecast(region.name)}</p>
+        <button type="button" className="small" onClick={() => setRound(round + 1)}>{FAILED.forecastRetry}</button> {change}
       </section>
     );
   }
-  if (!days) return <section className="weather" role="status"><p>{region.name} 눈 예보를 받는 중입니다.{slow && " 평소보다 늦어지고 있습니다. 타이어 재기는 기다리지 않고 쓸 수 있습니다."}</p></section>;
+  if (!days) return <section className="weather" role="status"><p>{WAITING.forecast(region.name)}{slow && WAITING.forecastSlow}</p></section>;
 
   const { snow, light, coldest } = outlook(days);
   const cold = coldOf(region.slug);

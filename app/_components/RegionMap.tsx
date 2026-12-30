@@ -1,5 +1,6 @@
 "use client";
 
+import { FAILED, WAITING } from "@/lib/notices";
 import { korean } from "@/lib/check/dates";
 import { REGIONS, type Region } from "@/lib/regions";
 import type { SnowByRegion } from "@/lib/weather";
@@ -13,8 +14,8 @@ export function RegionMap({ initial, selected, onSelect }: { /** 서버가 받�
   return (
     <>
       <p className="snow-note" role="status">
-        {snow === "loading" && "지역별 눈 예보를 받는 중입니다."}
-        {snow === "failed" && "눈 예보를 받지 못했습니다. 지역은 그대로 고를 수 있습니다."}
+        {snow === "loading" && WAITING.snowMap}
+        {snow === "failed" && FAILED.snowMap}
         {typeof snow !== "string" && (count > 0 ? <><i aria-hidden="true" />7일 안에 눈 예보가 있는 곳 <b>{count}곳</b>, 숫자는 눈이 오는 첫날</> : "7일 안에 눈 예보가 있는 곳이 없습니다.")}
       </p>
       <ul className="region-map">
