@@ -25,6 +25,7 @@ const PAGES = [
   { name: "지역 가게", path: "/shops/daejeon" },
   { name: "AI가 빠뜨린 것", path: "/answers" },
   { name: "질문별", path: "/questions/tires-winter-driving-ko" },
+  { name: "데이터 상태", path: "/data" },
   { name: "시험 도구", path: "/test" },
 ];
 

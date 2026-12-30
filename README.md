@@ -21,7 +21,7 @@
 npm install
 npm run build
 npm start        # http://localhost:3000
-npm test         # 테스트 157개
+npm test         # 테스트 160개
 ```
 
 **쓴 GenRank.com API 경로:** 두 가지입니다. 부르는 곳은 둘입니다. 화면을 그릴 때 서버가 직접 부르고(`lib/genrank/live.ts`), 매주 월요일 수집이 불러 저장합니다(`lib/genrank/client.ts`, `scripts/collect.ts`).
@@ -33,11 +33,11 @@ npm test         # 테스트 157개
 | `GET https://www.genrank.com/api/v2/questions/auto-tires-best-winter-tires/results` | 위와 같음 | 위와 같음 |
 | `GET https://www.genrank.com/api/v2/questions/services-auto-tires--{지역}/results` (지역 47곳) | 지역 타이어 가게 질문의 답과 브랜드 | `/shops/{지역}`, 결과 화면의 내 지역 가게 목록 |
 
-API 응답에서 교체 기준, 근거 문장, 가게 이름을 뽑아 `data/weeks/`와 `data/regions/`에 주별로 저장하고, 화면은 이 파일로 그립니다. 파일마다 부른 경로(`api`)와 저장한 시각(`collectedAt`)이 적혀 있습니다. 답변 내용을 코드에 적어 둔 곳은 없습니다.
+API 응답에서 교체 기준, 근거 문장, 가게 이름을 뽑아 `data/weeks/`와 `data/regions/`에 주별로 저장하고, 화면은 이 파일로 그립니다. 파일마다 부른 경로(`api`)와 저장한 시각(`collectedAt`)이 적혀 있습니다. 답변 내용을 코드에 적어 둔 곳은 없습니다. 공개 화면 [/data](https://gen-rank-contest.vercel.app/data)가 이 파일들을 읽어 주마다 받은 날, 답변 수, 부른 경로를 그대로 보여 줍니다(`app/data/page.tsx`, `lib/tires/provenance.ts`).
 
 **갱신:** 두 겹입니다. ① 서버가 3시간마다 `GET /runs`로 최신 측정 주를 직접 묻고, 저장해 둔 주보다 새 주가 나와 있으면 그 주의 답변(`GET /questions/{질문}/results`)을 받아 다음 수집을 기다리지 않고 화면에 반영합니다(`lib/genrank/live.ts`, `tests/live.test.ts`). 서버 환경 변수 `GENRANK_API_KEY`가 있을 때만 하고, 키는 브라우저로 나가지 않습니다. ② 매주 월요일 12시 17분(한국 시간)에 `.github/workflows/collect.yml`이 새 측정 주만 받아 커밋하고, 그 커밋으로 다시 배포됩니다. ①이 실패하거나 키가 없으면 ②가 저장한 `data/weeks/`로 그립니다. ②가 실제로 돈 기록: https://github.com/knightet/GenRank-Contest/actions/runs/52660252842 (12월 30일, 새 측정 주를 받아 커밋함). 눈 예보도 서버가 3시간마다 새로 받습니다.
 
-**주소:** 따로 열리는 주소가 829개이고 모두 첫 HTML에 내용이 들어 있습니다(`app/sitemap.ts`). 지역 47곳(`/shops/jeonju`), 가게 775곳(`/shops/jeonju/가게 이름`), 질문 2개(`/questions/tires-winter-driving-ko`)는 제목과 설명(meta description)을 저마다 따로 만듭니다. 공유 그림(og:image)은 지역 47곳과 질문 2개가 저마다 다른 그림이고(`public/og/`), 가게 페이지는 그 지역의 그림을 씁니다.
+**주소:** 따로 열리는 주소가 830개이고 모두 첫 HTML에 내용이 들어 있습니다(`app/sitemap.ts`). 지역 47곳(`/shops/jeonju`), 가게 775곳(`/shops/jeonju/가게 이름`), 질문 2개(`/questions/tires-winter-driving-ko`)는 제목과 설명(meta description)을 저마다 따로 만듭니다. 공유 그림(og:image)은 지역 47곳과 질문 2개가 저마다 다른 그림이고(`public/og/`), 가게 페이지는 그 지역의 그림을 씁니다.
 
 **화면 구성:** 한 줄로 내려가며 읽는 화면입니다. 재기 전에는 ① 홈 깊이를 밀어 보는 막대와 AI 기준 칸 ② 47개 지역 지도와 7일 눈 예보 ③ 네 바퀴 재기 ④ 이번 주에 달라진 것 순서이고, 잰 뒤에는 ① 네 바퀴 그림과 판정 ② 내 지역 눈 예보 ③ 이제 할 일(가게, 달력, 결과 보내기) ④ 바퀴별 추이 ⑤ AI 기준 비교 ⑥ 지역 가게 순서로 바뀝니다.
 
@@ -57,9 +57,9 @@ API 응답에서 교체 기준, 근거 문장, 가게 이름을 뽑아 `data/wee
 | 360 ~ 959px | 한 줄. 본문 폭은 640px까지 |
 | 960px부터 | 본문 폭 1112px. 제목과 밀어 보는 막대, 판정과 예보처럼 이어지는 두 덩어리를 508px씩 나란히, 가게 목록은 두 줄. 제목 글자 73.6px |
 
-스타일은 세 파일로 나눴습니다. `app/first-paint.css`는 색 이름 열 가지(어두운 화면과 밝은 화면), 글꼴, 본문 틀이고 첫 HTML의 `<style>` 안에 그대로 들어갑니다. 스타일 파일을 받지 못해도 바탕과 글자색이 맞게 나옵니다. `app/globals.css`는 칸마다의 모양, `app/widths.css`는 폭에 따라 달라지는 배치입니다. 누르는 칸은 모두 높이 44px 이상, 입력 글자는 16px 이상이고, 화면 10개를 폭 7가지로 열어 가로 넘침이 0인 것을 `npm run phone`으로 잽니다.
+스타일은 세 파일로 나눴습니다. `app/first-paint.css`는 색 이름 열 가지(어두운 화면과 밝은 화면), 글꼴, 본문 틀이고 첫 HTML의 `<style>` 안에 그대로 들어갑니다. 스타일 파일을 받지 못해도 바탕과 글자색이 맞게 나옵니다. `app/globals.css`는 칸마다의 모양, `app/widths.css`는 폭에 따라 달라지는 배치입니다. 누르는 칸은 모두 높이 44px 이상, 입력 글자는 16px 이상이고, 화면 11개를 폭 7가지로 열어 가로 넘침이 0인 것을 `npm run phone`으로 잽니다.
 
-**빈 결과, 느린 응답, API 오류:** 예보, 가게 목록, GenRank 데이터에 관해 화면에 보이는 말은 `lib/notices.ts` 한 파일에 모았습니다. 아래 따옴표 안은 그 파일의 문구에 지역과 날짜를 넣은 예입니다.
+**빈 결과, 느린 응답, API 오류:** 예보, 가게 목록, GenRank 데이터에 관해 화면에 보이는 말은 `lib/notices.ts` 한 파일에 모았습니다. 아래 따옴표 안은 그 파일의 문구에 지역과 날짜를 넣은 예입니다. 인터넷을 끊거나 API를 막지 않고도 볼 수 있게, 공개 화면 [/data](https://gen-rank-contest.vercel.app/data)에 스물한 가지를 실제 화면과 같은 모양으로 모아 두었습니다.
 
 | 상황 | 화면에 보이는 것 | 보여 주는 곳 |
 | --- | --- | --- |
@@ -156,7 +156,7 @@ API 응답에서 교체 기준, 근거 문장, 가게 이름을 뽑아 `data/wee
 - **누르는 크기:** 추운 주차장에서 한 손으로 쓰도록 버튼 높이를 44px 이상으로 했습니다.
 
 ## 휴대폰 화면 검사
-`npm run phone`이 크롬으로 화면 10개를 폭 7가지(320, 360, 375, 390, 412, 430, 768px)로 열어 70번 잽니다(`scripts/phone.mjs`). 결과는 [docs/phone-check.md](docs/phone-check.md)에 있습니다.
+`npm run phone`이 크롬으로 화면 11개를 폭 7가지(320, 360, 375, 390, 412, 430, 768px)로 열어 77번 잽니다(`scripts/phone.mjs`). 결과는 [docs/phone-check.md](docs/phone-check.md)에 있습니다.
 
 | 잰 것 | 기준 | 2026년 12월 30일 결과 |
 | --- | --- | --- |
@@ -271,6 +271,7 @@ npm run collect
 | `lib/genrank/live.ts` | 화면을 그릴 때 API에 최신 측정 주를 묻고, 실패하면 저장한 주로 그리기 |
 | `public/sw.js`, `app/manifest.ts` | 인터넷 없이 열기, 홈 화면에 추가 |
 | `lib/notices.ts` | 빈 결과, 느린 응답, 받지 못한 때 화면에 보이는 말 |
+| `app/data`, `lib/tires/provenance.ts` | 주마다 받은 날과 부른 API 경로, 안 될 때의 안내를 보여 주는 화면 |
 | `lib/tires/weekly.ts` | 이번 측정 주가 지난주와 무엇이 다른지 세기 |
 | `lib/tires` | 답변에서 기준과 근거 문장 뽑기, 주별 변화, 가게 이름 정리 |
 | `app` | 화면 |

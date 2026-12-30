@@ -1,0 +1,1 @@
+GenRank.com API 응답을 주마다 받은 날과 부른 경로

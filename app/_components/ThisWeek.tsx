@@ -50,7 +50,7 @@ export function ThisWeek({ weeks, checked, live, shops, source }: { weeks: WeekF
         )}
         <li>눈 예보는 3시간마다 바뀝니다. <a href="#region">내 지역 예보</a>에서 눈 오기 전날 알림을 달력에 넣을 수 있습니다.</li>
       </ul>
-      <p>다음 측정 주는 <b>{korean(change.next)} 월요일</b>에 받습니다.{liveText(live, change.week, checked)}</p>
+      <p>다음 측정 주는 <b>{korean(change.next)} 월요일</b>에 받습니다.{liveText(live, change.week, checked)} <a href="/data">받은 날과 API 경로</a></p>
       <a className="button wide" href={`/calendar?for=weekly&date=${change.next}`}>겨울 동안 매주 월요일 알림을 달력에 넣기</a>
       <InstallHint />
       {source}

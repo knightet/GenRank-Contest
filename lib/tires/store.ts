@@ -20,6 +20,9 @@ function read<T>(dir: string): T[] {
 
 export const loadWeeks = (dir = weeksDir()) => read<WeekFile>(dir);
 
+/** 지역 가게 질문의 응답을 저장한 파일. 받은 날과 부른 경로를 보여 줄 때 쓴다. */
+export const loadRegionFiles = (dir = regionsDir()) => read<RegionFile>(dir);
+
 /** 가게는 GenRank가 점수를 낼 때 보는 기간과 같은 최근 4주만 본다. */
 export const SHOP_WEEKS = 4;
 
