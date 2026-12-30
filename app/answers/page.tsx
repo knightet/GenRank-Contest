@@ -7,7 +7,8 @@ import { korean } from "@/lib/check/dates";
 import { questionPage, TIRE_CATEGORY_PAGE } from "@/lib/genrank/pages";
 import { replacementCriteria } from "@/lib/tires/criteria";
 import { changedMinds, depthByWeek, quietPeriod, saidInstead, WINTER_SLUG, type Evidence } from "@/lib/tires/findings";
-import { loadWeeks, period } from "@/lib/tires/store";
+import { weeksNow } from "@/lib/genrank/live";
+import { period } from "@/lib/tires/store";
 import { tallyAnswers, type Tally } from "@/lib/tires/tally";
 
 export const metadata: Metadata = {
@@ -43,8 +44,11 @@ function Said({ e }: { e: Evidence }) {
   );
 }
 
-export default function AnswersPage() {
-  const weeks = loadWeeks();
+/** 새 측정 주가 API에 나오면 첫 화면과 같은 때에 반영한다. */
+export const revalidate = 10800;
+
+export default async function AnswersPage() {
+  const { weeks } = await weeksNow();
   if (weeks.length === 0) return <main><h1>AI가 빠뜨린 타이어 깊이</h1><NoData /></main>;
 
   const { all, byQuestion, byService } = tallyAnswers(weeks);

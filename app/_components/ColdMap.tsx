@@ -46,7 +46,7 @@ export function ColdMap({ weeks }: { weeks: WeekFile[] }) {
               );
             })}
           </ul>
-          <p className="source">칸의 날짜는 하루 평균 기온이 처음 {WINTER_TEMP}도 밑으로 내려간 날이고, 밝을수록 이릅니다. {korean(COLD.from)}부터 {korean(COLD.to)}까지의 기록 · 날씨: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a> (CC BY 4.0)</p>
+          <p className="source">칸의 날짜는 하루 평균 기온이 처음 {WINTER_TEMP}도 밑으로 내려간 날이고, 바탕과 색이 많이 다른 칸일수록 이릅니다. {korean(COLD.from)}부터 {korean(COLD.to)}까지의 기록 · 날씨: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a> (CC BY 4.0)</p>
           <details>
             <summary>지역별 날짜 모두 보기</summary>
             <div className="scroll">

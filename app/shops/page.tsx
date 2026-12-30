@@ -4,7 +4,7 @@ import { RegionMap } from "../_components/RegionMap";
 import { ShopFacts } from "../_components/ShopFacts";
 import { snowByRegion } from "@/lib/forecast";
 import { REGIONS } from "@/lib/regions";
-import { loadWeeks } from "@/lib/tires/store";
+import { weeksNow } from "@/lib/genrank/live";
 
 export const metadata: Metadata = {
   title: `AI가 말한 타이어 가게, 전국 ${REGIONS.length}개 지역`,
@@ -26,7 +26,7 @@ export default async function ShopsPage() {
       </header>
       <div><RegionMap initial={await snowByRegion()} /></div>
       </div>
-      <ColdMap weeks={loadWeeks()} />
+      <ColdMap weeks={(await weeksNow()).weeks} />
       <ShopFacts />
       <footer><p>가게의 품질을 평가하거나 보증하지 않습니다. AI 답변에 이름이 나왔다는 사실만 보여 줍니다.</p></footer>
     </main>

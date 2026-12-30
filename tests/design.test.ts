@@ -3,7 +3,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync("app/globals.css", "utf8");
-const token = (name: string) => new RegExp(`--${name}: (#[0-9a-f]{6});`).exec(css)![1];
+/** 어두운 화면의 색과, 기기를 밝게 쓰는 사람에게 주는 색 */
+const [darkCss, lightCss] = css.split("@media (prefers-color-scheme: light)");
+const THEMES = { 어두운: darkCss, 밝은: lightCss.slice(0, lightCss.indexOf("\n}")) };
+const NAMES = ["asphalt", "rubber", "edge", "ink", "dim", "paint", "fit", "bad", "soon", "snow"];
+const tokenIn = (theme: string, name: string) => new RegExp(`--${name}: (#[0-9a-f]{6});`).exec(theme)![1];
 
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -18,18 +22,27 @@ const contrast = (a: string, b: string) => {
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? files(path.join(dir, f.name)) : /\.(tsx|ts|css)$/.test(f.name) ? [path.join(dir, f.name)] : []));
 
 describe("화면의 색", () => {
-  it("글자색은 두 바탕색 위에서 모두 대비 7 이상이다", () => {
-    for (const ink of ["ink", "dim", "paint", "fit", "bad"]) {
-      for (const ground of ["asphalt", "rubber"]) expect(contrast(token(ink), token(ground)), `${ink} / ${ground}`).toBeGreaterThanOrEqual(7);
+  it.each(Object.entries(THEMES))("%s 화면: 글자색은 두 바탕색 위에서 모두 대비 7 이상이다", (_, theme) => {
+    for (const ink of ["ink", "dim", "paint", "fit", "bad", "soon", "snow"]) {
+      for (const ground of ["asphalt", "rubber"]) expect(contrast(tokenIn(theme, ink), tokenIn(theme, ground)), `${ink} / ${ground}`).toBeGreaterThanOrEqual(7);
     }
   });
 
-  it("노란 버튼 위의 글자도 대비 7 이상이다", () => {
-    expect(contrast("#1b1600", token("paint"))).toBeGreaterThanOrEqual(7);
+  it.each(Object.entries(THEMES))("%s 화면: 색을 채운 버튼과 눈 예보 칸 위의 글자도 대비 7 이상이다", (_, theme) => {
+    for (const fill of ["paint", "fit", "bad", "soon", "snow", "ink", "dim"]) expect(contrast(tokenIn(theme, "asphalt"), tokenIn(theme, fill)), fill).toBeGreaterThanOrEqual(7);
   });
 
-  it("색은 여덟 가지 이름으로만 정한다", () => {
-    expect([...css.matchAll(/^\s+--([a-z]+): #/gm)].map((m) => m[1])).toEqual(["asphalt", "rubber", "edge", "ink", "dim", "paint", "fit", "bad"]);
+  it.each(Object.entries(THEMES))("%s 화면: 테두리는 바탕과 대비 2 이상이다", (_, theme) => {
+    expect(contrast(tokenIn(theme, "edge"), tokenIn(theme, "asphalt"))).toBeGreaterThanOrEqual(2);
+  });
+
+  it("두 화면 모두 같은 열 가지 이름으로만 색을 정한다", () => {
+    for (const theme of Object.values(THEMES)) expect([...theme.matchAll(/^\s+--([a-z]+): #/gm)].map((m) => m[1])).toEqual(NAMES);
+  });
+
+  it("사진 위와 화면에 대고 재는 곳은 밝은 화면에서도 어두운 색을 쓴다", () => {
+    expect(darkCss).toContain(":root, .stage, .screen-gauge {");
+    expect(THEMES.밝은).not.toMatch(/\.stage|\.screen-gauge/);
   });
 });
 

@@ -1,7 +1,10 @@
 import { korean } from "@/lib/check/dates";
+import type { LiveState } from "@/lib/genrank/live";
+import { FAILED } from "@/lib/notices";
 import { weekChange } from "@/lib/tires/weekly";
 import type { WeekFile } from "@/lib/tires/types";
 import type { ReactNode } from "react";
+import { InstallHint } from "./InstallHint";
 import { SinceVisit } from "./SinceVisit";
 
 const versus = (now: number, before: number | undefined) => (before === undefined ? "" : before === now ? " 지난주와 같습니다." : ` 지난주는 ${before}편이었습니다.`);
@@ -19,7 +22,15 @@ export function WeekLine({ weeks }: { weeks: WeekFile[] }) {
 }
 
 /** 가장 최근 측정 주가 그 앞 주와 무엇이 다른지, 다음에는 언제 바뀌는지 보여 준다. 매주 다시 올 까닭이다. */
-export function ThisWeek({ weeks, checked, source }: { weeks: WeekFile[]; checked: string | null; source: ReactNode }) {
+/** 최신 측정 주를 어떻게 확인했는지 한 문장으로 말한다. */
+function liveText(live: LiveState | undefined, week: string, checked: string | null): string {
+  if (live?.status === "added") return ` ${live.added.map(korean).join(", ")} 주는 GenRank.com API에서 방금 받은 답변입니다. 서버가 3시간마다 API에 최신 측정 주를 직접 묻습니다.`;
+  if (live?.status === "same") return " 서버가 3시간마다 GenRank.com API에 최신 측정 주를 직접 묻고, 지금 화면의 주가 가장 최근입니다.";
+  if (live?.status === "failed") return ` ${FAILED.liveApi(korean(week))}`;
+  return checked ? ` GenRank.com API를 마지막으로 확인한 날은 ${korean(checked)}입니다.` : "";
+}
+
+export function ThisWeek({ weeks, checked, live, source }: { weeks: WeekFile[]; checked: string | null; live?: LiveState; source: ReactNode }) {
   const change = weekChange(weeks);
   if (!change) return null;
   const { now, before, quietWeeks } = change;
@@ -33,8 +44,9 @@ export function ThisWeek({ weeks, checked, source }: { weeks: WeekFile[]; checke
         </li>
         <li>눈 예보는 3시간마다 바뀝니다. <a href="#region">내 지역 예보</a>에서 눈 오기 전날 알림을 달력에 넣을 수 있습니다.</li>
       </ul>
-      <p>다음 측정 주는 <b>{korean(change.next)} 월요일</b>에 받습니다.{checked && ` GenRank.com API를 마지막으로 확인한 날은 ${korean(checked)}입니다.`}</p>
+      <p>다음 측정 주는 <b>{korean(change.next)} 월요일</b>에 받습니다.{liveText(live, change.week, checked)}</p>
       <a className="button wide" href={`/calendar?for=weekly&date=${change.next}`}>겨울 동안 매주 월요일 알림을 달력에 넣기</a>
+      <InstallHint />
       {source}
     </section>
   );

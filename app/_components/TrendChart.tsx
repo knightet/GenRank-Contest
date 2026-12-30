@@ -17,7 +17,7 @@ const AHEAD = 0.6;
 
 const points = (xy: number[][]) => xy.map((p) => p.map((n) => n.toFixed(1)).join()).join(" ");
 
-/** 고른 바퀴는 노란 선, 나머지는 회색 선. 옅은 띠는 측정 오차다. */
+/** 고른 바퀴는 굵은 선, 나머지는 가는 회색 선. 옅은 띠는 측정 오차다. */
 export function TrendChart({ log, wheel }: { log: Log; wheel: Wheel }) {
   const [picked, setPicked] = useState<string | null>(null);
   const lines = Object.fromEntries(WHEELS.map((w) => [w, tireLines(log, w)])) as Record<Wheel, Reading[][]>;
@@ -78,7 +78,7 @@ export function TrendChart({ log, wheel }: { log: Log; wheel: Wheel }) {
           const found = lines[w].flat().filter((r) => r.date === shown).at(-1);
           return <span key={w} className={w === wheel ? "is-mine" : ""}>{w} <b>{found ? `${found.mm.toFixed(1)}mm` : "안 잼"}</b></span>;
         })}</p>
-        <p className="dim">노란 선은 {wheel}, 회색 선은 다른 바퀴입니다. 옅은 띠는 측정 오차 {ERROR_MM}mm입니다. 가로선은 타이어 회사가 교체를 권하는 3mm와 마모 한계 1.6mm입니다.{ahead && " 점선은 지금 속도로 어림한 값입니다."}</p>
+        <p className="dim">굵은 선은 {wheel}, 가는 회색 선은 다른 바퀴입니다. 옅은 띠는 측정 오차 {ERROR_MM}mm입니다. 가로선은 타이어 회사가 교체를 권하는 3mm와 마모 한계 1.6mm입니다.{ahead && " 점선은 지금 속도로 어림한 값입니다."}</p>
       </figcaption>
     </figure>
   );

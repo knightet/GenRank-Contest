@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { DataNotice } from "./_components/DataNotice";
+import { Offline } from "./_components/Offline";
 import { SiteNav } from "./_components/SiteNav";
 import { today } from "@/lib/check/dates";
 import { SITE_URL } from "@/lib/site";
-import { loadStatus, loadWeeks } from "@/lib/tires/store";
+import { weeksNow } from "@/lib/genrank/live";
+import { loadStatus } from "@/lib/tires/store";
 import { Black_Han_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -19,16 +21,17 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#17191b" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f3f2ed" }, { media: "(prefers-color-scheme: dark)", color: "#17191b" }] };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   const status = loadStatus();
   const failure = status && !status.ok ? { date: today(new Date(status.checkedAt)), reason: status.reason } : null;
   return (
     <html lang="ko" className={road.variable}>
       <body>
         <SiteNav />
-        <DataNotice latest={loadWeeks()[0]?.week ?? null} failure={failure} />
+        <Offline />
+        <DataNotice latest={(await weeksNow()).weeks[0]?.week ?? null} failure={failure} />
         {children}
       </body>
     </html>

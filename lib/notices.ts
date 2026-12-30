@@ -52,4 +52,8 @@ export const FAILED = {
   photo: "이 사진을 열 수 없습니다. JPG나 PNG 사진으로 다시 올려 주세요.",
   save: "이 브라우저에 기록을 저장하지 못했습니다. 화면을 닫으면 값이 사라집니다.",
   page: "화면을 열지 못했습니다",
+  /** 화면을 그릴 때 GenRank API가 답하지 않았을 때 (ThisWeek.tsx). 저장해 둔 주로 그린다(lib/genrank/live.ts). */
+  liveApi: (latest: string) => `지금은 GenRank.com API가 답하지 않아, 저장해 둔 ${latest} 주까지 보여 줍니다.`,
+  /** 인터넷이 끊겼을 때, 모든 화면 위 (Offline.tsx). 화면은 public/sw.js가 담아 둔 것으로 연다. */
+  offline: "인터넷이 끊겼습니다. 타이어 재기와 지난 기록은 그대로 쓸 수 있습니다. 눈 예보는 마지막으로 연결됐을 때의 것이고, 가게 목록과 함께 연결되면 다시 받습니다.",
 };

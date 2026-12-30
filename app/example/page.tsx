@@ -7,7 +7,8 @@ import { snowByRegion } from "@/lib/forecast";
 import { regionOf } from "@/lib/regions";
 import { replacementCriteria } from "@/lib/tires/criteria";
 import { shopList } from "@/lib/tires/list";
-import { loadWeeks, period } from "@/lib/tires/store";
+import { weeksNow } from "@/lib/genrank/live";
+import { period } from "@/lib/tires/store";
 
 export const metadata: Metadata = {
   title: "네 바퀴 측정 결과 예시",
@@ -30,7 +31,7 @@ const REGION = "jeonju";
 export const revalidate = 10800;
 
 export default async function ExamplePage() {
-  const weeks = loadWeeks();
+  const { weeks } = await weeksNow();
   const source = weeks.length > 0 && <Source period={period(weeks)} pages={WINTER_PAGES} />;
   return (
     <main>

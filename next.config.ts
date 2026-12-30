@@ -25,6 +25,8 @@ const config: NextConfig = {
     { source: "/questions/services-auto-tires--daejeon", destination: "/shops/daejeon", permanent: true },
   ],
   headers: async () => [
+    // 서비스 워커는 늘 새로 받아야 고친 화면이 바로 반영된다.
+    { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
     {
       source: "/:path*",
       headers: [

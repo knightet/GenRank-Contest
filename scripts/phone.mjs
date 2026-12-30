@@ -20,6 +20,7 @@ const PAGES = [
   { name: "첫 화면(잰 뒤)", path: "/", storage: { "tire-checks-v1": JSON.stringify(RECORDS), "tire-region-v1": "jeonju" } },
   { name: "결과 예시", path: "/example" },
   { name: "화면에 대고 재기", path: "/", open: "사진 없이, 화면에 대고 재기" },
+  { name: "닳은 모양", path: "/", open: "홈 세 줄로 닳은 모양 보기" },
   { name: "지역 지도", path: "/shops" },
   { name: "지역 가게", path: "/shops/daejeon" },
   { name: "AI가 빠뜨린 것", path: "/answers" },
@@ -48,7 +49,7 @@ const browser = await chromium.launch({ channel: "chrome" });
 const rows = [];
 const bad = [];
 await Promise.all(WIDTHS.map(async (width) => {
-  const context = await browser.newContext({ viewport: { width, height: 844 }, locale: "ko-KR", timezoneId: "Asia/Seoul" });
+  const context = await browser.newContext({ viewport: { width, height: 844 }, locale: "ko-KR", timezoneId: "Asia/Seoul", colorScheme: process.env.SCHEME === "light" ? "light" : "dark" });
   for (const page of PAGES) {
     const tab = await context.newPage();
     if (page.storage) await tab.addInitScript((s) => { for (const k in s) localStorage.setItem(k, s[k]); }, page.storage);

@@ -27,6 +27,10 @@ import { SnowSoon } from "./SnowSoon";
 import { Trend } from "./Trend";
 import { TryDepth } from "./TryDepth";
 import { Weather } from "./Weather";
+import { WearPattern } from "./WearPattern";
+
+/** 결과 예시에 보여 줄 홈 세 줄. 안쪽이 더 닳은 경우다. */
+const EXAMPLE_GROOVES = { inner: 2.6, center: 3.9, outer: 4.2 };
 
 const HISTORY_KEY = "tire-checks-v1";
 const REPLACED_KEY = "tire-replaced-v1";
@@ -191,6 +195,9 @@ export function CheckFlow({ intro, updates, week, example: given, exampleRegion,
         {message && <p className="warn" role="alert">{message}</p>}
       </section>
   );
+  const pattern = (
+    <WearPattern key={`pattern-${wheel}-${round}`} wheel={example ? example[0].wheel : wheel} saved={states.find((s) => s.wheel === wheel)?.current?.mm} onSave={example ? undefined : save} example={example ? EXAMPLE_GROOVES : undefined} />
+  );
   const measuring = !example && (
         <section aria-label="측정">
           <h2>{wheel} 바퀴 재기</h2>
@@ -203,6 +210,7 @@ export function CheckFlow({ intro, updates, week, example: given, exampleRegion,
           <ScreenGauge key={`screen-${round}`}>
             {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 {mm.toFixed(1)}mm로 저장</button>}
           </ScreenGauge>
+          {pattern}
           {!worst && (
             <p className="after"><a href="/example">재기 전에 결과 예시 보기</a></p>
           )}
@@ -275,7 +283,7 @@ export function CheckFlow({ intro, updates, week, example: given, exampleRegion,
       {compared && trend}
       {week}
       <div className="pair">
-        <div>{measuring}{comparison}</div>
+        <div>{measuring}{example && <section aria-label="닳은 모양">{pattern}</section>}{comparison}</div>
         <div>
           {finding}
           {!example && now && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}

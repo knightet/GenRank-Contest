@@ -1,6 +1,8 @@
-/* 색은 여덟 가지뿐이다. 밤 주차장의 아스팔트와 도로 표시선에서 가져왔고, 쓰임을 하나씩만 준다.
-   대비와 쓰지 않기로 한 것(그라데이션, 이모지, 색 띠)은 tests/design.test.ts가 지킨다. 까닭은 docs/design.md에 있다. */
-:root {
+/* 색 이름은 열 가지뿐이고, 쓰임을 하나씩만 준다. 밤 주차장의 아스팔트와 도로 표시선에서 가져왔다.
+   기기를 밝은 화면으로 쓰는 사람에게는 같은 이름에 낮의 콘크리트 바닥 색을 준다(아래 light 묶음).
+   두 화면의 대비와 쓰지 않기로 한 것(그라데이션, 이모지, 색 띠)은 tests/design.test.ts가 지킨다. 까닭은 docs/design.md에 있다.
+   사진 위(.stage)와 화면에 대고 재기(.screen-gauge)는 늘 어두운 색을 쓴다. 사진과 카드 위에서 선이 보여야 하기 때문이다. */
+:root, .stage, .screen-gauge {
   color-scheme: dark;
   --asphalt: #17191b; /* 바탕. 밤 주차장에서 눈이 부시지 않게 어둡다 */
   --rubber: #24272a;  /* 한 덩어리로 읽을 칸의 바탕 */
@@ -10,6 +12,23 @@
   --paint: #f5c83a;   /* 도로 표시선의 노랑. 누를 것과 꼭 읽을 숫자에만 쓴다 */
   --fit: #63e08f;     /* 넉넉함, 맞게 눌렀음 */
   --bad: #ff9a80;     /* 교체, 오류 */
+  --soon: #ffa24d;    /* 곧 교체, 3mm 선 */
+  --snow: #dfeaf2;    /* 눈 예보에만 쓴다 */
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --asphalt: #f3f2ed; /* 바탕. 한낮 주차장의 콘크리트 바닥 */
+    --rubber: #e7e5de;
+    --edge: #7c8287;
+    --ink: #17191b;     /* 대비 15.7 */
+    --dim: #40464b;     /* 대비 8.5 */
+    --paint: #5e4500;   /* 햇빛 아래서도 읽히게 짙게 한 표시선 색 */
+    --fit: #0a5229;
+    --bad: #8f1d12;
+    --soon: #703600;
+    --snow: #1c4a73;
+  }
 }
 * { box-sizing: border-box; }
 body {
@@ -32,12 +51,12 @@ button, .button {
   background: var(--rubber); color: inherit; font: inherit; font-weight: 600; cursor: pointer;
 }
 button:disabled { opacity: .45; cursor: default; }
-.primary { background: var(--paint); border-color: var(--paint); color: #1b1600; }
+.primary { background: var(--paint); border-color: var(--paint); color: var(--asphalt); }
 .wide { width: 100%; margin-top: 12px; }
 .small { min-height: 44px; padding: 0 10px; font-size: .85rem; font-weight: 400; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-:focus-visible, .button:focus-within { outline: 3px solid #8ec5ff; outline-offset: 2px; }
+:focus-visible, .button:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .modes [aria-pressed="true"] { border-color: var(--paint); box-shadow: inset 0 -4px var(--paint); }
@@ -91,7 +110,7 @@ th, small { color: var(--dim); font-weight: 400; font-size: .85rem; }
 .howto ol { padding-left: 1.3em; }
 .howto li { margin-bottom: 8px; }
 .fig-first { fill: #e0a83c; }
-.fig-second { fill: #dfe6ea; }
+.fig-second { fill: #dfe6ea; stroke: var(--edge); stroke-width: 1; }
 .fig-card-text { fill: #1d1f21; font: 700 13px sans-serif; }
 .fig-tire { fill: #34383c; }
 .fig-line { stroke: var(--paint); stroke-width: 2.5; }
@@ -114,12 +133,12 @@ h4 { font-size: 1.05rem; margin: 0; }
 .shops .row { flex: none; flex-wrap: nowrap; gap: 6px; }
 .shops .button { min-height: 44px; padding: 0 9px; font-size: .8rem; }
 .dots { white-space: nowrap; }
-.dots i { display: inline-block; width: 7px; height: 7px; margin-right: 2px; border-radius: 2px; background: var(--edge); }
-.dots .on { background: var(--paint); }
+.dots i { display: inline-block; width: 7px; height: 7px; margin-right: 2px; border: 1px solid var(--edge); border-radius: 2px; }
+.dots .on { border-color: var(--paint); background: var(--paint); }
 .shop-tools { display: flex; align-items: end; gap: 8px; }
 .shop-tools .field { flex: 1; margin: 0; }
 .shop-tools button { flex: none; padding: 0 12px; font-size: .88rem; }
-.shop-tools [aria-pressed="true"] { background: var(--paint); border-color: var(--paint); color: #17191b; }
+.shop-tools [aria-pressed="true"] { background: var(--paint); border-color: var(--paint); color: var(--asphalt); }
 
 .first { margin-top: 14px; }
 .car { display: grid; grid-template-columns: 1fr 84px 1fr; gap: 10px; }
@@ -130,7 +149,7 @@ h4 { font-size: 1.05rem; margin: 0; }
 .car button:nth-of-type(2n) { grid-column: 3; }
 .car strong { font: 400 1.8rem/1 var(--road), sans-serif; }
 .car [aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
-.car :focus-visible { outline: 3px solid #8ec5ff; outline-offset: 2px; }
+.car :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .car [class^="grade-"]:not(.grade-name) { border-color: var(--grade); }
 .tread { width: 100%; max-width: 112px; }
 .tread-rubber { fill: #3b4045; stroke: var(--grade, var(--edge)); stroke-width: 2; stroke-linejoin: round; }
@@ -147,7 +166,7 @@ h4 { font-size: 1.05rem; margin: 0; }
 .steps summary { min-height: 44px; padding: 9px 0; cursor: pointer; }
 .steps pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 8px; background: var(--rubber); font: inherit; white-space: pre-wrap; user-select: text; }
 .erase { margin-top: 24px; }
-.data-notice { max-width: 608px; margin: 6px auto 0; padding: 10px 14px; border-radius: 8px; background: #3a2f12; font-size: .9rem; }
+.data-notice { max-width: 608px; margin: 6px auto 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--paint); background: var(--rubber); font-size: .9rem; }
 @media (max-width: 640px) { .data-notice { margin-inline: 16px; } }
 .names td:last-child { text-align: left; white-space: normal; }
 .names th:last-child { text-align: left; }
@@ -171,8 +190,8 @@ cite { display: block; margin-top: 2px; color: var(--dim); font-size: .82rem; fo
 .changed strong { color: var(--paint); font-size: 1.35rem; }
 .grade-enough { --grade: var(--fit); }
 .grade-snow { --grade: var(--paint); }
-.grade-soon { --grade: #ffa24d; }
-.grade-now { --grade: #ff8a7a; }
+.grade-soon { --grade: var(--soon); }
+.grade-now { --grade: var(--bad); }
 .grade-name { color: var(--grade); font-weight: 700; }
 .verdict-box h2 { font: 400 2.2rem/1.2 var(--road), sans-serif; margin: 0 0 6px; }
 .verdict-box h2 .grade-name { font-weight: 400; }
@@ -186,9 +205,9 @@ cite { display: block; margin-top: 2px; color: var(--dim); font-size: .82rem; fo
 .scale .mine::after { content: ""; display: block; width: 14px; height: 14px; margin: -1px auto 0; border: 3px solid var(--asphalt); border-radius: 50%; background: var(--ink); box-sizing: content-box; }
 td { vertical-align: top; }
 .scale .end { color: var(--dim); font-size: .8rem; }
-.replace { color: #ffa24d; }
+.replace { color: var(--soon); }
 
-a.button.primary { color: #17191b; }
+a.button.primary { color: var(--asphalt); }
 
 .try { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--rubber); }
 .try-view { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 12px; }
@@ -197,38 +216,38 @@ a.button.primary { color: #17191b; }
 .try-view strong { font: 400 3.9rem/1 var(--road), sans-serif; letter-spacing: -.02em; }
 .try-tire { fill: #3b4045; stroke: var(--grade); stroke-width: 2.5; }
 .try-back { fill: #e0a83c; }
-.try-front { fill: #e9eff2; }
+.try-front { fill: #e9eff2; stroke: var(--edge); stroke-width: 1; }
 .try-gap { fill: none; stroke: var(--ink); stroke-width: 3; }
 .try label { display: block; margin: 8px 0 2px; }
 .try label span { color: var(--dim); font-size: .9rem; }
 .try input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--grade); cursor: pointer; }
 .try ul { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin: 0; padding: 0; }
 .try li { padding: 5px 0; border: 1px solid var(--edge); border-radius: 6px; color: var(--dim); text-align: center; font-size: .85rem; font-variant-numeric: tabular-nums; }
-.try li.on { background: var(--grade); border-color: var(--grade); color: #17191b; font-weight: 700; }
+.try li.on { background: var(--grade); border-color: var(--grade); color: var(--asphalt); font-weight: 700; }
 .weather { margin-top: 20px; }
 .weather ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); margin: 10px 0; padding: 8px 0; border-block: 1px solid var(--edge); }
 .weather li { display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: .75rem; line-height: 1.5; color: var(--dim); }
 .weather li b { color: var(--ink); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.weather .snow { background: #dfeaf2; color: #17191b; }
-.weather .snow b { color: #17191b; }
+.weather .snow { background: var(--snow); color: var(--asphalt); }
+.weather .snow b { color: var(--asphalt); }
 h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 #measure, #shops, #region, #trend { scroll-margin-top: 12px; }
 
 .region-map { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 14px 0; padding: 0; }
 .region-map button, .region-map a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--rubber); color: var(--ink); font-size: .84rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; flex-direction: column; line-height: 1.15; }
 .region-map small { color: inherit; font-size: .72rem; font-weight: 700; }
-.region-map .snowy { background: #dfeaf2; border-color: #dfeaf2; color: #17191b; }
+.region-map .snowy { background: var(--snow); border-color: var(--snow); color: var(--asphalt); }
 .region-map { margin: 8px 0; }
 .snow-note { margin: 14px 0 0; }
-.snow-note i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; background: #dfeaf2; vertical-align: -2px; }
-.region-map [aria-pressed="true"], .region-map [aria-current] { background: var(--paint); border-color: var(--paint); color: #17191b; }
+.snow-note i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; background: var(--snow); vertical-align: -2px; }
+.region-map [aria-pressed="true"], .region-map [aria-current] { background: var(--paint); border-color: var(--paint); color: var(--asphalt); }
 .region-picker { margin-top: 24px; }
-/* 7도 밑으로 내려간 날. 이를수록 밝다. 눈 예보의 흰 하늘색과 누르는 노랑은 쓰지 않는다. */
+/* 7도 밑으로 내려간 날. 이를수록 바탕과 멀어진다(어두운 화면에서는 밝게, 밝은 화면에서는 짙게). 눈 예보 색과 누르는 색은 쓰지 않는다. */
 .cold-map a { border-color: transparent; }
-.cold-map [data-step="0"] { background: #e6e8e9; color: #17191b; }
-.cold-map [data-step="1"] { background: #aeb4b9; color: #17191b; }
-.cold-map [data-step="2"] { background: #5d646a; color: #fff; }
-.cold-map [data-step="3"] { background: #33383c; color: var(--ink); }
+.cold-map [data-step="0"] { background: var(--ink); color: var(--asphalt); }
+.cold-map [data-step="1"] { background: var(--dim); color: var(--asphalt); }
+.cold-map [data-step="2"] { background: color-mix(in srgb, var(--ink) 34%, var(--asphalt)); color: var(--ink); }
+.cold-map [data-step="3"] { background: color-mix(in srgb, var(--ink) 14%, var(--asphalt)); color: var(--ink); }
 .cold-map [data-step="none"] { background: none; border: 1px dashed var(--edge); color: var(--dim); }
 #cold { scroll-margin-top: 12px; }
 #cold .pair { margin-top: 0; }
@@ -236,9 +255,19 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .snow-soon { margin: 12px 0 0; }
 .updates { margin: 6px 0 0; font-size: .85rem; }
 .updates .since { display: block; color: var(--paint); font-size: 1rem; }
+.pattern { margin-top: 12px; padding: 14px; border: 1px solid var(--edge); border-radius: 8px; }
+.pattern h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.grooves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.grooves label { display: grid; gap: 4px; font-weight: 600; }
+.grooves span { display: flex; align-items: baseline; gap: 4px; color: var(--dim); font-weight: 400; }
+.grooves input { width: 100%; min-width: 0; min-height: 48px; padding: 0 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--asphalt); color: var(--ink); font: inherit; font-size: 1.1rem; }
+.pattern .cut { display: block; width: 100%; max-width: 280px; height: auto; margin: 4px 0 8px; }
+.pattern-name { margin: 0 0 4px; font-size: 1.15rem; color: var(--paint); }
 .this-week ul { margin: 8px 0; padding-left: 1.1em; }
 .this-week li { margin: 6px 0; }
 .this-week .source { margin-top: 10px; }
+.install { margin-top: 12px; }
+.install p { margin: 6px 0 0; }
 .ai-line a { white-space: nowrap; }
 .eve { margin-bottom: 14px; }
 .braking { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--edge); }
@@ -251,7 +280,7 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .braking b { flex: none; }
 .steps li p { margin: 6px 0 0; }
 /* 화면에 대고 재기. 띠와 선의 길이는 화면 점 그대로여야 해서 다른 곳처럼 rem을 쓰지 않는다. */
-.screen-gauge { margin-top: 12px; padding: 16px; border: 1px solid var(--edge); border-radius: 12px; }
+.screen-gauge { margin-top: 12px; padding: 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--asphalt); color: var(--ink); }
 .screen-gauge h3 { margin-top: 0; }
 .screen-gauge ol { margin: 8px 0 12px; padding-left: 1.3em; }
 .fit { display: flex; align-items: flex-start; gap: 12px; margin: 12px 0; color: var(--dim); font-size: .9rem; }
@@ -271,7 +300,7 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .screen-gauge .small { margin-top: 4px; }
 .snow-soon a { white-space: nowrap; }
 .verdict-box { scroll-margin-top: 12px; }
-.snow-soon b { color: #dfeaf2; font-size: 1.1rem; }
+.snow-soon b { color: var(--snow); font-size: 1.1rem; }
 .try .source { margin: 10px 0 0; font-size: .8rem; }
 .weather-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .weather-head h2 { margin: 0; }
@@ -289,15 +318,15 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 .trend .pair { margin-top: 0; }
 .wheels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .wheels button { padding: 0 4px; }
-.wheels [aria-pressed="true"] { background: var(--paint); border-color: var(--paint); color: #17191b; font-weight: 700; }
+.wheels [aria-pressed="true"] { background: var(--paint); border-color: var(--paint); color: var(--asphalt); font-weight: 700; }
 .trend-chart { margin: 12px 0; }
 .trend-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .trend-chart text { fill: var(--dim); font-size: 11px; }
 .trend-chart text.on { fill: var(--ink); font-weight: 700; }
 .trend-chart path, .trend-chart polyline { fill: none; }
 .grid, .cross { stroke: var(--edge); stroke-width: 1; }
-.line-3 { stroke: #ffa24d; stroke-width: 1.5; }
-.line-16 { stroke: #ff8a7a; stroke-width: 1.5; }
+.line-3 { stroke: var(--soon); stroke-width: 1.5; }
+.line-16 { stroke: var(--bad); stroke-width: 1.5; }
 .other { stroke: #858b91; stroke-width: 1.5; stroke-linejoin: round; }
 .other-dot { fill: #858b91; }
 .mine { stroke: var(--paint); stroke-width: 2.5; stroke-linejoin: round; }

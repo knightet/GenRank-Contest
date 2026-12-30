@@ -7,7 +7,8 @@ import { questionPage } from "@/lib/genrank/pages";
 import { replacementCriteria } from "@/lib/tires/criteria";
 import { depthByWeek } from "@/lib/tires/findings";
 import { QUESTIONS } from "@/lib/tires/questions";
-import { loadWeeks, onlyQuestion, period } from "@/lib/tires/store";
+import { weeksNow } from "@/lib/genrank/live";
+import { onlyQuestion, period } from "@/lib/tires/store";
 import { tallyAnswers } from "@/lib/tires/tally";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,15 +16,18 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => QUESTIONS.map(({ slug }) => ({ slug }));
 
-function load(slug: string) {
-  const weeks = onlyQuestion(loadWeeks(), slug);
+/** 새 측정 주가 API에 나오면 첫 화면과 같은 때에 반영한다. */
+export const revalidate = 10800;
+
+async function load(slug: string) {
+  const weeks = onlyQuestion((await weeksNow()).weeks, slug);
   if (weeks.length === 0) notFound();
   return { weeks, text: weeks[0].questions[0].text, tally: tallyAnswers(weeks) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { text, tally } = load(slug);
+  const { text, tally } = await load(slug);
   return {
     title: `“${text}” AI 답변`,
     description: `AI의 답변 ${tally.all.total}편 중 타이어 홈 깊이나 마모 한계를 말한 답변은 ${tally.all.criteria}편입니다. 주별, AI 서비스별로 셌습니다.`,
@@ -33,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function QuestionPage({ params }: Props) {
   const { slug } = await params;
-  const { weeks, text, tally } = load(slug);
+  const { weeks, text, tally } = await load(slug);
   const criteria = replacementCriteria(weeks);
   return (
     <main>
