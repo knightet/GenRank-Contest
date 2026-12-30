@@ -10,6 +10,7 @@ import { regionOf, type Region } from "@/lib/regions";
 import type { Criterion } from "@/lib/tires/criteria";
 import { AiCriteria } from "./AiCriteria";
 import { CardMeasure } from "./CardMeasure";
+import { RegionMap } from "./RegionMap";
 import { RegionPicker } from "./RegionPicker";
 import { RegionShops } from "./RegionShops";
 import { CarView } from "./CarView";
@@ -41,6 +42,8 @@ function NextCheck({ date, now, onChange }: { date: string; now: string; onChang
 }
 
 type Props = {
+  /** 화면 제목. 재기 전에는 넓은 화면에서 움직이는 그림과 나란히 놓는다. */
+  intro: ReactNode;
   /** 처음부터 예시 값으로 결과를 보여 줄 때. 저장하지 않는다. */
   example?: Reading[];
   criteria: Criterion[];
@@ -50,7 +53,7 @@ type Props = {
   finding: ReactNode;
 };
 
-export function CheckFlow({ example: given, criteria, howTo, source, finding }: Props) {
+export function CheckFlow({ intro, example: given, criteria, howTo, source, finding }: Props) {
   const [saved, setSaved] = useState<Reading[]>([]);
   const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
@@ -61,6 +64,7 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding }: 
   const [round, setRound] = useState(0);
   const [message, setMessage] = useState("");
   const top = useRef<HTMLElement>(null);
+  const jump = useRef(false);
 
   useEffect(() => {
     setNow(today());
@@ -72,6 +76,12 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding }: 
       // 저장소를 막아 둔 브라우저에서는 기록 없이 시작한다.
     }
   }, []);
+
+  // 결과가 그려진 다음에 결과가 보이는 곳으로 옮긴다.
+  useEffect(() => {
+    if (jump.current) top.current?.scrollIntoView();
+    jump.current = false;
+  }, [round]);
 
   function store(readings: Reading[], nextDate: string) {
     setSaved(readings);
@@ -92,7 +102,7 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding }: 
     setNow(date);
     setWheel(wheelStates(readings).find((s) => !s.current)?.wheel ?? wheel);
     setRound(round + 1);
-    top.current?.scrollIntoView();
+    jump.current = true;
   }
 
   function chooseRegion(r: Region) {
@@ -108,7 +118,7 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding }: 
   function preview(readings: Reading[] | null) {
     setExample(readings);
     setRound(round + 1);
-    top.current?.scrollIntoView();
+    jump.current = true;
   }
 
   function choose(w: Wheel) {
@@ -128,12 +138,9 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding }: 
   const wear = wearForecast(states);
   const twice = states.some((s) => s.current && s.previous);
 
-  const place = region && !picking ? <Weather region={region} onChange={() => setPicking(true)} /> : <RegionPicker selected={region?.slug} onSelect={chooseRegion} />;
+  const place = region && !picking ? <Weather region={region} onChange={() => setPicking(true)} advice={!grade ? undefined : grade.id === "soon" || grade.id === "now" ? "그 전에 가게부터 들르세요." : ""} /> : <RegionPicker selected={region?.slug} onSelect={chooseRegion} />;
 
-  return (
-    <>
-      {!worst && <TryDepth criteria={criteria} />}
-      {!worst && place}
+  const wheels = (
       <section ref={top} id="measure" className="first" aria-label="네 바퀴">
         {example && (
           <div className="notice">
@@ -148,8 +155,47 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding }: 
         <CarView states={states} selected={wheel} onSelect={choose} />
         {message && <p className="warn" role="alert">{message}</p>}
       </section>
+  );
+  const measuring = !example && (
+        <section aria-label="측정">
+          <h2>{wheel} 바퀴 재기</h2>
+          <CardMeasure
+            key={round}
+            afterPractice={(mm) => <button type="button" className="primary wide" onClick={() => preview([{ wheel, mm, date: today() }])}>이 값으로 결과 화면 보기</button>}
+          >
+            {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 저장</button>}
+          </CardMeasure>
+          {!worst && (
+            <p className="after"><a href="/example">재기 전에 결과 예시 보기</a></p>
+          )}
+          {howTo}
+        </section>
+  );
+  const comparison = criteria.length > 0 && (
+        <section>
+          <h2>{worst ? "AI가 말한 기준과 비교" : "AI마다 교체 기준이 다릅니다"}</h2>
+          {!worst && <p>같은 타이어도 어느 AI에게 묻느냐에 따라 답이 달라집니다. 재고 나면 기준마다 내 타이어를 대 봅니다.</p>}
+          <AiCriteria criteria={criteria} depth={worst?.mm} />
+          {source}
+        </section>
+  );
 
-      {worst && grade && (
+  if (!worst || !grade) {
+    return (
+      <>
+        <div className="pair hero"><div>{intro}</div><TryDepth criteria={criteria} /></div>
+        <div className="pair"><div>{place}{region && !picking && <div className="wide-only"><RegionMap selected={region.slug} onSelect={chooseRegion} /></div>}</div><div>{wheels}{measuring}</div></div>
+        <div className="pair"><div>{finding}</div><div>{comparison}</div></div>
+        <a className="button wide" href={region ? `/shops/${region.slug}` : "/shops"}>AI가 말한 {region?.name ?? "지역별"} 가게 보기</a>
+      </>
+    );
+  }
+  return (
+    <>
+      {intro}
+      <div className="pair">
+        <div>
+          {wheels}
         <section className={`verdict-box grade-${grade.id}`} aria-live="polite">
           <h2><span className="grade-name">{grade.name}</span></h2>
           <p>가장 얕은 {worst.wheel} 바퀴가 {worst.mm.toFixed(1)}mm입니다. {grade.advice}</p>
@@ -164,51 +210,24 @@ export function CheckFlow({ example: given, criteria, howTo, source, finding }: 
           )}
           {!example && <p className="dim">{korean(worst.date)}에 잰 값{left > 0 && ` · 아직 재지 않은 바퀴 ${left}개`}</p>}
         </section>
-      )}
-
-      {worst && place}
-
-      {worst && grade && <NextSteps grade={grade.id} memo={shopMemo(states)} date={now && planned >= now ? planned : ""} region={region?.name ?? null} />}
-
-      {!example && (
-        <section aria-label="측정">
-          <h2>{wheel} 바퀴 재기</h2>
-          <CardMeasure
-            key={round}
-            afterPractice={(mm) => <button type="button" className="primary wide" onClick={() => preview([{ wheel, mm, date: today() }])}>이 값으로 결과 화면 보기</button>}
-          >
-            {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 저장</button>}
-          </CardMeasure>
-          {!worst && (
-            <p className="after"><a href="/example">재기 전에 결과 예시 보기</a></p>
-          )}
-          {howTo}
-        </section>
-      )}
-
-      {!worst && finding}
-
-      {criteria.length > 0 && (
-        <section>
-          <h2>{worst ? "AI가 말한 기준과 비교" : "AI마다 교체 기준이 다릅니다"}</h2>
-          {!worst && <p>같은 타이어도 어느 AI에게 묻느냐에 따라 답이 달라집니다. 재고 나면 기준마다 내 타이어를 대 봅니다.</p>}
-          <AiCriteria criteria={criteria} depth={worst?.mm} />
-          {source}
-        </section>
-      )}
-
-      {worst && finding}
-
-      {!example && worst && now && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}
-      {worst ? (
-        <section id="shops">
-          <h2>{region ? `${region.name} 타이어 가게` : "타이어 가게"}</h2>
-          {region ? <RegionShops key={region.slug} region={region} /> : <p>위에서 운전하는 지역을 누르면 가게가 나옵니다.</p>}
-        </section>
-      ) : (
-        <a className="button wide" href={region ? `/shops/${region.slug}` : "/shops"}>AI가 말한 {region?.name ?? "지역별"} 가게 보기</a>
-      )}
-      {!example && worst && <button type="button" className="small erase" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([], "")}>측정값 모두 지우기</button>}
+        </div>
+        <div>
+          {place}
+          <NextSteps grade={grade.id} memo={shopMemo(states)} date={now && planned >= now ? planned : ""} region={region?.name ?? null} />
+        </div>
+      </div>
+      <div className="pair">
+        <div>{measuring}{comparison}</div>
+        <div>
+          {finding}
+          {!example && now && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}
+        </div>
+      </div>
+      <section id="shops">
+        <h2>{region ? `${region.name} 타이어 가게` : "타이어 가게"}</h2>
+        {region ? <RegionShops key={region.slug} region={region} /> : <p>위에서 운전하는 지역을 누르면 가게가 나옵니다.</p>}
+      </section>
+      {!example && <button type="button" className="small erase" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([], "")}>측정값 모두 지우기</button>}
     </>
   );
 }

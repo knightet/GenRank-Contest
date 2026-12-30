@@ -52,18 +52,24 @@ export default function AnswersPage() {
   const changed = changedMinds(weeks);
   return (
     <main>
+      <div className="pair">
       <header>
         <h1>{quiet ? <>{korean(quiet.from)} 주부터<br />AI 답변에서<br />“몇 mm”가 사라졌습니다</> : "AI가 말한 타이어 깊이"}</h1>
         {quiet && <p className="fact">그전 {quiet.before.weeks}주에는 답변 {quiet.before.total}편 중 {quiet.before.depth}편이 홈 깊이나 마모 한계를 말했습니다. 그 뒤 {quiet.quiet.weeks}주에는 {quiet.quiet.total}편 중 <strong>{quiet.quiet.depth}편</strong>입니다.</p>}
+      </header>
+      <div>
         <WeekChart counts={depthByWeek(weeks)} />
         <Source period={period(weeks)} pages={WINTER_PAGES} />
-      </header>
+      </div>
+      </div>
+
+      <div className="pair">
 
       {quiet && (
         <section>
           <h2>측정하는 AI가 바뀐 탓은 아닐까?</h2>
           <p>지금도 측정하는 AI만 골라 다시 세어도 {quiet.sameServices.total}편 중 {quiet.sameServices.depth}편에서 {quiet.quiet.total}편 중 {quiet.quiet.depth}편으로 줄었습니다. 다만 GenRank의 측정 방법도 12월 6일 주에 바뀌어, 왜 사라졌는지는 이 숫자만으로 알 수 없습니다.</p>
-          <h2>대신 무엇을 말했나</h2>
+          <h2 className="next">대신 무엇을 말했나</h2>
           <p>마모를 확인하라고만 하고 기준은 말하지 않은 답변이 {quiet.wearOnly}편 있었습니다.</p>
           <p>같은 기간 “겨울철 주행에 좋은 타이어는?”의 답변 {quiet.winter.total}편 중 {quiet.winter.temperature}편은 <b>기온 7도</b>를, {quiet.winter.pressure}편은 <b>공기압</b>을 말했습니다.</p>
           {saidInstead(weeks, quiet.from, 6).map((s) => (
@@ -85,7 +91,9 @@ export default function AnswersPage() {
           ))}
         </section>
       )}
+      </div>
 
+      <div className="pair">
       <section>
         <h2>AI마다 다른 교체 기준</h2>
         <AiCriteria criteria={replacementCriteria(weeks)} />
@@ -101,6 +109,7 @@ export default function AnswersPage() {
         <TallyTable head="AI 서비스" rows={byService} />
         <Source period={period(weeks)} pages={[...WINTER_PAGES, { label: "타이어 카테고리", href: TIRE_CATEGORY_PAGE }]} />
       </section>
+      </div>
 
       <section>
         <h2>세는 방법</h2>

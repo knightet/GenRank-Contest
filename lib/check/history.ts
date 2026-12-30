@@ -29,10 +29,10 @@ export function shallowest(states: WheelState[]): Reading | null {
 /** 지난번과의 차이를 말로 바꾼다. 0.5mm까지는 측정 오차일 수 있다고 알린다. */
 export function changeText(current: number, previous: number): string {
   const diff = Math.round((previous - current) * 10) / 10;
-  if (diff === 0) return "지난번과 같아요.";
-  if (diff < -0.5) return `지난번보다 ${(-diff).toFixed(1)}mm 깊게 나왔어요. 타이어를 바꾸지 않았다면 다시 재 보세요.`;
-  const change = diff > 0 ? `지난번보다 ${diff.toFixed(1)}mm 줄었어요.` : `지난번보다 ${(-diff).toFixed(1)}mm 깊게 나왔어요.`;
-  return Math.abs(diff) <= 0.5 ? `${change} 측정 오차일 수 있어요.` : change;
+  if (diff === 0) return "지난번과 같습니다.";
+  if (diff < -0.5) return `지난번보다 ${(-diff).toFixed(1)}mm 깊게 나왔습니다. 타이어를 바꾸지 않았다면 다시 재 보세요.`;
+  const change = diff > 0 ? `지난번보다 ${diff.toFixed(1)}mm 줄었습니다.` : `지난번보다 ${(-diff).toFixed(1)}mm 깊게 나왔습니다.`;
+  return Math.abs(diff) <= 0.5 ? `${change} 측정 오차일 수 있습니다.` : change;
 }
 
 export function parseHistory(json: string | null): Reading[] {

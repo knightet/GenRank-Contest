@@ -25,7 +25,7 @@ export function RegionPicker({ selected, onSelect }: { selected?: string; onSele
   return (
     <section className="region-picker">
       <h2>운전하는 지역을 누르세요</h2>
-      <p>그 지역의 눈 예보와 타이어 가게를 보여 드립니다.</p>
+      <p>그 지역의 7일 예보와 타이어 가게를 보여 드립니다.</p>
       <button type="button" className="small" onClick={locate}>현재 위치로 고르기</button>
       {message && <p role="status">{message}</p>}
       <RegionMap selected={selected} onSelect={onSelect} />

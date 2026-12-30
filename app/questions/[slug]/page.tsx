@@ -37,10 +37,17 @@ export default async function QuestionPage({ params }: Props) {
   const criteria = replacementCriteria(weeks);
   return (
     <main>
+      <div className="pair">
+      <header>
       <h1>{text}</h1>
       <p className="fact">이 질문에 AI가 준 답변 {tally.all.total}편 중 홈 깊이나 마모 한계를 말한 답변은 <strong>{tally.all.criteria}편</strong>입니다.</p>
+      </header>
+      <div>
       <WeekChart counts={depthByWeek(weeks)} />
       <Source period={period(weeks)} pages={[{ label: "이 질문의 순위와 답변", href: questionPage(slug) }]} />
+      </div>
+      </div>
+      <div className="pair">
       {criteria.length > 0 && <section><h2>답변이 말한 교체 기준</h2><AiCriteria criteria={criteria} /></section>}
       <section>
         <h2>AI 서비스별</h2>
@@ -50,6 +57,7 @@ export default async function QuestionPage({ params }: Props) {
         </table>
         <p className="dim">GenRank가 공개한 답변을 이 사이트가 센 값입니다. <a href="/answers">세는 방법</a></p>
       </section>
+      </div>
       <a className="button primary wide" href="/">내 타이어 재기</a>
       <a className="button wide" href="/shops">지역별 가게 보기</a>
     </main>

@@ -4,7 +4,7 @@ const LINKS = [
   { href: "/", label: "내 타이어" },
   { href: "/shops", label: "지역 가게" },
   { href: "/answers", label: "AI가 빠뜨린 것" },
-  { href: "/test", label: "시험 도구" },
+  { href: "/example", label: "결과 예시" },
 ];
 
 export function SiteNav() {

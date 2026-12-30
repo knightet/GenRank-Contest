@@ -5,6 +5,7 @@ import { compareDepth, replacementCriteria } from "../lib/tires/criteria";
 import { nearestRegion, REGIONS } from "../lib/regions";
 import { kakaoMapUrl } from "../lib/tires/maps";
 import { changedMinds, depthByWeek, evidence, quietPeriod, saidInstead, WINTER_SLUG } from "../lib/tires/findings";
+import { appMentions, nameSpread } from "../lib/tires/spread";
 import { hasPage, regionShops, shopHistory } from "../lib/tires/shops";
 import { loadStatus, onlyQuestion } from "../lib/tires/store";
 import { tallyAnswers } from "../lib/tires/tally";
@@ -75,6 +76,14 @@ describe("지역 가게", () => {
     expect(shops[1]).toMatchObject({ services: ["가", "나"], answers: 2, mapQuery: "부산 하늘 타이어", brand: "sky-busan" });
     expect(shops[0].mapQuery).toBe("부산 강 타이어");
     expect(shops.map(hasPage)).toEqual([false, true]);
+  });
+  it("한 AI만 말한 이름과 매주 나온 이름을 센다", () => {
+    const shops = regionShops([shopWeek("2026-12-20", [said("가", "하늘 타이어", "강 타이어"), said("나", "하늘타이어")]), shopWeek("2026-12-13", [said("가", "하늘 타이어")])], "부산");
+    expect(shops.find((s) => s.name === "강 타이어")?.weeks).toEqual([false, true]);
+    expect(nameSpread(shops)).toEqual({ names: 2, single: 1, everyWeek: 1, byServices: [1, 1] });
+  });
+  it("AI마다 앱 이름이 나온 답변을 센다", () => {
+    expect(appMentions([shopWeek("2026-12-20", [said("가", "강 타이어"), said("나", "다나와", "네이버 예약")]), shopWeek("2026-12-13", [said("나", "강 타이어")])])).toEqual([{ service: "나", total: 2, apps: 1 }, { service: "가", total: 1, apps: 0 }]);
   });
   it("고른 자리에서 가장 가까운 지역을 찾는다", () => {
     for (const r of REGIONS) expect(nearestRegion(r.lat, r.lon)?.slug).toBe(r.slug);

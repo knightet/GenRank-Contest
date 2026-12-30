@@ -18,7 +18,7 @@ body {
   word-break: keep-all;
 }
 main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
-h1 { font-size: clamp(1.9rem, 8.4vw, 2.5rem); font-weight: 800; line-height: 1.22; letter-spacing: -.03em; margin: 0 0 8px; }
+h1 { font: 400 clamp(2.1rem, 9.4vw, 2.7rem)/1.18 var(--road), "Noto Sans KR", sans-serif; letter-spacing: -.01em; margin: 0 0 10px; }
 h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 8px; }
 p { margin: 0 0 10px; }
 section { margin-top: 32px; }
@@ -65,7 +65,7 @@ button:disabled { opacity: .45; cursor: default; }
 
 .result { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--edge); }
 .depth { font-size: 1.3rem; margin: 0; }
-.depth span { font-size: 3.6rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.depth span { font: 400 4.2rem/1.1 var(--road), sans-serif; }
 form label, .field { display: block; margin: 10px 0; }
 form input, .field input, textarea {
   display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 12px;
@@ -107,7 +107,17 @@ a.button { color: inherit; text-decoration: none; }
 h3 { font-size: 1.05rem; margin: 0 0 4px; }
 h4 { font-size: 1.05rem; margin: 0; }
 .shops { list-style: none; margin: 0; padding: 0; }
-.shops li { padding: 14px 0; border-top: 1px solid var(--edge); }
+.shops li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--edge); }
+.shops p { margin: 0; font-size: .82rem; }
+.shops .row { flex: none; flex-wrap: nowrap; gap: 6px; }
+.shops .button { min-height: 44px; padding: 0 9px; font-size: .8rem; }
+.dots { white-space: nowrap; }
+.dots i { display: inline-block; width: 7px; height: 7px; margin-right: 2px; border-radius: 2px; background: var(--edge); }
+.dots .on { background: var(--paint); }
+.shop-tools { display: flex; align-items: end; gap: 8px; }
+.shop-tools .field { flex: 1; margin: 0; }
+.shop-tools button { flex: none; padding: 0 12px; font-size: .88rem; }
+.shop-tools [aria-pressed="true"] { background: var(--paint); border-color: var(--paint); color: #17191b; }
 
 .first { margin-top: 14px; }
 .car { display: grid; grid-template-columns: 1fr 84px 1fr; gap: 10px; }
@@ -116,7 +126,7 @@ h4 { font-size: 1.05rem; margin: 0; }
 .car-glass { fill: var(--asphalt); }
 .car button { flex-direction: column; gap: 4px; min-height: 116px; padding: 10px 8px; font-weight: 400; line-height: 1.3; }
 .car button:nth-of-type(2n) { grid-column: 3; }
-.car strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.car strong { font: 400 1.8rem/1 var(--road), sans-serif; }
 .car [aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
 .car :focus-visible { outline: 3px solid #8ec5ff; outline-offset: 2px; }
 .car [class^="grade-"]:not(.grade-name) { border-color: var(--grade); }
@@ -162,7 +172,8 @@ cite { display: block; margin-top: 2px; color: var(--dim); font-size: .82rem; fo
 .grade-soon { --grade: #ffa24d; }
 .grade-now { --grade: #ff8a7a; }
 .grade-name { color: var(--grade); font-weight: 700; }
-.verdict-box h2 { font-size: 1.8rem; margin: 0 0 4px; }
+.verdict-box h2 { font: 400 2.2rem/1.2 var(--road), sans-serif; margin: 0 0 6px; }
+.verdict-box h2 .grade-name { font-weight: 400; }
 .verdict-box ul { margin: 0 0 10px; padding-left: 1.2em; }
 .verdict-box ul:empty { display: none; }
 
@@ -181,7 +192,7 @@ a.button.primary { color: #17191b; }
 .try-view { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 12px; }
 .try-view svg { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--asphalt); }
 .try-view p { margin: 0 0 4px; line-height: 1.3; }
-.try-view strong { font-size: 3.3rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.try-view strong { font: 400 3.9rem/1 var(--road), sans-serif; letter-spacing: -.02em; }
 .try-tire { fill: #3b4045; stroke: var(--grade); stroke-width: 2.5; }
 .try-back { fill: #e0a83c; }
 .try-front { fill: #e9eff2; }
@@ -202,9 +213,43 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 #measure, #shops { scroll-margin-top: 12px; }
 
 .region-map { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 14px 0; padding: 0; }
-.region-map button, .region-map a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--rubber); color: var(--ink); font-size: .84rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; }
+.region-map button, .region-map a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--rubber); color: var(--ink); font-size: .84rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; flex-direction: column; line-height: 1.15; }
+.region-map small { color: inherit; font-size: .72rem; font-weight: 700; }
+.region-map .snowy { background: #dfeaf2; border-color: #dfeaf2; color: #17191b; }
+.region-map { margin: 8px 0; }
+.snow-note { margin: 14px 0 0; }
+.snow-note i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; background: #dfeaf2; vertical-align: -2px; }
 .region-map [aria-pressed="true"], .region-map [aria-current] { background: var(--paint); border-color: var(--paint); color: #17191b; }
 .region-picker { margin-top: 24px; }
 .weather-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .weather-head h2 { margin: 0; }
 .weather-head button { flex: none; }
+
+.spread { list-style: none; margin: 12px 0; padding: 0; }
+.spread li { display: grid; grid-template-columns: 58px 1fr 48px; align-items: center; gap: 8px; padding: 3px 0; font-size: .9rem; }
+.spread.wide-label li { grid-template-columns: 150px 1fr 40px; }
+.spread i { display: block; min-width: 2px; height: 18px; border-radius: 0 4px 4px 0; background: var(--edge); }
+.spread li:first-child i { background: var(--paint); }
+.spread b { text-align: right; font-variant-numeric: tabular-nums; }
+.next { margin-top: 28px; }
+.wide-only { display: none; }
+
+/* 넓은 화면에서는 이어지는 두 덩어리를 나란히 놓는다. */
+@media (min-width: 960px) {
+  main, nav { max-width: 1112px; }
+  main { padding-top: 36px; }
+  h1 { font-size: 3.4rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start; }
+  .pair + .pair, .pair + section { margin-top: 64px; }
+  .pair > *, .pair > div > :first-child { margin-top: 0; }
+  .hero { align-items: center; }
+  .hero h1 { font-size: 4.6rem; }
+  .lead { max-width: 24em; font-size: 1.2rem; }
+  .data-notice { max-width: 1080px; }
+  .region-map button, .region-map a { min-height: 50px; font-size: .95rem; }
+  .shops { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+  .shop-tools { max-width: 524px; }
+  main > .wide { display: flex; max-width: 524px; }
+  .pair + .wide { margin-top: 40px; }
+  .wide-only { display: block; }
+}

@@ -60,9 +60,9 @@ describe("측정 기록", () => {
     expect(parseHistory('[{"wheel":"앞 왼쪽","mm":3,"date":"2026-13-01"},{"wheel":"지붕","mm":3,"date":"2026-12-01"}]')).toEqual([]);
   });
   it("차이를 말로 바꾸고, 작은 차이는 오차일 수 있다고 알린다", () => {
-    expect(changeText(3.6, 4)).toBe("지난번보다 0.4mm 줄었어요. 측정 오차일 수 있어요.");
-    expect(changeText(3, 4)).toBe("지난번보다 1.0mm 줄었어요.");
-    expect(changeText(4, 4)).toBe("지난번과 같아요.");
+    expect(changeText(3.6, 4)).toBe("지난번보다 0.4mm 줄었습니다. 측정 오차일 수 있습니다.");
+    expect(changeText(3, 4)).toBe("지난번보다 1.0mm 줄었습니다.");
+    expect(changeText(4, 4)).toBe("지난번과 같습니다.");
     expect(changeText(7, 3)).toContain("다시 재 보세요");
   });
 });
@@ -85,7 +85,7 @@ describe("3mm가 되는 날", () => {
   it("한 번만 쟀으면 알 수 없다", () => expect(wearForecast(wheelStates([{ wheel: "뒤 왼쪽", mm: 4, date: "2026-12-30" }]))).toBeNull());
 });
 
-describe("대전 예보", () => {
+describe("지역 예보", () => {
   const body = (min: unknown[], snow: unknown[]) => ({ daily: { time: ["2026-12-30", "2026-12-31"], temperature_2m_min: min, snowfall_sum: snow } });
   it("눈 오는 첫날과 가장 추운 날을 고른다", () => {
     expect(outlook(parseForecast(body([-3, -9], [0.1, 1.5]))!)).toEqual({ light: true, snow: { date: "2026-12-31", min: -9, snow: 1.5 }, coldest: { date: "2026-12-31", min: -9, snow: 1.5 }, allCold: true });

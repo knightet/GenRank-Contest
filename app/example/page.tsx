@@ -23,8 +23,8 @@ export default function ExamplePage() {
   const source = weeks.length > 0 && <Source period={period(weeks)} pages={WINTER_PAGES} />;
   return (
     <main>
-      <h1>재고 나면<br />이렇게 나옵니다</h1>
       <CheckFlow
+        intro={<h1>재고 나면<br />이렇게 나옵니다</h1>}
         example={EXAMPLE.flatMap(({ date, mm }) => WHEELS.map((wheel, i) => ({ wheel, mm: mm[i], date })))}
         criteria={replacementCriteria(weeks)}
         source={source}

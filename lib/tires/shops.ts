@@ -6,6 +6,8 @@ export type Shop = {
   /** 이 이름을 부른 AI 서비스 (가나다순) */
   services: string[];
   answers: number;
+  /** 최근 측정 주마다 이름이 나왔나 (오래된 주부터) */
+  weeks: boolean[];
   mapQuery: string;
   /** GenRank.com 브랜드 페이지의 slug */
   brand: string | null;
@@ -13,6 +15,8 @@ export type Shop = {
 
 const compact = (s: string) => s.replace(/\s+/g, "").toLowerCase();
 const EXCLUDED = new Set([...notShops.apps, ...notShops.chainsWithoutBranch].map(compact));
+const APPS = new Set(notShops.apps.map(compact));
+export const isApp = (name: string) => APPS.has(compact(name));
 const byName = new Intl.Collator("ko").compare;
 
 /** 괄호 안 설명은 지도 검색을 방해해서 뺀다. 다른 지역의 같은 이름이 나오지 않게 지역을 붙인다. */
@@ -35,20 +39,22 @@ export const hasPage = (s: Shop): s is Shop & { brand: string } => s.brand !== n
  * GenRank 순위로 오해하지 않도록 이름순으로만 늘어놓는다.
  */
 export function regionShops(weeks: ShopWeek[], region: string): Shop[] {
-  const found = new Map<string, { name: string; services: Set<string>; answers: number; brand: string | null }>();
-  for (const { answers, brands } of weeks) {
+  const found = new Map<string, { name: string; services: Set<string>; answers: number; weeks: Set<string>; brand: string | null }>();
+  for (const { week, answers, brands } of weeks) {
     for (const a of answers) {
       const unique = new Map(a.names.map((n) => [compact(n), n]));
       for (const [key, name] of unique) {
         if (EXCLUDED.has(key)) continue;
-        const shop = found.get(key) ?? { name, services: new Set<string>(), answers: 0, brand: brands[name] ?? null };
+        const shop = found.get(key) ?? { name, services: new Set<string>(), answers: 0, weeks: new Set<string>(), brand: brands[name] ?? null };
         shop.services.add(a.service);
+        shop.weeks.add(week);
         shop.answers++;
         found.set(key, shop);
       }
     }
   }
+  const dates = weeks.map((w) => w.week).sort();
   return [...found.values()]
-    .map((s) => ({ name: s.name, services: [...s.services].sort(byName), answers: s.answers, mapQuery: mapQuery(s.name, region), brand: s.brand }))
+    .map((s) => ({ name: s.name, services: [...s.services].sort(byName), answers: s.answers, weeks: dates.map((d) => s.weeks.has(d)), mapQuery: mapQuery(s.name, region), brand: s.brand }))
     .sort((a, b) => byName(a.name, b.name));
 }

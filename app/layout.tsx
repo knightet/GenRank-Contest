@@ -5,7 +5,11 @@ import { SiteNav } from "./_components/SiteNav";
 import { today } from "@/lib/check/dates";
 import { SITE_URL } from "@/lib/site";
 import { loadStatus, loadWeeks } from "@/lib/tires/store";
+import { Black_Han_Sans } from "next/font/google";
 import "./globals.css";
+
+/** 도로 바닥 글씨처럼 굵은 글꼴. 큰 제목과 mm 숫자에만 쓴다. */
+const road = Black_Han_Sans({ weight: "400", variable: "--road", preload: false, display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const status = loadStatus();
   const failure = status && !status.ok ? { date: today(new Date(status.checkedAt)), reason: status.reason } : null;
   return (
-    <html lang="ko">
+    <html lang="ko" className={road.variable}>
       <body>
         <SiteNav />
         <DataNotice latest={loadWeeks()[0]?.week ?? null} failure={failure} />

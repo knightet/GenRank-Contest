@@ -40,7 +40,7 @@ export function RegionShops({ region }: { region: Region }) {
     <>
       <p>AI에게 {region.name} 타이어 가게를 물었을 때 이름이 나온 곳입니다. 가기 전에 지도에서 영업시간을 확인하세요.</p>
       <Source period={list.period} pages={regionPages(region)} />
-      <ShopFinder shops={list.shops} region={region.slug} />
+      <ShopFinder shops={list.shops} region={region.slug} limit={6} />
     </>
   );
 }
