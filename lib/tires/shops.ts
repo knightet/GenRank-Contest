@@ -25,13 +25,22 @@ function mapQuery(name: string): string {
   return plain.includes("대전") ? plain : `대전 ${plain}`;
 }
 
+/** 측정 주마다 이 가게를 부른 AI (최신 주부터) */
+export function shopWeeks(weeks: WeekFile[], name: string): { week: string; services: string[] }[] {
+  const key = compact(name);
+  return weeks.map((w) => {
+    const answers = w.questions.find((q) => q.slug === DAEJEON_SLUG)?.answers ?? [];
+    return { week: w.week, services: answers.filter((a) => a.names.some((n) => compact(n) === key)).map((a) => a.service) };
+  });
+}
+
 /**
  * 대전 질문의 답변에 나온 가게를 모은다. 띄어쓰기만 다른 이름은 한 곳으로 본다.
  * GenRank 순위로 오해하지 않도록 이름순으로만 늘어놓는다.
  */
 export function daejeonShops(weeks: WeekFile[]): Shop[] {
   const found = new Map<string, { name: string; services: Set<string>; answers: number; brand: string | null }>();
-  for (const w of weeks.slice(0, SHOP_WEEKS)) {
+  for (const w of weeks) {
     const question = w.questions.find((q) => q.slug === DAEJEON_SLUG);
     for (const a of question?.answers ?? []) {
       const unique = new Map(a.names.map((n) => [compact(n), n]));

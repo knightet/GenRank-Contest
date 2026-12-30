@@ -24,7 +24,7 @@ function TallyTable({ head, rows }: { head: string; rows: Row[] }) {
       <tbody>
         {rows.map(({ name, href, tally }) => (
           <tr key={name}>
-            <td>{href ? <a href={href} target="_blank" rel="noreferrer">{name}</a> : name}</td>
+            <td>{href ? <a href={href}>{name}</a> : name}</td>
             <td>{tally.total}</td><td>{tally.criteria}</td><td>{tally.method}</td>
           </tr>
         ))}
@@ -92,7 +92,7 @@ export default function AnswersPage() {
       <section>
         <h2>질문별, AI 서비스별</h2>
         <p>답변 {all.total}편 중 동전이나 게이지로 재는 방법을 말한 답변은 {all.method}편입니다.</p>
-        <TallyTable head="질문" rows={byQuestion.map((r) => ({ ...r, href: questionPage(slugs.get(r.name)!) }))} />
+        <TallyTable head="질문" rows={byQuestion.map((r) => ({ ...r, href: `/questions/${slugs.get(r.name)}` }))} />
         <br />
         <TallyTable head="AI 서비스" rows={byService} />
         <Source period={period(weeks)} pages={[...ALL_PAGES, { label: "타이어 카테고리", href: TIRE_CATEGORY_PAGE }]} />

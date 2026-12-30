@@ -16,6 +16,20 @@ export function loadWeeks(dir = weeksDir()): WeekFile[] {
     .map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as WeekFile);
 }
 
+/** 한 질문만 남긴다. 그 질문이 없는 주는 뺀다. */
+export function onlyQuestion(weeks: WeekFile[], slug: string): WeekFile[] {
+  return weeks.map((w) => ({ ...w, questions: w.questions.filter((q) => q.slug === slug) })).filter((w) => w.questions.length > 0);
+}
+
+/** 지난 수집의 결과. scripts/collect.ts가 적는다. */
+export type CollectStatus = { checkedAt: string; ok: boolean; reason: string };
+
+export const statusFile = () => path.join(weeksDir(), "..", "status.json");
+
+export function loadStatus(file = statusFile()): CollectStatus | null {
+  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as CollectStatus) : null;
+}
+
 export function period(weeks: WeekFile[]): string {
   const last = weeks[0].week;
   const first = weeks[weeks.length - 1].week;

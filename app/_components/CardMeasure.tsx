@@ -20,12 +20,15 @@ export function CardMeasure({ children, afterPractice }: { children: (depthMm: n
   const [mode, setMode] = useState<MarkMode>("corners");
   const [marks, setMarks] = useState(NO_MARKS);
   const [message, setMessage] = useState("");
+  const [opening, setOpening] = useState(false);
   const request = useRef(0);
 
   useEffect(() => () => void (photo && URL.revokeObjectURL(photo.url)), [photo]);
 
   async function open(blob: Blob, isPractice: boolean) {
     const id = ++request.current;
+    setOpening(true);
+    setMessage("");
     const url = URL.createObjectURL(blob);
     const img = new Image();
     img.src = url;
@@ -33,10 +36,13 @@ export function CardMeasure({ children, afterPractice }: { children: (depthMm: n
       await img.decode();
     } catch {
       URL.revokeObjectURL(url);
-      if (id === request.current) setMessage("이 사진을 열 수 없습니다. JPG나 PNG 사진으로 다시 올려 주세요.");
+      if (id !== request.current) return;
+      setOpening(false);
+      setMessage("이 사진을 열 수 없습니다. JPG나 PNG 사진으로 다시 올려 주세요.");
       return;
     }
     if (id !== request.current) return URL.revokeObjectURL(url);
+    setOpening(false);
     setPhoto({ url, width: img.naturalWidth, height: img.naturalHeight });
     setPractice(isPractice);
     setMode("corners");
@@ -88,6 +94,7 @@ export function CardMeasure({ children, afterPractice }: { children: (depthMm: n
         </label>
         {!photo && <button type="button" onClick={startPractice}>그림으로 연습</button>}
       </div>
+      {opening && <p role="status">사진을 여는 중입니다. 큰 사진은 몇 초 걸립니다.</p>}
       {message && <p className="warn" role="alert">{message}</p>}
 
       {photo && (

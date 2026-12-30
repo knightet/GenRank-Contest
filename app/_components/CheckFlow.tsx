@@ -4,15 +4,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { daysUntil, korean, nextCheck, parseDate, today } from "@/lib/check/dates";
 import { gradeOf, needsGauge } from "@/lib/check/grade";
 import { addReading, changeText, parseHistory, shallowest, WHEELS, wheelStates, type Reading, type Wheel } from "@/lib/check/history";
+import { shopMemo } from "@/lib/check/memo";
 import type { Criterion } from "@/lib/tires/criteria";
 import { AiCriteria } from "./AiCriteria";
 import { CardMeasure } from "./CardMeasure";
 import { CarView } from "./CarView";
+import { NextSteps } from "./NextSteps";
 
 const HISTORY_KEY = "tire-checks-v1";
 const NEXT_KEY = "tire-next-v1";
-/** 재기 전에 결과 화면을 미리 보는 값. 실제로 잰 값이 아니다. */
-const EXAMPLE_MM = [4.6, 4.4, 2.6, 3.1];
 
 function NextCheck({ date, now, onChange }: { date: string; now: string; onChange: (date: string) => void }) {
   const valid = parseDate(date) !== null && date >= now;
@@ -34,17 +34,19 @@ function NextCheck({ date, now, onChange }: { date: string; now: string; onChang
 }
 
 type Props = {
+  /** 처음부터 예시 값으로 결과를 보여 줄 때. 저장하지 않는다. */
+  example?: Reading[];
   criteria: Criterion[];
   /** 서버에서 그린 카드 꽂는 법, GenRank 출처, 새로 찾은 사실, 대전 가게 */
-  howTo: ReactNode;
+  howTo?: ReactNode;
   source: ReactNode;
   finding: ReactNode;
   shops: ReactNode;
 };
 
-export function CheckFlow({ criteria, howTo, source, finding, shops }: Props) {
+export function CheckFlow({ example: given, criteria, howTo, source, finding, shops }: Props) {
   const [saved, setSaved] = useState<Reading[]>([]);
-  const [example, setExample] = useState<Reading[] | null>(null);
+  const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
   const [now, setNow] = useState("");
   const [wheel, setWheel] = useState<Wheel>(WHEELS[0]);
@@ -100,8 +102,8 @@ export function CheckFlow({ criteria, howTo, source, finding, shops }: Props) {
   const worst = shallowest(states);
   const grade = worst && gradeOf(worst.mm);
   const left = states.filter((s) => !s.current).length;
-  const suggested = worst && grade ? nextCheck(worst.date, grade.id) : "";
-  const planned = next || suggested;
+  const suggested = worst && grade ? nextCheck(example && now ? now : worst.date, grade.id) : "";
+  const planned = (!example && next) || suggested;
   const days = worst && now && parseDate(planned) ? daysUntil(now, planned) : null;
 
   return (
@@ -110,7 +112,7 @@ export function CheckFlow({ criteria, howTo, source, finding, shops }: Props) {
         {example && (
           <div className="notice">
             <b>예시 화면입니다.</b> 실제로 잰 값이 아니며 저장하지 않습니다.
-            <button type="button" className="small" onClick={() => preview(null)}>예시 닫고 내 타이어 재기</button>
+            {given ? <a className="button small" href="/">내 타이어 재기</a> : <button type="button" className="small" onClick={() => preview(null)}>예시 닫고 내 타이어 재기</button>}
           </div>
         )}
         {!example && worst && days !== null && (
@@ -132,6 +134,8 @@ export function CheckFlow({ criteria, howTo, source, finding, shops }: Props) {
         </section>
       )}
 
+      {worst && grade && <NextSteps grade={grade.id} memo={shopMemo(states)} date={now && planned >= now ? planned : ""} />}
+
       {!example && (
         <section aria-label="측정">
           <h2>{wheel} 바퀴 재기</h2>
@@ -142,29 +146,26 @@ export function CheckFlow({ criteria, howTo, source, finding, shops }: Props) {
             {(mm) => <button type="button" className="primary wide" onClick={() => save(mm)}>{wheel}에 저장</button>}
           </CardMeasure>
           {!worst && (
-            <button type="button" className="link" onClick={() => preview(WHEELS.map((w, i) => ({ wheel: w, mm: EXAMPLE_MM[i], date: today() })))}>재기 전에 결과 예시 보기</button>
+            <p className="after"><a href="/example">재기 전에 결과 예시 보기</a></p>
           )}
           {howTo}
         </section>
       )}
 
-      {worst && criteria.length > 0 && (
+      {criteria.length > 0 && (
         <section>
-          <h2>AI가 말한 기준과 비교</h2>
-          <AiCriteria criteria={criteria} depth={worst.mm} />
+          <h2>{worst ? "AI가 말한 기준과 비교" : "AI마다 교체 기준이 다릅니다"}</h2>
+          {!worst && <p>같은 타이어도 어느 AI에게 묻느냐에 따라 답이 달라집니다. 재고 나면 기준마다 내 타이어를 대 봅니다.</p>}
+          <AiCriteria criteria={criteria} depth={worst?.mm} />
           {source}
         </section>
       )}
 
       {finding}
 
-      {worst && now && (
-        <>
-          {!example && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}
-          {shops}
-          {!example && <button type="button" className="small" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([], "")}>측정값 모두 지우기</button>}
-        </>
-      )}
+      {!example && worst && now && <NextCheck date={next || (suggested < now ? now : suggested)} now={now} onChange={(date) => store(saved, date)} />}
+      {worst ? shops : <a className="button wide" href="/shops">AI가 말한 대전 가게 보기</a>}
+      {!example && worst && <button type="button" className="small erase" onClick={() => confirm("이 휴대폰에 저장한 측정값을 모두 지울까요?") && store([], "")}>측정값 모두 지우기</button>}
     </>
   );
 }

@@ -5,7 +5,8 @@ import { compareDepth, replacementCriteria } from "../lib/tires/criteria";
 import { DAEJEON_SLUG } from "../lib/tires/questions";
 import { kakaoMapUrl } from "../lib/tires/maps";
 import { changedMinds, depthByWeek, evidence, quietPeriod, WINTER_SLUG } from "../lib/tires/findings";
-import { daejeonShops } from "../lib/tires/shops";
+import { daejeonShops, SHOP_WEEKS, shopWeeks } from "../lib/tires/shops";
+import { loadStatus, onlyQuestion } from "../lib/tires/store";
 import { tallyAnswers } from "../lib/tires/tally";
 import type { AnswerRecord, WeekFile } from "../lib/tires/types";
 
@@ -74,10 +75,11 @@ describe("daejeonShops", () => {
     expect(shops[1]).toMatchObject({ services: ["가", "나"], answers: 2, mapQuery: "대전 하늘 타이어" });
     expect(shops[0].mapQuery).toBe("대전 강 타이어");
   });
-  it("최근 4주만 본다", () => {
+  it("받은 주 안에서만 찾는다", () => {
     const old = week("2026-11-22", [answer("가", ["옛 가게"])]);
-    const empty = ["2026-12-20", "2026-12-13", "2026-12-06", "2026-11-29"].map((d) => week(d, []));
-    expect(daejeonShops([...empty, old])).toEqual([]);
+    const recent = ["2026-12-20", "2026-12-13", "2026-12-06", "2026-11-29"].map((d) => week(d, []));
+    expect(daejeonShops([...recent, old]).map((s) => s.name)).toEqual(["옛 가게"]);
+    expect(daejeonShops([...recent, old].slice(0, SHOP_WEEKS))).toEqual([]);
   });
   it("지도 주소에 넣을 글자를 바꿔 쓴다", () => {
     expect(kakaoMapUrl("대전 A/B")).toBe("https://map.kakao.com/link/search/%EB%8C%80%EC%A0%84%20A%2FB");
@@ -94,6 +96,16 @@ it("서비스별 합이 전체와 같다", () => {
 it("앱과 지점 없는 체인 이름은 빼고, 지점은 남긴다. 지도 검색어에서 괄호 설명을 뺀다", () => {
   const shops = daejeonShops([week("2026-12-20", [answer("가", ["마이클", "티스테이션", "티스테이션 노은점", "올마이티 대전점 (대덕구 목상동)"])])]);
   expect(shops.map((s) => s.mapQuery)).toEqual(["올마이티 대전점", "대전 티스테이션 노은점"]);
+});
+
+it("가게마다 어느 주에 어느 AI가 불렀는지 센다", () => {
+  const weeks = [week("2026-12-20", [answer("가", ["하늘 타이어"])]), week("2026-12-13", [answer("가", ["강 타이어"]), answer("나", ["하늘타이어"])]), week("2026-12-06", [])];
+  expect(shopWeeks(weeks, "하늘 타이어")).toEqual([{ week: "2026-12-20", services: ["가"] }, { week: "2026-12-13", services: ["나"] }, { week: "2026-12-06", services: [] }]);
+});
+
+it("없는 질문과 없는 수집 기록은 빈 값으로 돌려준다", () => {
+  expect(onlyQuestion([week("2026-12-20", [answer("가", [])])], "없는-질문")).toEqual([]);
+  expect(loadStatus("없는/status.json")).toBeNull();
 });
 
 describe("교체 기준 비교", () => {

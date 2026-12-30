@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { DataNotice } from "./_components/DataNotice";
 import { SiteNav } from "./_components/SiteNav";
+import { today } from "@/lib/check/dates";
 import { SITE_URL } from "@/lib/site";
+import { loadStatus, loadWeeks } from "@/lib/tires/store";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,10 +18,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#17191b" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const status = loadStatus();
+  const failure = status && !status.ok ? { date: today(new Date(status.checkedAt)), reason: status.reason } : null;
   return (
     <html lang="ko">
       <body>
         <SiteNav />
+        <DataNotice latest={loadWeeks()[0]?.week ?? null} failure={failure} />
         {children}
       </body>
     </html>

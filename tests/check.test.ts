@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GET } from "../app/calendar/route";
 import { addMonth, daysUntil, nextCheck, parseDate } from "../lib/check/dates";
 import { gradeOf, needsGauge } from "../lib/check/grade";
+import { shopMemo } from "../lib/check/memo";
 import { addReading, changeText, parseHistory, shallowest, wheelStates, type Reading } from "../lib/check/history";
 
 const r = (wheel: Reading["wheel"], mm: number, date: string): Reading => ({ wheel, mm, date });
@@ -67,4 +68,10 @@ describe("측정 기록", () => {
 it("다음 점검까지 남은 날을 센다", () => {
   expect(daysUntil("2026-12-30", "2027-01-13")).toBe(14);
   expect(daysUntil("2027-01-02", "2027-01-01")).toBe(-1);
+});
+
+it("가게에 보낼 글에는 잰 바퀴만 적는다", () => {
+  const memo = shopMemo(wheelStates([{ wheel: "뒤 왼쪽", mm: 2.6, date: "2026-12-30" }]));
+  expect(memo).toContain("뒤 왼쪽 2.6mm");
+  expect(memo).not.toContain("앞 왼쪽");
 });

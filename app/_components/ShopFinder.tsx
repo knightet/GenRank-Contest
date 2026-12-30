@@ -5,6 +5,15 @@ import { brandPage } from "@/lib/genrank/pages";
 import { kakaoMapUrl, naverMapUrl } from "@/lib/tires/maps";
 import type { Shop } from "@/lib/tires/shops";
 
+export function MapLinks({ shop }: { shop: Shop }) {
+  return (
+    <div className="row">
+      <a className="button" href={kakaoMapUrl(shop.mapQuery)} target="_blank" rel="noreferrer" aria-label={`${shop.name} 카카오맵에서 찾기`}>카카오맵</a>
+      <a className="button" href={naverMapUrl(shop.mapQuery)} target="_blank" rel="noreferrer" aria-label={`${shop.name} 네이버지도에서 찾기`}>네이버지도</a>
+    </div>
+  );
+}
+
 function ShopList({ title, note, shops }: { title: string; note: string; shops: Shop[] }) {
   if (shops.length === 0) return null;
   return (
@@ -14,12 +23,9 @@ function ShopList({ title, note, shops }: { title: string; note: string; shops: 
       <ul className="shops">
         {shops.map((s) => (
           <li key={s.name}>
-            <h4>{s.name}</h4>
+            <h4>{s.brand ? <a href={`/shops/${encodeURIComponent(s.brand)}`}>{s.name}</a> : s.name}</h4>
             <p className="dim">{s.services.join(", ")} · 답변 {s.answers}편{s.brand && <> · <a href={brandPage(s.brand)} target="_blank" rel="noreferrer" aria-label={`${s.name} GenRank.com 페이지`}>GenRank.com</a></>}</p>
-            <div className="row">
-              <a className="button" href={kakaoMapUrl(s.mapQuery)} target="_blank" rel="noreferrer" aria-label={`${s.name} 카카오맵에서 찾기`}>카카오맵</a>
-              <a className="button" href={naverMapUrl(s.mapQuery)} target="_blank" rel="noreferrer" aria-label={`${s.name} 네이버지도에서 찾기`}>네이버지도</a>
-            </div>
+            <MapLinks shop={s} />
           </li>
         ))}
       </ul>

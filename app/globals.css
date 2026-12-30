@@ -124,11 +124,22 @@ h4 { font-size: 1.05rem; margin: 0; }
 .tread-rubber { fill: #3b4045; stroke: var(--grade, var(--edge)); stroke-width: 2; stroke-linejoin: round; }
 .notice, .due { padding: 10px 14px; border-radius: 8px; background: var(--rubber); }
 .notice { margin-bottom: 12px; }
-.notice button { display: flex; margin-top: 8px; }
+.notice button, .notice .button { display: flex; width: fit-content; margin-top: 8px; }
 .due b { color: var(--paint); font-size: 1.15rem; margin-right: 6px; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .choices .primary { grid-column: 1 / 3; min-height: 56px; font-size: 1.1rem; }
-.link { padding: 0; border: 0; background: none; color: var(--paint); text-decoration: underline; font-weight: 400; }
+.after { margin: 14px 0; }
+.steps ol { list-style: none; margin: 0; padding: 0; }
+.steps .wide { margin-top: 8px; min-height: 56px; }
+.steps details { margin-top: 12px; }
+.steps summary { min-height: 44px; padding: 9px 0; cursor: pointer; }
+.steps pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 8px; background: var(--rubber); font: inherit; white-space: pre-wrap; user-select: text; }
+.erase { margin-top: 24px; }
+.data-notice { max-width: 608px; margin: 6px auto 0; padding: 10px 14px; border-radius: 8px; background: #3a2f12; font-size: .9rem; }
+@media (max-width: 640px) { .data-notice { margin-inline: 16px; } }
+.names td:last-child { text-align: left; white-space: normal; }
+.names th:last-child { text-align: left; }
+.names td:first-child { white-space: nowrap; }
 
 .weeks { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; gap: 6px; height: 158px; margin: 12px 0 14px; padding: 0; }
 .weeks li { position: relative; display: flex; flex-direction: column; align-items: center; padding-bottom: 26px; }
@@ -140,7 +151,7 @@ h4 { font-size: 1.05rem; margin: 0; }
 .weeks .when { position: absolute; bottom: 0; left: 0; color: var(--dim); font-size: .78rem; white-space: nowrap; }
 
 .with-quote td { padding-bottom: 0; border-bottom: 0; }
-blockquote { margin: 8px 0 4px; padding-left: 12px; border-left: 3px solid var(--edge); font-size: .95rem; line-height: 1.55; }
+blockquote { margin: 4px 0; font-size: .95rem; line-height: 1.55; }
 cite { display: block; margin-top: 2px; color: var(--dim); font-size: .82rem; font-style: normal; }
 .changed { margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--rubber); }
 .changed > div { display: grid; grid-template-columns: 82px 1fr; gap: 10px; margin-top: 10px; }
@@ -163,3 +174,5 @@ cite { display: block; margin-top: 2px; color: var(--dim); font-size: .82rem; fo
 td { vertical-align: top; }
 .scale .end { color: var(--dim); font-size: .8rem; }
 .replace { color: #ffa24d; }
+
+a.button.primary { color: #17191b; }
