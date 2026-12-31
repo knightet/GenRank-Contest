@@ -228,8 +228,8 @@ export function CheckFlow({ intro, updates, week, weekList = [], shopShift, exam
   );
   const comparison = criteria.length > 0 && (
         <section id="compare">
-          <h2>{worst ? "AI가 말한 기준과 비교" : "AI마다 교체 기준이 다릅니다"}</h2>
-          {!worst && <p>같은 타이어도 어느 AI에게 묻느냐에 따라 답이 달라집니다. 재고 나면 기준마다 내 타이어를 대 봅니다.</p>}
+          <h2>{worst ? "내 타이어를 교체 기준 눈금에 대 보기" : "몇 mm에 바꿔야 하나"}</h2>
+          {!worst && <p>AI 답변에 나온 교체 기준을 mm 눈금 위에 놓았습니다. 재고 나면 내 타이어가 이 눈금의 어디인지 표시합니다.</p>}
           <AiCriteria criteria={criteria} depth={worst?.mm} />
           {source}
         </section>

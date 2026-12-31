@@ -17,7 +17,7 @@ export function WeekLine({ weeks }: { weeks: WeekFile[] }) {
   return (
     <p className="dim updates">
       <SinceVisit weeks={weeks.map((w) => w.week)} />
-      눈 예보는 3시간마다, AI 답변은 매주 월요일에 새로 받습니다. 지금은 {korean(change.week)} 주까지입니다. <a href="#week">이번 주에 달라진 것</a>
+      AI 답변은 매주 월요일에 새로 받습니다. 지금은 {korean(change.week)} 주까지입니다. <a href="#week">이번 주에 달라진 것</a>
     </p>
   );
 }

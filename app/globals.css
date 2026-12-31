@@ -224,6 +224,8 @@ h3 { margin: 18px 0 4px; font-size: 1.05rem; }
 #cold .pair { margin-top: 0; }
 #cold summary { min-height: 44px; padding: 9px 0; cursor: pointer; }
 .snow-soon { margin: 12px 0 0; }
+.hook { margin: 8px 0 0; }
+.hook b { color: var(--paint); }
 .updates { margin: 6px 0 0; font-size: .85rem; }
 .updates .since { display: block; color: var(--paint); font-size: 1rem; }
 .pattern { margin-top: 12px; padding: 14px; border: 1px solid var(--edge); border-radius: 8px; }

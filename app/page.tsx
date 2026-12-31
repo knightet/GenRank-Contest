@@ -10,6 +10,7 @@ import { replacementCriteria } from "@/lib/tires/criteria";
 import { weeksNow } from "@/lib/genrank/live";
 import { shopChangeTotal, shopShiftByRegion } from "@/lib/tires/list";
 import { loadStatus, period } from "@/lib/tires/store";
+import { tallyAnswers } from "@/lib/tires/tally";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -19,12 +20,13 @@ export const revalidate = 10800;
 export default async function Page() {
   const { weeks, live } = await weeksNow();
   const status = loadStatus();
+  const { all } = tallyAnswers(weeks);
   const source = weeks.length > 0 && <Source period={period(weeks)} pages={WINTER_PAGES} />;
   return (
     <main>
       <CheckFlow
         snow={await snowByRegion()}
-        intro={<header><h1>내 타이어,<br />바꿀 때가 됐을까?</h1><p className="lead">카드 두 장으로 네 바퀴의 홈 깊이를 재고, 바꿀 때면 가까운 가게를 찾습니다.</p></header>}
+        intro={<header><h1>내 타이어,<br />바꿀 때가 됐을까?</h1><p className="lead">카드 두 장으로 네 바퀴의 홈 깊이를 재고, 바꿀 때면 가까운 가게를 찾습니다.</p>{all.total > 0 && all.method === 0 && <p className="hook">AI 답변 <b>{all.total}편</b> 중 홈 깊이 재는 법을 말한 답은 <b>0편</b>이라, 카드로 재게 했습니다. <a href="/answers">근거 보기</a></p>}</header>}
         updates={<WeekLine weeks={weeks} />}
         weekList={weeks.map((w) => w.week)} shopShift={shopShiftByRegion()}
         week={<ThisWeek weeks={weeks} checked={status?.ok ? today(new Date(status.checkedAt)) : null} live={live} shops={shopChangeTotal()} source={source} />}

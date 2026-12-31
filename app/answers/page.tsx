@@ -102,7 +102,7 @@ export default async function AnswersPage() {
 
       <div className="pair">
       <section>
-        <h2>AI마다 다른 교체 기준</h2>
+        <h2>답변에 나온 교체 기준</h2>
         <AiCriteria criteria={replacementCriteria(weeks)} />
         <Source period={period(weeks)} pages={WINTER_PAGES} />
         <a className="button primary wide" href="/">내 타이어와 비교하기</a>
