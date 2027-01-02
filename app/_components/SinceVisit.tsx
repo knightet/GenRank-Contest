@@ -10,8 +10,8 @@ export function SinceVisit({ weeks }: { weeks: string[] }) {
   if (!last) return null;
   const added = newWeeksSince(weeks, last.week);
   return (
-    <b className="since">
-      {added > 0 ? `지난 방문(${korean(last.date)}) 뒤 새 측정 주 ${added}개가 들어왔습니다. ` : `지난 방문(${korean(last.date)}) 뒤 새 측정 주는 아직 없습니다. `}
-    </b>
+    <p className="since">
+      {added > 0 ? `지난 방문(${korean(last.date)}) 뒤 새 측정 주 ${added}개가 들어왔습니다.` : `지난 방문(${korean(last.date)}) 뒤 새 측정 주는 아직 없습니다.`}
+    </p>
   );
 }

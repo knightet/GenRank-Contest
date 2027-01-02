@@ -11,6 +11,8 @@
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start; }
   .pair + .pair, .pair + section, section + .pair { margin-top: 64px; }
   .pair > *, .pair > div > :first-child { margin-top: 0; }
+  .hero + .news { margin-top: 32px; }
+  .news + .pair { margin-top: 64px; }
   .hero { align-items: center; }
   .hero h1 { font-size: 4.6rem; }
   .lead { max-width: 24em; font-size: 1.2rem; }

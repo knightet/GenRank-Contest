@@ -6,17 +6,15 @@ import { weekChange } from "@/lib/tires/weekly";
 import type { WeekFile } from "@/lib/tires/types";
 import type { ReactNode } from "react";
 import { InstallHint } from "./InstallHint";
-import { SinceVisit } from "./SinceVisit";
 
 const versus = (now: number, before: number | undefined) => (before === undefined ? "" : before === now ? " 지난주와 같습니다." : ` 지난주는 ${before}편이었습니다.`);
 
-/** 첫 화면 제목 아래 한 줄. 다시 온 사람에게는 지난 방문 뒤 달라진 것부터 말한다. */
+/** AI 답변을 언제 새로 받는지 알리는 한 줄. 재기 전에는 재기 버튼 아래에 둔다. */
 export function WeekLine({ weeks }: { weeks: WeekFile[] }) {
   const change = weekChange(weeks);
   if (!change) return null;
   return (
     <p className="dim updates">
-      <SinceVisit weeks={weeks.map((w) => w.week)} />
       AI 답변은 매주 월요일에 새로 받습니다. 지금은 {korean(change.week)} 주까지입니다. <a href="#week">이번 주에 달라진 것</a>
     </p>
   );

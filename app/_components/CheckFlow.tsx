@@ -62,7 +62,9 @@ function NextCheck({ date, now, onChange }: { date: string; now: string; onChang
 type Props = {
   /** 화면 제목. 재기 전에는 넓은 화면에서 움직이는 그림과 나란히 놓는다. */
   intro: ReactNode;
-  /** 첫 화면에서 무엇이 언제 바뀌는지 알리는 줄 */
+  /** 다시 온 사람에게 지난 방문 뒤 달라진 것을 알리는 줄. 제목 바로 아래에 둔다. */
+  since?: ReactNode;
+  /** AI 답변을 언제 새로 받는지 알리는 줄. 재기 전에는 눈 예보와 함께 재기 버튼 아래에 둔다. */
   updates?: ReactNode;
   /** 이번 측정 주에 달라진 것과 다음에 바뀌는 날 */
   week?: ReactNode;
@@ -82,7 +84,7 @@ type Props = {
   finding: ReactNode;
 };
 
-export function CheckFlow({ intro, updates, week, weekList = [], shopShift, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
+export function CheckFlow({ intro, since, updates, week, weekList = [], shopShift, example: given, exampleRegion, snow, criteria, howTo, source, finding }: Props) {
   const [saved, setSaved] = useState<Log>({ readings: [], replaced: [] });
   const [example, setExample] = useState<Reading[] | null>(given ?? null);
   const [next, setNext] = useState("");
@@ -250,7 +252,8 @@ export function CheckFlow({ intro, updates, week, weekList = [], shopShift, exam
   if (!worst || !grade) {
     return (
       <>
-        <div className="pair hero"><div>{intro}<SnowSoon initial={snow} />{updates}</div><TryDepth criteria={criteria} source={source} /></div>
+        <div className="pair hero"><div>{intro}{since}</div><TryDepth criteria={criteria} source={source} /></div>
+        <div className="news"><SnowSoon initial={snow} />{updates}</div>
         <div className="pair"><div id="region">{place}{region && !picking && <div className="wide-only"><RegionMap initial={snow} selected={region.slug} onSelect={chooseRegion} /></div>}</div><div>{wheels}{measuring}</div></div>
         {trend}
         {week}
@@ -263,6 +266,7 @@ export function CheckFlow({ intro, updates, week, weekList = [], shopShift, exam
   return (
     <>
       {intro}
+      {since}
       {updates}
       <div className="pair">
         <div>
