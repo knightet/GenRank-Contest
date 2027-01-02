@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AiCriteria } from "../_components/AiCriteria";
 import { ColdMap } from "../_components/ColdMap";
 import { NoData, Source, WINTER_PAGES } from "../_components/Source";
+import { SnowVsAnswers } from "../_components/SnowVsAnswers";
 import { WeekChart } from "../_components/WeekChart";
 import { korean } from "@/lib/check/dates";
 import { questionPage, TIRE_CATEGORY_PAGE } from "@/lib/genrank/pages";
@@ -65,6 +66,7 @@ export default async function AnswersPage() {
       <div>
         <WeekChart counts={depthByWeek(weeks)} />
         <Source period={period(weeks)} pages={WINTER_PAGES} />
+        <SnowVsAnswers weeks={weeks} />
       </div>
       </div>
 

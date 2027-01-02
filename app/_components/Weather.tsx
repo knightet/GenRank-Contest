@@ -6,7 +6,7 @@ import { addDays, korean } from "@/lib/check/dates";
 import { questionPage } from "@/lib/genrank/pages";
 import type { Region } from "@/lib/regions";
 import { WINTER_SLUG } from "@/lib/tires/findings";
-import { coldText } from "@/lib/cold";
+import { coldText, snowText } from "@/lib/cold";
 import { COLD, coldOf } from "@/lib/coldFile";
 import { outlook, type Day } from "@/lib/weather";
 import { useSlow } from "./useSlow";
@@ -61,7 +61,7 @@ export function Weather({ region, onChange, advice = "그 전에 재 두세요."
         ))}
       </ol>
       {eve && eve > days[0].date && <a className="button wide eve" href={`/calendar?date=${eve}&for=snow`}>눈 오기 전날({korean(eve)}) 알림을 달력에 넣기</a>}
-      {cold && <p>AI 답변 여럿이 <a href={questionPage(WINTER_SLUG)} target="_blank" rel="noreferrer">겨울 타이어로 바꿀 기온</a>을 7도로 말합니다. {coldText(region.name, cold, COLD.to)} <a href="/shops#cold">다른 지역의 날짜</a></p>}
+      {cold && <p>AI 답변 여럿이 <a href={questionPage(WINTER_SLUG)} target="_blank" rel="noreferrer">겨울 타이어로 바꿀 기온</a>을 7도로 말합니다. {coldText(region.name, cold, COLD.to)}{snowText(COLD.snow?.[region.slug], COLD.to)} <a href="/shops#cold">다른 지역의 날짜</a></p>}
       <p className="source">날씨: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a> (CC BY 4.0), 3시간마다 갱신</p>
     </section>
   );

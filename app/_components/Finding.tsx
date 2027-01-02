@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SnowVsAnswers } from "./SnowVsAnswers";
 import { WeekChart } from "./WeekChart";
 import { daysUntil, korean } from "@/lib/check/dates";
 import { coldSpread } from "@/lib/cold";
@@ -22,6 +23,7 @@ export function Finding({ weeks, source }: { weeks: WeekFile[]; source: ReactNod
       <p className="fact">{korean(quiet.from)} 주부터 {quiet.quiet.weeks}주 동안 AI의 타이어 답변 {quiet.quiet.total}편 중 홈 깊이나 마모 한계를 말한 답변은 <strong>{quiet.quiet.depth}편</strong>입니다. 그전 {quiet.before.weeks}주에는 {quiet.before.total}편 중 {quiet.before.depth}편이었습니다.</p>
       <WeekChart counts={depthByWeek(weeks)} />
       {source}
+      <SnowVsAnswers weeks={weeks} />
       <h3>그동안 AI가 대신 한 말</h3>
       {saidInstead(weeks, quiet.from).map((s) => (
         <blockquote key={s.service}>“{s.quote}”<cite>{s.service}, {korean(s.week)} 주 · <a href={questionPage(WINTER_SLUG)} target="_blank" rel="noreferrer">GenRank.com 질문</a></cite></blockquote>

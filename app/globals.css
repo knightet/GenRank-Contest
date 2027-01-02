@@ -150,6 +150,12 @@ h4 { font-size: 1.05rem; margin: 0; }
 .weeks .none .bar { background: var(--edge); }
 .weeks .none .count { color: var(--bad); }
 .weeks li:last-child .when { left: auto; right: 0; }
+/* 눈 온 날은 눈 색으로, 답변 그래프보다 낮게 그려 둘을 위아래로 견준다 */
+.weeks.snowy { height: 112px; margin-top: 4px; }
+.weeks.snowy .bar { background: var(--snow); }
+.weeks.snowy .none .bar { background: var(--edge); }
+.weeks.snowy .none .count { color: var(--dim); }
+.chart-cap { margin: 14px 0 0; color: var(--dim); font-size: .85rem; }
 .weeks .when { position: absolute; bottom: 0; left: 0; color: var(--dim); font-size: .78rem; white-space: nowrap; }
 
 .with-quote td { padding-bottom: 0; border-bottom: 0; }

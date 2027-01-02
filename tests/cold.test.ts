@@ -105,3 +105,28 @@ describe("결과 보내기", () => {
     expect(shareCard([state("앞 왼쪽", null)], "넉넉함", "2026-12-30")).toBeNull();
   });
 });
+
+describe("눈 온 날", () => {
+  it("1cm 이상 온 날만 세고, 기록이 빈 날과 to 뒤의 날은 뺀다", async () => {
+    const { parseSnowDays } = await import("../lib/cold");
+    expect(parseSnowDays({ daily: { time: ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"], snowfall_sum: [0.9, 1, null, 3] } }, "2026-12-03")).toEqual(["2026-12-02"]);
+    expect(parseSnowDays({ daily: { time: ["2026-12-01"] } }, "2026-12-03")).toBeNull();
+  });
+  it("기간 안에 눈이 온 지역 수와 날의 합을 센다. 주별로는 일요일부터 7일", async () => {
+    const { snowBetween, snowByWeek } = await import("../lib/cold");
+    const snow = { a: ["2026-12-06", "2026-12-12", "2026-12-13"], b: ["2026-12-12"], c: [] };
+    expect(snowBetween(snow, "2026-12-06", "2026-12-12")).toEqual({ regions: 2, days: 3 });
+    expect(snowByWeek(snow, ["2026-12-13", "2026-12-06"], "2026-12-13")).toEqual([{ week: "2026-12-06", days: 3 }, { week: "2026-12-13", days: 1 }]);
+  });
+  it("저장한 기록에는 47개 지역의 눈 온 날이 날짜 순으로, 기록 끝 날까지만 있다", () => {
+    expect(Object.keys(COLD.snow!)).toHaveLength(47);
+    for (const dates of Object.values(COLD.snow!)) expect(dates).toEqual([...dates].sort().filter((d) => d >= COLD.from && d <= COLD.to));
+  });
+});
+
+it("내 지역에 눈 온 날을 문장으로 쓴다", async () => {
+  const { snowText } = await import("../lib/cold");
+  expect(snowText(["2026-11-20", "2026-12-31"], "2027-01-02")).toBe(" 눈이 1cm 넘게 온 날은 1월 2일까지 2번이고, 가장 최근은 12월 31일입니다.");
+  expect(snowText([], "2027-01-02")).toBe(" 눈이 1cm 넘게 온 날은 1월 2일까지 없었습니다.");
+  expect(snowText(undefined, "2027-01-02")).toBe("");
+});
