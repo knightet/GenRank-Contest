@@ -14,7 +14,7 @@ export function Hook({ weeks }: { weeks: WeekFile[] }) {
   return (
     <p className="hook">
       {quiet ? (
-        <>홈 깊이나 마모 한계를 말한 AI 답변은 {quiet.before.total}편 중 {quiet.before.depth}편이었는데, {korean(quiet.from)} 주부터는 <b>{quiet.quiet.total}편 중 {quiet.quiet.depth}편</b>입니다. 그래서 카드로 직접 재게 했습니다.</>
+        <>홈 깊이나 마모 한계를 말한 AI 답변은 {quiet.before.total}편 중 {quiet.before.depth}편에서 {korean(quiet.from)} 주부터 <b>{quiet.quiet.total}편 중 {quiet.quiet.depth}편</b>이 됐습니다. 그래서 카드로 재게 했습니다.</>
       ) : (
         <>AI 답변 <b>{all.total}편</b> 중 홈 깊이 재는 법을 말한 답은 <b>0편</b>이라, 카드로 재게 했습니다.</>
       )}{" "}
